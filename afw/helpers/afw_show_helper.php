@@ -3191,7 +3191,7 @@ class AfwShowHelper
                                         $tuple[$col] = $img_onoff;
                                     }
                                 } else {
-                                    $col_decoded = $objListItem->decode($col);
+                                    $col_decoded = $objListItem->decode($col, $desc['FORMAT']);
                                     $tuple[$col] = $col_decoded;
                                 }
 
@@ -3237,8 +3237,8 @@ class AfwShowHelper
                                 }
                                 break;
                             default:
-                                $tuple[$col] = $objListItem->decode($col);
-                                // if($col=="homework") die("$objListItem -> decode($col) = [".$tuple[$col]."]");
+                                $tuple[$col] = $objListItem->decode($col, $desc['FORMAT']);
+                                // if ($col == "credit") die("$objListItem -> decode($col) = [" . $tuple[$col] . "]");
                                 break;
                         }
                     }

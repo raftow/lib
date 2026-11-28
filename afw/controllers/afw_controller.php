@@ -116,7 +116,7 @@ class AfwController extends AFWRoot
                 $view_name_tpl = $view_name . "_tpl";
                 $view_template_path = dirname(__FILE__) . "/../../../$view_module/tpl/$view_name_tpl.php";
                 if (!file_exists($view_template_path)) {
-                        throw new AfwRuntimeException("view template not found : $view_template_path");
+                        throw new AfwRuntimeException("view template not found : $view_template_path, data = " . AfwExportHelper::afwExport($data, true, false, 60));
                 } else {
                         // die("view_template_path will be entered : " . $view_template_path);
                         include_once($view_template_path);
