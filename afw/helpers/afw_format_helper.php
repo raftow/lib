@@ -2253,7 +2253,7 @@ class AfwFormatHelper
                 case 'FORMULA':
                     $lang = AfwLanguageHelper::getGlobalLanguage();
 
-
+                    if (!$format) $format = "";
                     $attribute_value = $return = AfwFormulaHelper::executeFormulaAttribute($object, $attribute, null, $lang, $what);
                     if (AfwFormatHelper::needFormat($attribute_type, $format)) {
                         $return = AfwFormatHelper::decode($attribute, $attribute_type, $format, $attribute_value, $integrity, $lang, $structure, $object, $translate_if_needed = true);

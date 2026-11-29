@@ -733,7 +733,7 @@ class AfwSession extends AFWRoot
 
         public static function currentLoginTemplate()
         {
-                return self::config("login-template", "right-left");
+                return self::config("login-template", "login");
         }
 
         public static function currentSystemDateFormat()
