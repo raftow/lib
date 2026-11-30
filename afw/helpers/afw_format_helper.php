@@ -1565,6 +1565,10 @@ class AfwFormatHelper
         // because not implemented
     }
 
+    /**
+     * @param string $email_address
+     * @return bool
+     */
     public static function isCorrectEmailAddress($email_address)
     {
         return filter_var($email_address, FILTER_VALIDATE_EMAIL);

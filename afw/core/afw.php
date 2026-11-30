@@ -141,15 +141,11 @@ class AFWObject extends AFWRoot
 
     /**
      * IS_VIRTUAL
-     * @var boolean
+     * @-var boolean
      */
-    private $IS_VIRTUAL = false;
+    // private $IS_VIRTUAL = false;
 
-    public $ME_VIRTUAL = false;
-
-    protected $tokens = null;
-
-    public static $all_data;
+    public static array $all_data = [];
 
     private $force_mode = false;
 
@@ -211,7 +207,7 @@ class AFWObject extends AFWRoot
             static::$DATABASE = $server_db_prefix . $database_module;
             static::$TABLE = $table;
             $this->AUDIT_DATA = false;
-            $this->IS_VIRTUAL = strtolower(substr(static::$TABLE, 0, 2)) == 'v_';
+            // $this->IS_VIRTUAL = strtolower(substr(static::$TABLE, 0, 2)) == 'v_';
             // $this_db_structure = static::afwDbStructure($return_type="structure", $attribute = "all");
             $this->initValues();
             $this->PK_FIELD = $pk_field;
@@ -3078,13 +3074,17 @@ class AFWObject extends AFWRoot
         if ((self::$TABLE == 'acondition_origin') and ($attribute == 'cvalid')) {
             throw new AfwRuntimeException(self::$TABLE . "->select($attribute, $value) ya rafik !!!!");
         }
+        /*
         if ($this->IS_VIRTUAL) {
             throw new AfwRuntimeException(
                 'Impossible faire call to the method select() with the virtual table '
                     . static::$TABLE
                     . '.'
             );
-        } else {
+        } else */
+        
+        if(true)
+        {
             $attribute = AfwStructureHelper::shortNameToAttributeName($this, $attribute);
             $structure = AfwStructureHelper::getStructureOf($this, $attribute);
             if ($structure['UTF8']) {
@@ -3146,13 +3146,16 @@ class AFWObject extends AFWRoot
      */
     private function selectInside($attribute, $values, $not = '')
     {
-        if ($this->IS_VIRTUAL) {
+        /* if ($this->IS_VIRTUAL) {
             throw new AfwRuntimeException(
                 'Impossible faire call to the method selectInside() with the virtual table '
                     . static::$TABLE
                     . '.'
             );
-        } else {
+        } else */
+        
+        if(true)
+        {
             $attribute = AfwStructureHelper::shortNameToAttributeName($this, $attribute);
             $structure = AfwStructureHelper::getStructureOf($this, $attribute);
             if ($structure['UTF8']) {
@@ -3185,13 +3188,15 @@ class AFWObject extends AFWRoot
      */
     public function where($sql, $val_to_keep = '')
     {
-        if ($this->IS_VIRTUAL) {
+        /*if ($this->IS_VIRTUAL) {
             throw new AfwRuntimeException(
                 'Impossible faire call to the method where() with the virtual table '
                     . static::$TABLE
                     . '.'
             );
-        } else {
+        } else */
+        
+        if(true){
             // ajouter " and " seulement si elle n'est pas dans $sql
             $check_and_exists = substr(strtoupper(trim($sql)), 0, 4);
             if ($check_and_exists == 'AND ') {
@@ -3220,13 +3225,15 @@ class AFWObject extends AFWRoot
 
     public function sqlOr($sql)
     {
-        if ($this->IS_VIRTUAL) {
+        /*if ($this->IS_VIRTUAL) {
             throw new AfwRuntimeException(
                 'Impossible faire call to the method where() with the virtual table '
                     . static::$TABLE
                     . '.'
             );
-        } else {
+        } else*/
+        
+        if(true) {
             // ajouter " and " seulement si elle n'est pas dans $sql
             $check_or_exists = substr(strtoupper(trim($sql)), 0, 3);
             if ($check_or_exists == 'OR ') {
@@ -6523,7 +6530,7 @@ class AFWObject extends AFWRoot
     final public function optimizeMemory()
     {
         unset($this->AUDIT_DATA);
-        unset($this->IS_VIRTUAL);
+        //unset($this->IS_VIRTUAL);
 
         unset($this->FIELDS_UPDATED);
         unset($this->FIELDS_INITED);
@@ -6556,7 +6563,7 @@ class AFWObject extends AFWRoot
 
     final public function unOptimizeMemory()
     {
-        $this->IS_VIRTUAL = strtolower(substr(static::$TABLE, 0, 2)) == 'v_';
+        // $this->IS_VIRTUAL = strtolower(substr(static::$TABLE, 0, 2)) == 'v_';
 
         $this->restoreStructure();
         $this->unOptimizeMyMemory();
