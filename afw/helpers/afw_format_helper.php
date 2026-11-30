@@ -372,9 +372,11 @@ class AfwFormatHelper
                 $data_to_display = $date_to_display;
             }
 
+            /*
             if ($structure['FORMAT'] == 'FRM') {
                 $structure['FORMAT'] = 'EXP-WEEKDAY-MONTHNAME';
             }
+                */
             /* rafik @todo if needed this case should be redevelopped with new library of momken framework
             mysqldate_to_explicit_fr_date_arr was in common_date.php witch is obsolete now
             if (AfwStringHelper::stringStartsWith($structure['FORMAT'], 'EXP-')) {
@@ -419,6 +421,8 @@ class AfwFormatHelper
                 } else {
                     $data_to_display = '';
                 }
+            } elseif ($structure['FORMAT'] == 'REMOVE-TIME') {
+                list($data_to_display,) = explode(" ", $date_to_display);
             }
 
             /*
