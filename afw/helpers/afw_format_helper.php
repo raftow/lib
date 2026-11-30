@@ -209,34 +209,48 @@ class AfwFormatHelper
         return [true, ''];
     }
 
-    final public static function isFormatted($desc)
+    final public static function isFormatted(array $desc)
     {
-        if ($desc['FORMAT']) {
+        $format = $desc['FORMAT'] ?? "";
+        $attribute_type = $desc['TYPE'];
+
+        return self::needFormat($attribute_type, $format);
+    }
+
+    final public static function needFormat(string $attribute_type, string $format)
+    {
+        if ($format) {
             return true;
         }
 
-        if (strtoupper($desc['TYPE']) == 'TEXT') {
+        if (strtoupper($attribute_type) == 'TEXT') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'GDAT') {
+        if (strtoupper($attribute_type) == 'GDAT') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'DATE') {
+        if (strtoupper($attribute_type) == 'DATE') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'TIME') {
+        if (strtoupper($attribute_type) == 'TIME') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'PCTG') {
+        if (strtoupper($attribute_type) == 'PCTG') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'YN') {
+        if (strtoupper($attribute_type) == 'YN') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'ENUM') {
+        if (strtoupper($attribute_type) == 'ENUM') {
             return true;
         }
-        if (strtoupper($desc['TYPE']) == 'MENUM') {
+        if (strtoupper($attribute_type) == 'MENUM') {
+            return true;
+        }
+        if (strtoupper($attribute_type) == 'FLOAT') {
+            return true;
+        }
+        if (strtoupper($attribute_type) == 'AMOUNT') {
             return true;
         }
 
@@ -926,7 +940,7 @@ class AfwFormatHelper
             case 'FLOAT':
                 list($a, $b) = explode('.', $decode_format);
                 // if($attribute) die("$attribute : list($a,$b) = ".$structure["FORMAT"]);
-
+                if (!$attribute_value) $attribute_value = 0.0;
                 $return = number_format(
                     $attribute_value,
                     intval($b),
@@ -1273,7 +1287,7 @@ class AfwFormatHelper
         return implode("\n", $new_p_text_arr);
     }
 
-    public static function toHtml($p_text, $target_window = 'my_urls', $css_class = 'my_url', $click_here = 'انقر هنا')
+    public static function toHtml(string $p_text, $target_window = 'my_urls', $css_class = 'my_url', $click_here = 'انقر هنا')
     {
         global $table_name, $img_field_names, $id;
 
@@ -2243,11 +2257,17 @@ class AfwFormatHelper
                 case 'FORMULA':
                     $lang = AfwLanguageHelper::getGlobalLanguage();
 
+                    if (!$format) $format = "";
+                    $attribute_value = $return = AfwFormulaHelper::executeFormulaAttribute($object, $attribute, null, $lang, $what);
+                    if (AfwFormatHelper::needFormat($attribute_type, $format)) {
+                        $return = AfwFormatHelper::decode($attribute, $attribute_type, $format, $attribute_value, $integrity, $lang, $structure, $object, $translate_if_needed = true);
+                    }
 
-                    $return = AfwFormulaHelper::executeFormulaAttribute($object, $attribute, null, $lang, $what);
+
                     $return_isset = isset($return);
-                    $this_debugg = "AfwFormulaHelper::executeFormulaAttribute(this, $attribute, NULL, $lang, $what) = [return=$return/isset=$return_isset]";
-                    $attribute_value = $return;
+                    $this_debugg = "AfwFormulaHelper::executeFormulaAttribute(this, $attribute, NULL, $lang, $what) (format=$format)  = [return=$return/isset=$return_isset]";
+                    // if ($attribute == "credit") die($this_debugg);
+
 
                     break;
                 case 'VIRTUAL':

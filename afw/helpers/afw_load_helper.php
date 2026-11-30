@@ -693,8 +693,8 @@ class AfwLoadHelper extends AFWRoot
                                 $objItem->umsCheckDisabledInRetrieveMode() or
                                 AfwPrevilegeHelper::dataAttributeCanBeDisplayedForUser($objItem, $col, AfwSession::getUserConnected(), 'DISPLAY', $desc)
                             ) {
-                                $tuple[$col."_original"] = strip_tags($objItem->getVal($col));
-                                if(strlen($tuple[$col."_original"])>9) $tuple[$col."_original"] = substr($tuple[$col."_original"],0,5); 
+                                $tuple[$col . "_original"] = strip_tags($objItem->getVal($col));
+                                if (strlen($tuple[$col . "_original"]) > 9) $tuple[$col . "_original"] = substr($tuple[$col . "_original"], 0, 5);
                                 // $htr_s = hrtime()[1];
                                 $qrm = $objItem->quickRetrieveMethod($col);
                                 // $qrm = "val";
@@ -936,7 +936,7 @@ class AfwLoadHelper extends AFWRoot
             } else {
                 // I will add [] because the index may be one column so conflict with load by id
                 $loaded_by_index = $object->getTheLoadByIndex();
-                if($loaded_by_index) $loaded_by = "[".$loaded_by_index."]";
+                if ($loaded_by_index) $loaded_by = "[" . $loaded_by_index . "]";
             }
         }
 
@@ -1655,7 +1655,7 @@ class AfwLoadHelper extends AFWRoot
         if ($ansTab and $ansMod) {
             $structure = AfwStructureHelper::getStructureOf($object, $attribute);
             $objme = null;
-            if($structure['LOGICAL_DELETED_ITEMS_FOR_ADMIN'] or $structure['LOGICAL_DELETED_ITEMS_FOR_SUPER_ADMIN']) {
+            if ($structure['LOGICAL_DELETED_ITEMS_FOR_ADMIN'] or $structure['LOGICAL_DELETED_ITEMS_FOR_SUPER_ADMIN']) {
                 $objme = AfwSession::getUserConnected();
             }
 
@@ -1681,11 +1681,10 @@ class AfwLoadHelper extends AFWRoot
             }
 
             $logical_deleted_items_also = $structure['LOGICAL_DELETED_ITEMS_ALSO'] or
-                 ($structure['LOGICAL_DELETED_ITEMS_FOR_ADMIN'] and $objme and $objme->isAdmin()) or
-                 ($structure['LOGICAL_DELETED_ITEMS_FOR_SUPER_ADMIN'] and $objme and $objme->isSuperAdmin());
-                ;
+                ($structure['LOGICAL_DELETED_ITEMS_FOR_ADMIN'] and $objme and $objme->isAdmin()) or
+                ($structure['LOGICAL_DELETED_ITEMS_FOR_SUPER_ADMIN'] and $objme and $objme->isSuperAdmin());;
 
-            if (!$logical_deleted_items_also) {            
+            if (!$logical_deleted_items_also) {
                 $object->select($object->fld_ACTIVE(), 'Y');
             }
             $object->debugg_tech_notes = "before load ids for Items of attribute : $attribute";
@@ -1949,6 +1948,7 @@ class AfwLoadHelper extends AFWRoot
             if ($attribute_category == "SHORTCUT") $integrity = false;
             $case = "object[$cl00]->getCategorizedAttribute($attribute, $attribute_category, ..)"; // ($attribute, $attribute_category, $attribute_type, structure, $what, $format, $integrity, $max_items, $lang, $call_method)
             $return = $object->getCategorizedAttribute($attribute, $attribute_category, $attribute_type, $structure, $what, $format, $integrity, $max_items, $lang, $call_method);
+            // if ($attribute == "credit") die("$return = object->getCategorizedAttribute($attribute, categ=$attribute_category, type=$attribute_type, structure, what=$what, format=$format, integrity=$integrity, max_items=$max_items, lang=$lang, call_method=$call_method);");
         } elseif ($fieldReallyExists) {
             $case = "AfwLoadHelper::getReallyExistsNonCategorizedAttribute"; // ($object, $attribute, $attribute_type, $optim_lookup, structure, $what, $format, $integrity, $lang, $call_method)
             $return = AfwLoadHelper::getReallyExistsNonCategorizedAttribute($object, $attribute, $attribute_type, $optim_lookup, $structure, $what, $format, $integrity, $lang, $call_method);
@@ -2174,24 +2174,21 @@ class AfwLoadHelper extends AFWRoot
             if ($obj and method_exists($obj, $object_method)) {
                 $return = $obj->$object_method();
                 $case = "obj->$object_method() = " . var_export($return, true);
-            }
-            else {
+            } else {
                 $case .= " obj->$object_method() method not found";
             }
 
             if (!$return) {
                 $className = AfwStringHelper::tableToClass($table);
-                if(method_exists($className, $static_method)) {
+                if (method_exists($className, $static_method)) {
                     $return = $className::$static_method();
-                    if($case != "no case") {
-                        $old_case = $case; 
+                    if ($case != "no case") {
+                        $old_case = $case;
                     }
-                    $case = "$className :: $static_method() = " . var_export($return, true). "old case : $old_case";
-
-                }else {
+                    $case = "$className :: $static_method() = " . var_export($return, true) . "old case : $old_case";
+                } else {
                     $case .= " $className :: $static_method() method not found";
                 }
-                
             }
             // echo "call to $className::$method() return [";
             // print_r($return);

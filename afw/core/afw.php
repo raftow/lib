@@ -1623,10 +1623,12 @@ class AFWObject extends AFWRoot
             $def_val = $struct['DEFAULT'];
             $open_options = $struct['OPEN_OPTIONS'];  // means field YN can contain other choices than Y,N,W so then all other options will be conisdered here like W
         }
-        $stored_val = $this->getVal($attribute);
-        // if($struct["CATEGORY"]) $stored_val = $this->calc($attribute);
-        // if($attribute=="refresh_needed") die("attribute=$attribute, [$stored_val] =  this->getVal($attribute) ");
-        $value = $stored_val;
+
+        if ($struct["CATEGORY"] == "FORMULA") $value = $this->getFormuleResult($attribute, 'value');
+        else $value = $this->getVal($attribute);
+
+        // if ($attribute == "is_enum") die("attribute=$attribute, [$value] =  this->getVal/calc($attribute) ");
+
         if (!$value) {
             $value = $def_val;
         }
@@ -1640,7 +1642,7 @@ class AFWObject extends AFWRoot
         } elseif (!$value or $open_options) {
             return $w;
         }
-        throw new AfwRuntimeException('can not check attribute ' . $attribute . ' with value ' . $value . " in method is(), stored_val=$stored_val, def_val=$def_val.");
+        throw new AfwRuntimeException('can not check attribute ' . $attribute . ' with value ' . $value . " in method is(), def_val=$def_val.");
     }
 
     /**
