@@ -509,7 +509,7 @@ class AfwStringHelper
                 return $arr_result;
         }
 
-        public static function arabic_to_latin_chars($str)
+        public static function arabic_to_latin_chars($str, $specialLettersAsNumbers = false)
         {
                 $str = self::arabic_unchakl($str);
 
@@ -519,34 +519,38 @@ class AfwStringHelper
                 $str = str_replace("آ", 'Y', $str);
                 $str = str_replace("ب", 'B', $str);
                 $str = str_replace("ت", 'T', $str);
-                $str = str_replace("ة", 't', $str);
+                if ($specialLettersAsNumbers) $str = str_replace("ة", '@', $str);
+                else $str = str_replace("ة", 'T', $str);
                 $str = str_replace("ث", 'X', $str);
                 $str = str_replace("ج", 'J', $str);
-                $str = str_replace("ح", '7', $str);
+                if ($specialLettersAsNumbers) $str = str_replace("ح", '7', $str);
+                else $str = str_replace("ح", 'G', $str);
                 $str = str_replace("خ", 'W', $str);
                 $str = str_replace("د", 'D', $str);
-                $str = str_replace("ذ", 'd', $str);
+                $str = str_replace("ذ", 'D', $str); //
                 $str = str_replace("ر", 'R', $str);
                 $str = str_replace("ز", 'Z', $str);
                 $str = str_replace("س", 'S', $str);
-                $str = str_replace("ش", 'c', $str);
-                $str = str_replace("ص", 's', $str);
-                $str = str_replace("ض", 'u', $str);
-                $str = str_replace("ظ", 'U', $str);
+                $str = str_replace("ش", 'C', $str);
+                if ($specialLettersAsNumbers) $str = str_replace("ص", 'Ç', $str);
+                else $str = str_replace("ص", 'S', $str);
+                $str = str_replace("ض", 'D', $str);
+                $str = str_replace("ظ", 'D', $str);
                 $str = str_replace("ط", 'V', $str);
-                $str = str_replace("ع", '3', $str);
+                if ($specialLettersAsNumbers) $str = str_replace("ع", '3', $str);
+                $str = str_replace("ع", 'A', $str);
                 $str = str_replace("ف", 'F', $str);
-                $str = str_replace("ق", 'K', $str);
-                $str = str_replace("ك", 'k', $str);
+                $str = str_replace("ق", 'Q', $str);
+                $str = str_replace("ك", 'K', $str);
                 $str = str_replace("ل", 'L', $str);
                 $str = str_replace("م", 'M', $str);
                 $str = str_replace("ن", 'N', $str);
                 $str = str_replace("ه", 'H', $str);
-                $str = str_replace("و", 'w', $str);
-                $str = str_replace("ؤ", 'o', $str);
-                $str = str_replace("ي", 'y', $str);
-                $str = str_replace("ى", 'i', $str);
-                $str = str_replace("ء", 'a', $str);
+                $str = str_replace("و", 'W', $str);
+                $str = str_replace("ؤ", 'O', $str);
+                $str = str_replace("ي", 'Y', $str);
+                $str = str_replace("ى", 'I', $str);
+                $str = str_replace("ء", 'A', $str);
                 $str = str_replace("ئ", 'Y', $str);
 
                 return $str;
