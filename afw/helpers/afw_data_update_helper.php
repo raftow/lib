@@ -18,8 +18,9 @@ class AfwDataUpdateHelper
         die();
     }
 
-    public static function setReadyAndCurrentCursorDate(string $dbserver, string $table_name, string $cursor_datetime, string $db_name = '') {
-        
+    public static function setReadyAndCurrentCursorDate(string $dbserver, string $table_name, string $cursor_datetime, string $db_name = '')
+    {
+
         if (! $table_name) {
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
@@ -29,8 +30,9 @@ class AfwDataUpdateHelper
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setReadyAndCurrentCursorDate for table_name=$table_name to cursor_date=$cursor_datetime and status=R");
     }
 
-    public static function setCursorTableWorking(string $dbserver, string $table_name, string $db_name = '') {
-        
+    public static function setCursorTableWorking(string $dbserver, string $table_name, string $db_name = '')
+    {
+
         if (! $table_name) {
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
@@ -40,8 +42,9 @@ class AfwDataUpdateHelper
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setCursorTableWorking for table_name=$table_name to status=W");
     }
 
-    public static function getCurrentCursorDate(string $dbserver, array $table_config, string $db_name = '') {
-        
+    public static function getCurrentCursorDate(string $dbserver, array $table_config, string $db_name = '')
+    {
+
         $table_name             = $table_config['table_name'];
         if (! $table_name) {
             throw new AfwRuntimeException('to execute getCurrentCursorDate table_name should be provided see your table config : ' . var_export($table_config, true));
@@ -559,7 +562,7 @@ class AfwDataUpdateHelper
 
         $tentative = 1;
         while ($tentative <= $max_tentatives) {
-            if($inputPageAttribute) $apiConfigObject->setData($inputPageAttribute, 1);
+            if ($inputPageAttribute) $apiConfigObject->setData($inputPageAttribute, 1);
             $result = AfwApiConsumeHelper::runAPI($url, $apiConfigObject, 'data', $lang);
 
             if ($result['success'] and isset($result['result']->$itemsAttribute)) {
@@ -580,13 +583,13 @@ class AfwDataUpdateHelper
                 }
 
 
-                $tentative = $max_tentatives+1;
+                $tentative = $max_tentatives + 1;
             } else {
                 if ($print_debugg) {
                     UfwBatch::print_debugg("FAIL WARNING : FIRST PAGE, TEN $tentative/$max_tentatives failed with response : " . $result['response']);
                 }
                 sleep($sleep_time_in_seconds);
-                $sleep_time_in_seconds+=5;
+                $sleep_time_in_seconds += 5;
             }
 
             $tentative++;
@@ -626,7 +629,7 @@ class AfwDataUpdateHelper
             $pageTotal = $pageCount = $result['result']->$metaAttribute->$pageCountAttribute;
 
 
-            
+
 
             if ($recursive) {
 
@@ -728,8 +731,10 @@ class AfwDataUpdateHelper
         if ($items and is_array($items)) $items_count = count($items);
         else $items_count = 0;
 
-        $apiExecObj->set("output", "REACHED=$page, TOTAL=$pageTotal, LOADED=$pageCount, RECORDS=$items_count, $warning");
-        $apiExecObj->commit();
+        if ($executionLog) {
+            $apiExecObj->set("output", "REACHED=$page, TOTAL=$pageTotal, LOADED=$pageCount, RECORDS=$items_count, $warning");
+            $apiExecObj->commit();
+        }
 
         return ['ok' => $ok, 'current_page' => $page, 'last_page' => $pageCount, 'items' => $items];
     }
