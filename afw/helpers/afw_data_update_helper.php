@@ -25,7 +25,7 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
 
-        $query_set_current_cursor_date = "update $db_name.table_update_log set current_cursor_date = '$cursor_datetime', `status` = 'R' where table_name = '$table_name'";
+        $query_set_current_cursor_date = "update $db_name.table_update_log set current_cursor_date = '$cursor_datetime', `status` = 'R', status_date = now() where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setReadyAndCurrentCursorDate for table_name=$table_name to cursor_date=$cursor_datetime and status=R");
     }
@@ -37,7 +37,7 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
 
-        $query_set_current_cursor_date = "update $db_name.table_update_log set `status` = 'W' where table_name = '$table_name'";
+        $query_set_current_cursor_date = "update $db_name.table_update_log set `status` = 'W', status_date = now() where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setCursorTableWorking for table_name=$table_name to status=W");
     }
@@ -50,14 +50,14 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute getCurrentCursorDate table_name should be provided see your table config : ' . var_export($table_config, true));
         }
 
-        $query_get_current_cursor_date = "select current_cursor_date, `status` from $db_name.table_update_log where table_name = '$table_name'";
+        $query_get_current_cursor_date = "select current_cursor_date, `status`, status_date from $db_name.table_update_log where table_name = '$table_name'";
 
         $result = AfwDB::getRowFromSQL($dbserver, $query_get_current_cursor_date);
         if (! $result) {
             throw new AfwRuntimeException("getCurrentCursorDate : no record found in table_update_log for table_name=$table_name");
         }
 
-        return [$result['current_cursor_date'], $result['status']];
+        return [$result['current_cursor_date'], $result['status'], $result['status_date']];
     }
 
     public static function get_last_timestamp(string $dbserver, array $table_config, string $forced_job_timestamp, string $default_timestamp)
