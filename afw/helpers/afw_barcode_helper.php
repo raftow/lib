@@ -1,5 +1,5 @@
 <?php
-class AfwBarcodeHelper extends AFWRoot
+class AfwBarcodeHelper
 {
 
 	public static function generate_barcode()
@@ -7,7 +7,7 @@ class AfwBarcodeHelper extends AFWRoot
 		return substr(number_format(time() * mt_rand(), 0, '', ''), 0, 13);
 	}
 
-	public static function printBarcode($code)
+	public static function printBarcode(string $code)
 	{
 		$file_dir_name = dirname(__FILE__);
 		include_once("$file_dir_name/../../barcode/barcode.php");
@@ -38,8 +38,7 @@ class AfwBarcodeHelper extends AFWRoot
 		imagedestroy($im);
 		$i = ob_get_clean();
 
-		$return = "<img src='data:image/jpeg;base64," . base64_encode($i) . "' />";
-		$return .= "\n" . $code;
+		$return = "data:image/jpeg;base64," . base64_encode($i);
 
 		return $return;
 	}

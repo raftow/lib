@@ -473,4 +473,36 @@ class AfwMomkenObject extends AFWObject
 
         return $arr_list_of_hierarchy_level;
     }
+
+    public static function list_of_idn_type_id()
+    {
+        $list_of_items = self::additional_idn_types();
+        $list_of_items[1] = "بطاقة أحوال";  //     code : AHWAL 
+        $list_of_items[2] = "إقامة";  //     code : IQAMA 
+        $list_of_items[4] = "جواز سفر";
+        $list_of_items[5] = "رقم عميل";
+        $list_of_items[99] = "أخرى";  //     code : OTHER 
+        return  $list_of_items;
+    }
+
+    public static function idn_to_idn_type(string $idn)
+    {
+        $main_company = AfwSession::currentCompany();
+        $file_dir_name = dirname(__FILE__);
+        $classAC = AfwStringHelper::firstCharUpper($main_company) . "CrmUtils";
+        include($file_dir_name . "/../../client-$main_company/extra/$main_company" . "_crm_utils.php");
+
+        return $classAC::idn_to_idn_type($idn);
+    }
+
+    public static function additional_idn_types()
+    {
+        $main_company = AfwSession::currentCompany();
+        $file_dir_name = dirname(__FILE__);
+        $classAC = AfwStringHelper::firstCharUpper($main_company) . "CrmUtils";
+        include($file_dir_name . "/../../client-$main_company/extra/$main_company" . "_crm_utils.php");
+        if (class_exists($classAC) and method_exists($classAC, "additional_idn_types")) {
+            return $classAC::additional_idn_types();
+        } else return array();
+    }
 }
