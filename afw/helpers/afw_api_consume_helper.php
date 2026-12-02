@@ -177,7 +177,8 @@ class AfwApiConsumeHelper
             if ($success) {
                 $decoded_response = json_decode(AfwStringHelper::deep_trim($response), $associative);
                 if ($decoded_response === null && json_last_error() !== JSON_ERROR_NONE) {
-                    throw new AfwRuntimeException("curl $p_url returned response |$response| has caused JSON decode error: " . json_last_error_msg() . " Error code: " . json_last_error());
+                    $success = false;
+                    $error_msg = "curl $p_url returned response |$response| has caused JSON decode error: " . json_last_error_msg() . " Error code: " . json_last_error();
                 }
             } else $decoded_response = null;
 

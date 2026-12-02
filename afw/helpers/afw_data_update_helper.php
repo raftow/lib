@@ -580,7 +580,7 @@ class AfwDataUpdateHelper
                 }
 
 
-                $tentative = $max_tentatives;
+                $tentative = $max_tentatives+1;
             } else {
                 if ($print_debugg) {
                     UfwBatch::print_debugg("FAIL WARNING : FIRST PAGE, TEN $tentative/$max_tentatives failed with response : " . $result['response']);
