@@ -32,7 +32,7 @@ class AfwDataUpdateHelper
                nb_records_updated = nb_records_updated + $updated, 
                nb_records_deleted = nb_records_deleted + $ignored,
                nb_errors = nb_errors + $errors,
-               
+               nb_run = nb_run + 1,
                status_date = now() 
                where table_name = '$table_name'";
 
