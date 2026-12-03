@@ -18,14 +18,23 @@ class AfwDataUpdateHelper
         die();
     }
 
-    public static function setReadyAndCurrentCursorDate(string $dbserver, string $table_name, string $cursor_datetime, string $db_name = '')
+    public static function setReadyAndCurrentCursorDate(string $dbserver, string $table_name, string $cursor_datetime, int $inserted, int $updated, int $ignored, int $errors, string $db_name = '')
     {
 
         if (! $table_name) {
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
 
-        $query_set_current_cursor_date = "update $db_name.table_update_log set current_cursor_date = '$cursor_datetime', `status` = 'R', status_date = now() where table_name = '$table_name'";
+        $query_set_current_cursor_date = "update $db_name.table_update_log 
+            set current_cursor_date = '$cursor_datetime', 
+               `status` = 'R', 
+               nb_records_inserted = nb_records_inserted + $inserted, 
+               nb_records_updated = nb_records_updated + $updated, 
+               nb_records_deleted = nb_records_deleted + $ignored,
+               nb_errors = nb_errors + $errors,
+               
+               status_date = now() 
+               where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setReadyAndCurrentCursorDate for table_name=$table_name to cursor_date=$cursor_datetime and status=R");
     }
