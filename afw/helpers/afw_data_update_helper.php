@@ -25,6 +25,8 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
 
+        $now = date("Y-m-d H:i:s");
+
         $query_set_current_cursor_date = "update $db_name.table_update_log 
             set current_cursor_date = '$cursor_datetime', 
                `status` = 'R', 
@@ -33,7 +35,7 @@ class AfwDataUpdateHelper
                nb_records_deleted = nb_records_deleted + $ignored,
                nb_errors = nb_errors + $errors,
                nb_run = nb_run + 1,
-               status_date = now() 
+               status_date = '$now'
                where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setReadyAndCurrentCursorDate for table_name=$table_name to cursor_date=$cursor_datetime and status=R");
