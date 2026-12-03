@@ -48,7 +48,8 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
         }
 
-        $query_set_current_cursor_date = "update $db_name.table_update_log set `status` = 'W', status_date = now() where table_name = '$table_name'";
+        $now = date("Y-m-d H:i:s");
+        $query_set_current_cursor_date = "update $db_name.table_update_log set `status` = 'W', status_date = '$now' where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setCursorTableWorking for table_name=$table_name to status=W");
     }
