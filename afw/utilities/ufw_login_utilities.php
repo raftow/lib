@@ -71,10 +71,10 @@ class UfwLoginUtilities extends AFWRoot
                         ldap_set_option($ldap, LDAP_OPT_REFERRALS, 0);
                         ldap_set_option($ldap, LDAP_OPT_DEBUG_LEVEL, 7);
 
-                        $ldap_dbg .= "<br>\nafter ldap_set_options ...";
+                        $ldap_dbg .= "<br>\nafter ldap_set_options ... LDAP_OPT_PROTOCOL_VERSION=3, LDAP_OPT_REFERRALS=0, LDAP_OPT_DEBUG_LEVEL=7 ";
 
                         $bind = @ldap_bind($ldap, $ldaprdn, $user_password);
-                        $ldap_dbg .= "<br>\nldap_bind(ldap, $ldaprdn, ******) = [$bind] : " . var_export($bind, true);
+                        $ldap_dbg .= "<br>\nldap_bind(ldap, ldaprdn=$ldaprdn, [user_password]) = [$bind] : " . var_export($bind, true);
                         if ($bind) {
                                 $ldap_filter = "($ldap_username_var=$username)";
                                 //die("before ldap_search($ldap, $ldap_base_dn, $ldap_filter);");
