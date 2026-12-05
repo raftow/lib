@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var bool $datatable_on
  * @var bool $ivviewer_activate
@@ -7,6 +8,7 @@
  * @var string $lang
  * @var string $page_charset
  * @var string $main_module
+ * @var string $css_module
  * @var string $pagecode
  * @var array $config
  * @var array $NOM_SITE
@@ -17,7 +19,7 @@
 
 
 if (!$my_font) $my_font = "front";
-$crst = md5("crst".date("YmdHis"));
+$crst = md5("crst" . date("YmdHis"));
 ?>
 
 <head>
@@ -34,16 +36,15 @@ $crst = md5("crst".date("YmdHis"));
   if ($front_header) {
   ?>
     <link rel="stylesheet" href="../lib/css/front-application.css?crst=<?php echo $crst ?>">
-    <link rel="stylesheet" href="../lib/css/front-application-<?php echo $lang?>.css?crst=<?php echo $crst ?>">
+    <link rel="stylesheet" href="../lib/css/front-application-<?php echo $lang ?>.css?crst=<?php echo $crst ?>">
     <link rel="stylesheet" href="../lib/css/hzm-v001.css?crst=<?php echo $crst ?>">
-    
+
   <?php
   }
-  if($otp)
-  {
-?>
-<link rel="stylesheet" href="../lib/css/otp.css">
-<?php
+  if ($otp) {
+  ?>
+    <link rel="stylesheet" href="../lib/css/otp.css">
+  <?php
   }
 
   ?>
@@ -113,15 +114,15 @@ $crst = md5("crst".date("YmdHis"));
   $company = AfwSession::currentCompany();
   $currentURIModule = UfwUrlManager::currentURIModule();
   $currentCompanyOrDepartmentCode = AfwSession::currentCompanyOrDepartmentCode(); // current company hrm code or current deprtment code for authenticated user
-                                                       // useful for logo or some special css to consider
+  // useful for logo or some special css to consider
   list($pagecode, $log_explain) = UfwUrlManager::currentPageCode();
-  
+
   ?>
   <!-- end plugins -->
   <!-- datatable/css/js -->
   <?php
-  
-  
+
+
 
   // echo "[$Main_Page/$datatable_css_file/$datatable_on]"
 
@@ -142,21 +143,18 @@ $crst = md5("crst".date("YmdHis"));
       <script src="../lib/js/jquery.dataTables.min.js"></script>
     <?php
 
-    } 
-    else  //if($lang=="en")
+    } else  //if($lang=="en")
     {
     ?>
       <script src="../lib/js/jquery.dataTables_en.min.js"></script>
   <?php
 
     }
-  } 
-  else 
-  {
+  } else {
     // nothing todo for the moment
   }
 
-  
+
   ?>
 
   <!-- end datatable/css/js -->
@@ -184,29 +182,37 @@ $crst = md5("crst".date("YmdHis"));
   <title><?php echo  $NOM_SITE[$lang] ?></title>
 
   <link href="../lib/css/def_<?php echo  $lang ?>_<?php echo $my_font ? $my_font : "front"; ?>.css" rel="stylesheet" type="text/css">
-  <link href="../lib/css/<?php echo  $my_theme ?>/style_common.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css">
-  <link href="../lib/css/<?php echo  $my_theme ?>/style_<?php echo  $lang ?>.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css">
-  <link href="../lib/css/<?php echo  $my_theme ?>/front_menu.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css">
+  <link href="../lib/css/<?php echo  $my_theme ?>/style_common.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css">
+  <link href="../lib/css/<?php echo  $my_theme ?>/style_<?php echo  $lang ?>.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css">
+  <link href="../lib/css/<?php echo  $my_theme ?>/front_menu.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css">
   <?php
   if ($header_style) {
   ?>
-    <link href="../lib/css/<?php echo  $header_style ?>.css?crst=<?php echo $crst?>" rel="stylesheet">
+    <link href="../lib/css/<?php echo  $header_style ?>.css?crst=<?php echo $crst ?>" rel="stylesheet">
   <?php
   }
   if ($page_css_file) {
   ?>
-    <link href="./css/<?php echo $page_css_file ?>.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css" type="text/css">
+    <link href="./css/<?php echo $page_css_file ?>.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
   <?php
   }
-  
+
   if ($main_module and ($currentCompanyOrDepartmentCode != $main_module)) {
   ?>
-    <link href="../<?php echo  $main_module ?>/css/module.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css" type="text/css">
+    <link href="../<?php echo  $main_module ?>/css/module.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
 
   <?php
   }
   ?>
-  <link href="./css/module.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css" type="text/css">
+  <link href="./css/module.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
+  <?php
+  if ($css_module) {
+  ?>
+    <link href="../<?php echo  $css_module ?>/css/module.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
+
+  <?php
+  }
+  ?>
   <?php
   if ($currentURIModule and $currentCompanyOrDepartmentCode and ($currentURIModule != $currentCompanyOrDepartmentCode)) {
   ?>
@@ -217,7 +223,7 @@ $crst = md5("crst".date("YmdHis"));
   }
   if ($main_module and $currentURIModule and ($currentURIModule != $main_module)) {
   ?>
-    <link href="../<?php echo  $main_module ?>/css/module_<?php echo  $currentURIModule ?>.css?crst=<?php echo $crst?>" rel="stylesheet" type="text/css" type="text/css">
+    <link href="../<?php echo  $main_module ?>/css/module_<?php echo  $currentURIModule ?>.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
   <?php
   }
 
@@ -246,25 +252,22 @@ $crst = md5("crst".date("YmdHis"));
   ?>
 
   <script src="./js/module.js"></script>
- 
+
   <?php
-          $pagecode_js_file = "$pagecode.js";
-          $file_dir_name = dirname(__FILE__);
-          $pagecode_js_file_full_path = $file_dir_name ."/../../../$currentURIModule/js/$pagecode_js_file";
-          $objme = AfwSession::getUserConnected();
-          if(file_exists($pagecode_js_file_full_path))
-          {
-            echo "
+  $pagecode_js_file = "$pagecode.js";
+  $file_dir_name = dirname(__FILE__);
+  $pagecode_js_file_full_path = $file_dir_name . "/../../../$currentURIModule/js/$pagecode_js_file";
+  $objme = AfwSession::getUserConnected();
+  if (file_exists($pagecode_js_file_full_path)) {
+    echo "
           <script src='./js/$pagecode_js_file'></script>  
           <!-- auto-js file construction for current page -->
-          ";  
-          }
-          elseif($objme and $objme->isAdmin())
-          {
-            echo "\n<!-- auto-js file construction gived '[module]/js/$pagecode_js_file' not found so ignored : $log_explain -->\n"; 
-          }
-  
-  
+          ";
+  } elseif ($objme and $objme->isAdmin()) {
+    echo "\n<!-- auto-js file construction gived '[module]/js/$pagecode_js_file' not found so ignored : $log_explain -->\n";
+  }
+
+
   include("my_javascripts.php");
   ?>
 

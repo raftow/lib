@@ -10,6 +10,9 @@ class AfwStepsController extends AfwRichController
         private $next_btn_title_arr = array("technical" => 'Next');
         // The object shoud exists when entering step ?
         private $object_mandatory_arr = array("technical" => false);
+        private $customer_mandatory_arr = [];
+        private $lastStepNotRequireCustomer = "";
+
 
         /**
          * @var AFWObject
@@ -58,6 +61,7 @@ class AfwStepsController extends AfwRichController
         }
 
         /**
+         * when we reach finalizeDataFromRequest the step / the tpl could not be changed before we can
          * @return array
          */
         protected function finalizeDataFromRequest(array $data, string $step_name)
@@ -91,6 +95,14 @@ class AfwStepsController extends AfwRichController
                                 }
                         }
                 }
+
+                if ($this->customer_mandatory_arr[$step_name] and !$data["customerObj"]) {
+                        // throw new AfwRuntimeException("Customer should be defined/authenticated at this step : $step_name");
+                        $step_name = $this->lastStepNotRequireCustomer;
+                        if (!$step_name) $step_name = $this->getStepByNum(1);
+                        $data["current_step"] = $this->getStepNumByName($step_name);
+                }
+
 
                 $data = $this->finalizeDataFromRequest($data, $step_name);
 
@@ -131,6 +143,7 @@ class AfwStepsController extends AfwRichController
                 string $next_btn_title,
                 string $place_holder,
                 bool $object_mandatory,
+                bool $customer_mandatory,
         ) {
                 $this->steps_arr[] = $step_name;
                 $this->steps_name_arr[$step_name] = count($this->steps_arr) - 1;
@@ -138,6 +151,8 @@ class AfwStepsController extends AfwRichController
                 $this->next_btn_title_arr[$step_name] = $next_btn_title;
                 $this->steps_place_holder_arr[$step_name] = $place_holder;
                 $this->object_mandatory_arr[$step_name] = $object_mandatory;
+                $this->customer_mandatory_arr[$step_name] = $customer_mandatory;
+                if (!$customer_mandatory) $this->lastStepNotRequireCustomer = $step_name;
         }
 
 
@@ -181,6 +196,8 @@ class AfwStepsController extends AfwRichController
                 $return = $this->object_mandatory_arr[$step_name];
                 return $return;
         }
+
+
 
         public function index(array $request)
         {
@@ -233,12 +250,17 @@ class AfwStepsController extends AfwRichController
                 //if ($this->checkLoggedIn()) {
                 $log = "";
                 $request = $this->saveMyData($request, $request["current_step"]);
-                $log .= "current_step was " . $request["current_step"] . "\n";
-                $request["current_step"] = intval($request["current_step"]) + $step_inc;
-                $log .= "current_step become " . $request["current_step"] . "\n";
-                //die("log rafik 261123 : $log");
-                if ($request["current_step"] < 1) $request["current_step"] = 1;
-                if ($request["current_step"] > $this->maxSteps()) $request["current_step"] = $this->maxSteps();
+
+                // go to next step only if save succeeded and no errors
+                if (!$request["all_error"]) {
+                        // $log .= "current_step was " . $request["current_step"] . "\n";
+                        $request["current_step"] = intval($request["current_step"]) + $step_inc;
+                        // $log .= "current_step become " . $request["current_step"] . "\n";
+                        //die("log rafik 261123 : $log");
+                        if ($request["current_step"] < 1) $request["current_step"] = 1;
+                        if ($request["current_step"] > $this->maxSteps()) $request["current_step"] = $this->maxSteps();
+                }
+
                 return $request;
                 //}
         }
@@ -247,6 +269,7 @@ class AfwStepsController extends AfwRichController
         {
                 list($request, $ok) = $this->validateData($request, $request["current_step"]);
                 if ($ok) $request = $this->saveData($request, $step_inc = 1);
+                // else die("dbg when save_and_next validateData failed : request = " . AfwExportHelper::afwExport($request));
                 $this->showStep($request);
         }
 

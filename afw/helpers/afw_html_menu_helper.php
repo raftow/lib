@@ -76,7 +76,7 @@ class AfwHtmlMenuHelper extends AfwHtmlHelper
             $ord = $objme->id % 5;
             $user_bg_class = "ubg" . $ord;
         } else {
-            $user_picture = '<i class="hzm-container-center hzm-vertical-align-middle hzm-icon-std hzm-user-account fa-user"></i></a>';
+            $user_picture = '<i class="hzm-container-center hzm-vertical-align-middle hzm-icon-std hzm-user-account fa-login"></i></a>';
             $user_account_page = "login.php";
             $user_bg_class = "ubg0";
             $user_admin = "";
@@ -114,7 +114,7 @@ class AfwHtmlMenuHelper extends AfwHtmlHelper
 
         $data_tokens["user_bg_class"] = $user_bg_class;
         $data_tokens["server_bg_class"] = $server_bg_class;
-        
+
         $data_tokens["user_account_page"] = $user_account_page;
         $data_tokens["search_here"] = AfwLanguageHelper::translateKeyword("Search here", $lang);;
         $data_tokens["logo-width"] = AfwSession::config("logo-width", 42, "display", "force-client", $company);

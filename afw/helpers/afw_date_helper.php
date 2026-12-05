@@ -1790,7 +1790,9 @@ class AfwDateHelper
             AfwSession::hzmLog($err_message, "fail");
             $devMode = AfwSession::config('MODE_DEVELOPMENT', false);
             $testMode = AfwSession::config('MODE_TEST', false);
-            if ($devMode or $testMode) throw new AfwRuntimeException($err_message);
+
+            if ($devMode) throw new AfwRuntimeException($err_message);
+            elseif ($testMode) throw new AfwBusinessException($err_message);
             return "[invalid-hdate:$original_hdate]";
         }
         return $hijri_to_greg_arr[$hdate];

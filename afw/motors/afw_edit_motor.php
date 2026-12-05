@@ -735,11 +735,12 @@ class AfwEditMotor
                 $type_input_ret = 'text';
                 $input_name = $col_name;
                 $valaff = AfwDateHelper::displayDate($val);
+                /*
                 if ($valaff) {
                     $valaff_n = 'الموافق لـ ' . AfwDateHelper::hijriToGreg($valaff) . ' نـ';
                 } else {
                     $valaff_n = '';
-                }
+                }*/
 
                 // echo "date=$valaff / $val <br>";
                 include 'tpl/helper_edit_date.php';

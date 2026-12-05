@@ -2329,6 +2329,7 @@ table.display.dataTable.display_ltr.back_trace {
 
 .container {
     width: 100%;
+    max-width: 100% !important;
     background: white;
     padding-right: 0px;
     padding-left: 0px;

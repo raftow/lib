@@ -1005,7 +1005,7 @@ body.hzm_body.login {
 }
 
 .main {
-    background-color: #e4fffa !important;
+    background-color: #e4fffa;
     padding: 10% 0 !important;
     margin: 0px 0px !important;
     height: 100% !important;

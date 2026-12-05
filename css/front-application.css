@@ -2130,6 +2130,8 @@ div.class_input_width_90>div.form-control {
     height: 32px;
     background-color: white;
     min-height: fit-content;
+    float: right;
+    overflow: hidden;
 }
 
 /*  !!!!   Important  !!!!!! */
@@ -4971,6 +4973,13 @@ div.content-annonce>ul {
 .fa-user:before {
     content: "\f007";
 }
+
+.fa-login:before {
+    content: "\f090";
+}
+
+
+
 
 @keyframes attirant {
 
