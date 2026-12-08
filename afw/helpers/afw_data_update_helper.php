@@ -98,7 +98,7 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException("getCurrentCursorDate : no record found in table_update_log for table_name=$table_name");
         }
 
-        return [$result['current_cursor_date'], $result['status'], $result['status_date']];
+        return [$result['current_cursor_date'], $result['status'], $result['status_date'], $result];
     }
 
     public static function get_last_timestamp(string $dbserver, array $table_config, string $forced_job_timestamp, string $default_timestamp)
