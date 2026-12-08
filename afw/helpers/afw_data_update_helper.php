@@ -40,7 +40,12 @@ class AfwDataUpdateHelper
         if ($retreived > 2900) {
             $next_hours_inc = round($hours_inc * 3000 / $retreived);
             if ($next_hours_inc < 1) $next_hours_inc = 1;
-        } else $next_hours_inc = $hours_inc;
+        }
+        elseif ($retreived < 50) {
+            $next_hours_inc = round(1.2*$hours_inc);
+            if($next_hours_inc>144) $next_hours_inc = 144;
+        } 
+        else $next_hours_inc = $hours_inc;
 
         $query_set_current_cursor_date = "update $db_name.table_update_log 
             set current_cursor_date = '$cursor_datetime', 
