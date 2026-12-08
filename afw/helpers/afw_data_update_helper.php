@@ -18,8 +18,18 @@ class AfwDataUpdateHelper
         die();
     }
 
-    public static function setReadyAndCurrentCursorDate(string $dbserver, string $table_name, string $cursor_datetime, int $inserted, int $updated, int $ignored, int $errors, string $db_name = '')
-    {
+    public static function setReadyAndCurrentCursorDate(
+        string $dbserver,
+        string $table_name,
+        string $cursor_datetime,
+        int $inserted,
+        int $updated,
+        int $ignored,
+        int $errors,
+        int $retreived,
+        int $hours_inc,
+        string $db_name = ''
+    ) {
 
         if (! $table_name) {
             throw new AfwRuntimeException('to execute setCurrentCursorDate table_name should be provided');
@@ -27,18 +37,37 @@ class AfwDataUpdateHelper
 
         $now = date("Y-m-d H:i:s");
 
+        if ($retreived > 2900) {
+            $next_hours_inc = round($hours_inc * 3000 / $retreived);
+            if ($next_hours_inc < 1) $next_hours_inc = 1;
+        } else $next_hours_inc = $hours_inc;
+
         $query_set_current_cursor_date = "update $db_name.table_update_log 
             set current_cursor_date = '$cursor_datetime', 
                `status` = 'R', 
                nb_records_inserted = nb_records_inserted + $inserted, 
                nb_records_updated = nb_records_updated + $updated, 
-               nb_records_deleted = nb_records_deleted + $ignored,
+               nb_records_ignored = nb_records_ignored + $ignored,
                nb_errors = nb_errors + $errors,
+               total_retreived = total_retreived + $retreived,
+               nb_retreived = $retreived,
+               nb_hours = $hours_inc,
+               next_hours_inc = $next_hours_inc,
                nb_run = nb_run + 1,
                status_date = '$now'
                where table_name = '$table_name'";
 
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setReadyAndCurrentCursorDate for table_name=$table_name to cursor_date=$cursor_datetime and status=R");
+
+        $query_insert_table_api_log = "insert into $db_name.table_api_log 
+            set table_name = '$table_name',
+               run_time = '$now', 
+               current_cursor_date = '$cursor_datetime', 
+               nb_hours_done = $hours_inc, 
+               nb_records_retrieved = $retreived, 
+               nb_hours_next = $next_hours_inc";
+
+        AfwDB::execQuery($dbserver, $query_insert_table_api_log, "setReadyAndCurrentCursorDate/table_api_log for table_name=$table_name for cursor_date=$cursor_datetime and nb_hours_done = $hours_inc and nb_records_retrieved = $retreived, ");
     }
 
     public static function setCursorTableWorking(string $dbserver, string $table_name, string $db_name = '')
@@ -646,14 +675,12 @@ class AfwDataUpdateHelper
             if ($recursive) {
 
                 if ($pageCount > $currentPage + $max_pages - 1) {
-                    if (! $force_mode) {
-                        throw new AfwRuntimeException("too much pages ($pageCount) max of page $max_pages please use force mode (to-implement)");
-                    } elseif ($force_mode == "do-max-pages") {
+                    if ($force_mode == "do-max-pages") {
                         $oldPageCount = $pageCount;
                         $pageCount = $currentPage + $max_pages - 1;
                         $warning = "page count was $oldPageCount and become $pageCount = $currentPage >> $max_pages pages ";
                     } else {
-                        // do all pages keep $pageCount as is
+                        throw new AfwRuntimeException("too much pages ($pageCount) max of page $max_pages please use force mode (to-implement)");
                     }
                 }
 
