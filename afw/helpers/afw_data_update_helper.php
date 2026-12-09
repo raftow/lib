@@ -27,7 +27,7 @@ class AfwDataUpdateHelper
         int $ignored,
         int $errors,
         int $retreived,
-        int $hours_inc,
+        int $all_minutes_inc,
         string $db_name = ''
     ) {
 
@@ -38,14 +38,14 @@ class AfwDataUpdateHelper
         $now = date("Y-m-d H:i:s");
 
         if ($retreived > 2900) {
-            $next_hours_inc = round($hours_inc * 3000 / $retreived);
-            if ($next_hours_inc < 1) $next_hours_inc = 1;
+            $next_minutes_inc = round($all_minutes_inc * 3000 / $retreived);
+            if ($next_minutes_inc < 1) $next_minutes_inc = 1;
         }
         elseif ($retreived < 50) {
-            $next_hours_inc = round(1.2*$hours_inc);
-            if($next_hours_inc>144) $next_hours_inc = 144;
+            $next_minutes_inc = round(1.2*$all_minutes_inc);
+            if($next_minutes_inc>8640) $next_minutes_inc = 8640; // 6*24*60
         } 
-        else $next_hours_inc = $hours_inc;
+        else $next_minutes_inc = $all_minutes_inc;
 
         $query_set_current_cursor_date = "update $db_name.table_update_log 
             set current_cursor_date = '$cursor_datetime', 
@@ -56,8 +56,8 @@ class AfwDataUpdateHelper
                nb_errors = nb_errors + $errors,
                total_retreived = total_retreived + $retreived,
                nb_retreived = $retreived,
-               nb_hours = $hours_inc,
-               next_hours_inc = $next_hours_inc,
+               nb_minutes = $all_minutes_inc,
+               next_minutes_inc = $next_minutes_inc,
                nb_run = nb_run + 1,
                status_date = '$now'
                where table_name = '$table_name'";
@@ -68,11 +68,11 @@ class AfwDataUpdateHelper
             set table_name = '$table_name',
                run_time = '$now', 
                current_cursor_date = '$cursor_datetime', 
-               nb_hours_done = $hours_inc, 
+               nb_minutes_done = $all_minutes_inc, 
                nb_records_retrieved = $retreived, 
-               nb_hours_next = $next_hours_inc";
+               nb_minutes_next = $next_minutes_inc";
 
-        AfwDB::execQuery($dbserver, $query_insert_table_api_log, "setReadyAndCurrentCursorDate/table_api_log for table_name=$table_name for cursor_date=$cursor_datetime and nb_hours_done = $hours_inc and nb_records_retrieved = $retreived, ");
+        AfwDB::execQuery($dbserver, $query_insert_table_api_log, "setReadyAndCurrentCursorDate/table_api_log for table_name=$table_name for cursor_date=$cursor_datetime and nb_minutes_done = $all_minutes_inc and nb_records_retrieved = $retreived, ");
     }
 
     public static function setCursorTableWorking(string $dbserver, string $table_name, string $db_name = '')
