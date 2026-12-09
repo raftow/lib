@@ -88,6 +88,18 @@ class AfwDataUpdateHelper
         AfwDB::execQuery($dbserver, $query_set_current_cursor_date, "setCursorTableWorking for table_name=$table_name to status=W");
     }
 
+    public static function checkIfSomeJobRunning(string $dbserver, string $db_name = '')
+    {
+        $query_check_if_some_job_running = "select `status` from $db_name.table_update_log where `status` = 'W'";
+
+        $result = AfwDB::getValueFromSQL($dbserver, $query_check_if_some_job_running, 'status');
+        if ($result == 'W') {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public static function getCurrentCursorDate(string $dbserver, array $table_config, string $db_name = '')
     {
 
