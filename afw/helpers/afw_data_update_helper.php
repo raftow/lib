@@ -118,7 +118,7 @@ class AfwDataUpdateHelper
             throw new AfwRuntimeException('to execute getCurrentCursorDate table_name should be provided see your table config : ' . var_export($table_config, true));
         }
 
-        $query_get_current_cursor_date = "select * status_date from $db_name.table_update_log where table_name = '$table_name'";
+        $query_get_current_cursor_date = "select * from $db_name.table_update_log where table_name = '$table_name'";
 
         $result = AfwDB::getRowFromSQL($dbserver, $query_get_current_cursor_date);
         if (! $result) {
