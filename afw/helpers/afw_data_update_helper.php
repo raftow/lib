@@ -47,10 +47,11 @@ class AfwDataUpdateHelper
         }
         elseif ($retreived < 50) {
             $zero_coef = 1.0 + 0.1*(50-$retreived)/50;
+            if($all_minutes_inc<10) $zero_coef += 0.2*(10-$all_minutes_inc)/10;
             
             $nb_months_diff = AfwDateHelper::timeDiffInHours($now, $cursor_datetime)/(30*24);
             if($nb_months_diff>12) $nb_months_diff = 12;
-            $diff_coef = 1.0 + 0.3*(12-$nb_months_diff)/12;
+            $diff_coef = 1.0 + 0.5*$nb_months_diff/12;
             $next_minutes_inc = round(1.2*$diff_coef*$zero_coef*$all_minutes_inc);
             if($next_minutes_inc>8640) $next_minutes_inc = 8640; // 6*24*60
             
