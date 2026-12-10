@@ -13,7 +13,7 @@ class AfwHtmlMenuHelper extends AfwHtmlHelper
         $options = []
     ) {
         $login_template = AfwSession::currentLoginTemplate();
-        $xmodule = AfwSession::currentCompanyOrDepartmentCode();
+        list($current_branch, $current_branch_explanation) = AfwSession::currentBranchCode();
         $module = UfwUrlManager::currentURIModule();
         $company = AfwSession::currentCompany();
         // if($company!="nauss") die("debugg rafik main_company=[$company] should be nauss : _SESSION = ".var_export($_SES SION,true));
@@ -124,12 +124,13 @@ class AfwHtmlMenuHelper extends AfwHtmlHelper
         $data_tokens["run_mode"] = $run_mode;
         $data_tokens["welcome_div"] = $welcome_div;
         if (!$options["img-path"]) $options["img-path"] = "pic/";
-        if (!$options["img-company-path"]) $options["img-company-path"] = "../client-$company/pic";
+        if (!$options["img-company-path"]) $options["img-company-path"] = "../client-$company/logos";
         $data_tokens["img-path"] = $options["img-path"];
         $data_tokens["img-company-path"] = $options["img-company-path"];
 
-        if ($xmodule) $data_tokens["xmodule"] = "-" . $xmodule;
-        else $data_tokens["xmodule"] = "";
+        if ($current_branch) $data_tokens["current_branch"] = "-" . $current_branch;
+        else $data_tokens["current_branch"] = "";
+        $data_tokens["current_branch_explanation"] = $current_branch_explanation;
 
         if ($options["no_calendar"]) {
             $data_tokens["calendar_item_s"] = "<!-- ";

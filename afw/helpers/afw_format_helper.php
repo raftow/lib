@@ -219,6 +219,9 @@ class AfwFormatHelper
 
     final public static function needFormat(string $attribute_type, string $format)
     {
+        if ($attribute_type == "FK") {
+            return false;
+        }
         if ($format) {
             return true;
         }
@@ -614,6 +617,36 @@ class AfwFormatHelper
     }
 
 
+    final public static function formatFloat(mixed $value, string $format)
+    {
+        list($a, $b) = explode('.', $format);
+        // if($attribute) die("$attribute : list($a,$b) = ".$structure["FORMAT"]);
+        if (!$value) {
+            $float_value = 0.0;
+        } elseif (!is_numeric($value)) {
+            // die("dbf rafik formatFloat(mixed $value, string $format)");
+            $float_value = 0.0;
+        } else {
+            $float_value = floatval($value);
+        }
+
+        // $old_float_value = $float_value;
+        $data_to_display = number_format(
+            $float_value,
+            intval($b),
+            '.',
+            ' '
+        );
+        // if($key=="price5") die("$key : list($a,$b) = ".$structure["FORMAT"]." $data_to_display = number_format($old_data_to_display, intval($b), '.', ' ') ");
+        $zero = number_format(0, intval($b), '.', ' ');
+        if ($a == '*' and $data_to_display == $zero) {
+            $data_to_display = '';
+        }
+
+        return $data_to_display;
+    }
+
+
     /**
      * @param AFWObject $obj
      * @param string $key
@@ -626,27 +659,10 @@ class AfwFormatHelper
     final public static function caseNotComplexAttribute($obj, $key, $data_to_display, $structure, $lang = 'ar', $getFormatLink = false)
     {
         $link_to_display = "";
-        if (($structure['TYPE'] == 'FLOAT') and
+        if ((($structure['TYPE'] == 'FLOAT') or ($structure['TYPE'] == 'AMOUNT')) and
             AfwStringHelper::stringStartsWith($structure['FORMAT'], '*.')
         ) {
-            list($a, $b) = explode('.', $structure['FORMAT']);
-            // if($attribute) die("$attribute : list($a,$b) = ".$structure["FORMAT"]);
-            if (!$data_to_display) {
-                $data_to_display = 0;
-            }
-
-            $old_data_to_display = $data_to_display;
-            $data_to_display = number_format(
-                $data_to_display,
-                intval($b),
-                '.',
-                ' '
-            );
-            // if($key=="price5") die("$key : list($a,$b) = ".$structure["FORMAT"]." $data_to_display = number_format($old_data_to_display, intval($b), '.', ' ') ");
-            $zero = number_format(0, intval($b), '.', ' ');
-            if ($a == '*' and $data_to_display == $zero) {
-                $data_to_display = '';
-            }
+            $x = self::formatFloat($data_to_display, $structure['FORMAT']);
             if ($data_to_display and $structure['UNIT']) {
                 $data_to_display .= ' ' . $structure['UNIT'];
             }
@@ -2263,7 +2279,7 @@ class AfwFormatHelper
 
                     if (!$format) $format = "";
                     $attribute_value = $return = AfwFormulaHelper::executeFormulaAttribute($object, $attribute, null, $lang, $what);
-                    if (AfwFormatHelper::needFormat($attribute_type, $format)) {
+                    if (!is_object($attribute_value) and AfwFormatHelper::needFormat($attribute_type, $format)) {
                         $return = AfwFormatHelper::decode($attribute, $attribute_type, $format, $attribute_value, $integrity, $lang, $structure, $object, $translate_if_needed = true);
                     }
 

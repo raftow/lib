@@ -113,7 +113,7 @@ $crst = md5("crst" . date("YmdHis"));
   }
   $company = AfwSession::currentCompany();
   $currentURIModule = UfwUrlManager::currentURIModule();
-  $currentCompanyOrDepartmentCode = AfwSession::currentCompanyOrDepartmentCode(); // current company hrm code or current deprtment code for authenticated user
+  $currentBranchCode = AfwSession::currentBranchCode(); // current company hrm code or current deprtment code for authenticated user
   // useful for logo or some special css to consider
   list($pagecode, $log_explain) = UfwUrlManager::currentPageCode();
 
@@ -197,7 +197,7 @@ $crst = md5("crst" . date("YmdHis"));
   <?php
   }
 
-  if ($main_module and ($currentCompanyOrDepartmentCode != $main_module)) {
+  if ($main_module and ($currentBranchCode != $main_module)) {
   ?>
     <link href="../<?php echo  $main_module ?>/css/module.css?crst=<?php echo $crst ?>" rel="stylesheet" type="text/css" type="text/css">
 
@@ -214,10 +214,10 @@ $crst = md5("crst" . date("YmdHis"));
   }
   ?>
   <?php
-  if ($currentURIModule and $currentCompanyOrDepartmentCode and ($currentURIModule != $currentCompanyOrDepartmentCode)) {
+  if ($currentURIModule and $currentBranchCode and ($currentURIModule != $currentBranchCode)) {
   ?>
-    <link href="/client-<?php echo $company ?>/css/common-<?php echo $currentCompanyOrDepartmentCode ?>.css" rel="stylesheet" type="text/css" type="text/css">
-    <link href="/client-<?php echo $company ?>/css/common-<?php echo $currentCompanyOrDepartmentCode ?>-<?php echo $lang ?>.css" rel="stylesheet" type="text/css" type="text/css">
+    <link href="/client-<?php echo $company ?>/css/common-<?php echo $currentBranchCode ?>.css" rel="stylesheet" type="text/css" type="text/css">
+    <link href="/client-<?php echo $company ?>/css/common-<?php echo $currentBranchCode ?>-<?php echo $lang ?>.css" rel="stylesheet" type="text/css" type="text/css">
 
   <?php
   }

@@ -785,15 +785,34 @@ class AfwSession extends AFWRoot
 
 
         /**
-         * currentCompanyOrDepartmentCode()
-         * @return string
+         * currentBranchCode()
+         * @return array <string, string>
          * returns current company hrm code or current deprtment code for authenticated user. 
          * It is useful for logo or some special css to consider
          */
-        public static function currentCompanyOrDepartmentCode()
+        public static function currentBranchCode()
         {
-                $exec_module = self::currentCompany();
-                if ((!$exec_module) and self::config("x_module_means_company", false)) {
+                $branch_code = "";
+                $explanation = "";
+                $take_branch_name_from_server_name = self::config("take_branch_name_from_server_name", false);
+                if ((!$branch_code) and $take_branch_name_from_server_name) {
+                        $server_name = $_SERVER["SERVER_NAME"];
+                        $server_name_arr = explode(".", $server_name);
+                        if (count($server_name_arr) > 0) {
+                                $branch_code = $server_name_arr[0];
+                                if (is_numeric($branch_code)) $branch_code = ""; // case of IP Address
+                                if ($branch_code == "localhost") $branch_code = "";
+                        }
+                        if ($branch_code) {
+                                $explanation = "srver name found in SERVER_NAME variable : $server_name => branch_code=$branch_code";
+                        } else {
+                                $explanation = " > no srver name found in SERVER_NAME variable : $server_name";
+                        }
+                }
+
+
+
+                if (!$branch_code) {
                         $objme = self::getUserConnected();
                         if ($objme) {
                                 $myOrg = null;
@@ -801,16 +820,40 @@ class AfwSession extends AFWRoot
                                 if ($myOrgId) $myOrg = Orgunit::loadById($myOrgId);
                                 // we simulate our application as a specific application of the user company 
                                 // to load specific css, pictures and may be business rules etc...
-                                if ($myOrg) $exec_module = $myOrg->getVal("hrm_code");
+                                if ($myOrg) {
+                                        $branch_code = $myOrg->getVal("hrm_code");
+                                        if (is_numeric($branch_code)) $branch_code = $myOrg->getVal("crm_code");
+                                        if ($branch_code) {
+                                                $explanation = "branch name found in user's organization : $myOrg (hrm_code or crm_code)";
+                                        } else {
+                                                $explanation = " > no user's organization : $myOrg (id=$myOrgId)";
+                                        }
+                                }
                         }
                 }
 
 
-                if (!$exec_module) {
-                        $exec_module = UfwUrlManager::currentURIModule();
+                if (!$branch_code) {
+                        $branch_code = self::currentCompany();
+                        if ($branch_code) {
+                                $explanation = "branch name found in current company : currentCompany()=$branch_code";
+                        } else {
+                                $explanation .= " > branch name found in current company : currentCompany()=$branch_code";
+                        }
                 }
 
-                return $exec_module;
+                if ((!$branch_code) and $take_branch_name_from_server_name) {
+                        $branch_code = UfwUrlManager::currentURIModule();
+                        if ($branch_code) {
+                                $explanation = "branch name found in URI module : $branch_code";
+                        } else {
+                                $explanation = " > no branch name found in URI module : UfwUrlManager::currentURIModule() = $branch_code";
+                        }
+                }
+
+
+
+                return [$branch_code, $explanation];
         }
 
         public static function unsetUserConnected()

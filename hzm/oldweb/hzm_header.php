@@ -157,9 +157,10 @@ $user_full
                 if (!$config["img-company-path"]) $config["img-company-path"] = $config["img-path"];
                 $data_tokens["img-path"] = $config["img-path"];
                 $data_tokens["img-company-path"] = $config["img-company-path"];
-                $xmodule = AfwSession::currentCompanyOrDepartmentCode();
-                if ($xmodule) $data_tokens["xmodule"] = "-" . $xmodule;
-                else $data_tokens["xmodule"] = "";
+                list($current_branch, $current_branch_explanation) = AfwSession::currentBranchCode();
+                if ($current_branch) $data_tokens["current_branch"] = "-" . $current_branch;
+                else $data_tokens["current_branch"] = "";
+                $data_tokens["current_branch_explanation"] = $current_branch_explanation;
 
                 $data_tokens["calendar_class"] = "calendar_bloc_g";
                 $data_tokens["display_date_year"] = $display_date_year;
@@ -355,7 +356,7 @@ $user_full
 
                         <?php
                         include_once("gpie_body.php");
-                        $file_special_php_page_code = "/../../../$xmodule/special/$pagecode.php";
+                        $file_special_php_page_code = "/../../../$current_branch/special/$pagecode.php";
                         $full_file_special_php_page_code = $file_hzm_dir_name . $file_special_php_page_code;
                         if (!file_exists($full_file_special_php_page_code)) {
                                 echo "<!-- any specific html code to generate here is to put in xxx$file_special_php_page_code";
