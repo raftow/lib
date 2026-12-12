@@ -47,7 +47,7 @@ class AfwDataUpdateHelper
         }
         elseif ($retreived < 500) {
             $zero_coef = 1.0 + 0.1*(500-$retreived)/500;
-            if(($retreived < 150) and ($all_minutes_inc<10)) $zero_coef += 0.2*(10-$all_minutes_inc)/10;
+            if(($retreived < 200) and ($all_minutes_inc<720)) $zero_coef += 0.2*(720-$all_minutes_inc)/720;
             
             $nb_months_diff = AfwDateHelper::timeDiffInHours($now, $cursor_datetime)/(30*24);
             if($nb_months_diff>12) $nb_months_diff = 12;
