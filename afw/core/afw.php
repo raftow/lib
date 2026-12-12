@@ -1316,6 +1316,8 @@ class AFWObject extends AFWRoot
      * @param boolean $distinct
      * @param string  $limit : Optional add limit to query
      * @param string  $order_by : Optional add order by to query
+     * 
+     * @return array
      */
     public function loadCol(
         $col_name,
@@ -2998,8 +3000,8 @@ class AFWObject extends AFWRoot
     }
 
     /**
-     * mfkContain
-     * Set attribute's value in the Search criteria as mfk contained
+     * mfkContain (construct SQL query)
+     * Set attribute's value in the SQL Search criteria as mfk contained
      * @param string $attribute
      * @param string $value
      */
@@ -3008,6 +3010,20 @@ class AFWObject extends AFWRoot
         $sep = self::$mfk_separator;
 
         return $this->where("$attribute like '%" . $sep . $value . $sep . "%'");
+    }
+
+    /**
+     * mfkContain check the current value of mfk field if contain a special value
+     * @param string $attribute
+     * @param string $special_value
+     */
+    public function myMFKValueContain($attribute, $special_value)
+    {
+        $sep = self::$mfk_separator;
+        $special_value_mfk = $sep . $special_value . $sep;
+        $value_mfk = $this->getVal($attribute);
+
+        return AfwStringHelper::stringContain($value_mfk, $special_value_mfk);
     }
 
     /**
@@ -3084,9 +3100,8 @@ class AFWObject extends AFWRoot
                     . '.'
             );
         } else */
-        
-        if(true)
-        {
+
+        if (true) {
             $attribute = AfwStructureHelper::shortNameToAttributeName($this, $attribute);
             $structure = AfwStructureHelper::getStructureOf($this, $attribute);
             if ($structure['UTF8']) {
@@ -3155,9 +3170,8 @@ class AFWObject extends AFWRoot
                     . '.'
             );
         } else */
-        
-        if(true)
-        {
+
+        if (true) {
             $attribute = AfwStructureHelper::shortNameToAttributeName($this, $attribute);
             $structure = AfwStructureHelper::getStructureOf($this, $attribute);
             if ($structure['UTF8']) {
@@ -3197,8 +3211,8 @@ class AFWObject extends AFWRoot
                     . '.'
             );
         } else */
-        
-        if(true){
+
+        if (true) {
             // ajouter " and " seulement si elle n'est pas dans $sql
             $check_and_exists = substr(strtoupper(trim($sql)), 0, 4);
             if ($check_and_exists == 'AND ') {
@@ -3234,8 +3248,8 @@ class AFWObject extends AFWRoot
                     . '.'
             );
         } else*/
-        
-        if(true) {
+
+        if (true) {
             // ajouter " and " seulement si elle n'est pas dans $sql
             $check_or_exists = substr(strtoupper(trim($sql)), 0, 3);
             if ($check_or_exists == 'OR ') {

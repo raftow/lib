@@ -5145,3 +5145,17 @@ table.dataTable.display_ltr tbody th,
 table.dataTable.display_ltr tbody td {
     text-align: left !important;
 }
+
+div.picture>img.item {
+    width: 150px !important;
+}
+
+div.bf.orgunit {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+div.bf.orgunit>a.hzm3-button.hzm3-light-grey.hzm3-block {
+    background-color: transparent !important;
+    border: none !important;
+}
