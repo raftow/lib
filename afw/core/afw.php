@@ -1316,6 +1316,8 @@ class AFWObject extends AFWRoot
      * @param boolean $distinct
      * @param string  $limit : Optional add limit to query
      * @param string  $order_by : Optional add order by to query
+     * 
+     * @return array
      */
     public function loadCol(
         $col_name,

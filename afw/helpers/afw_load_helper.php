@@ -1550,6 +1550,8 @@ class AfwLoadHelper extends AFWRoot
      * @param boolean $distinct
      * @param string  $limit : Optional add limit to query
      * @param string  $order_by : Optional add order by to query
+     * 
+     * @return array
      */
     public static function loadCol(
         &$object,

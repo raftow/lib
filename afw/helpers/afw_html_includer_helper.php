@@ -19,6 +19,7 @@ class AfwHtmlIncluderHelper
     $xtemplate = AfwSession::getCurrentModuleTemplate();
     list($pagecode, $log_explain) = UfwUrlManager::currentPageCode();
     $company = AfwSession::currentCompany();
+    list($branch_code, $explanation) = AfwSession::currentBranchCode();
     $menu_template = AfwSession::currentMenuTemplate();
 
     // mandatory scripts-options can not be disabled
@@ -295,6 +296,7 @@ class AfwHtmlIncluderHelper
     $header .= "       
           <link href='../$main_module/css/module.css?crst=$crst' rel='stylesheet' type='text/css'>
           <link href='../client-$company/css/common-$company.css?crst=$crst' rel='stylesheet' type='text/css'>
+          <link href='../client-$company/css/branch-$branch_code.css?crst=$crst' rel='stylesheet' type='text/css'>
           ";
 
     if ($options["menu"]) {
