@@ -3,13 +3,23 @@
 class AfwSimpleStatsHelper
 {
     private static string $html = "";
-    public static function genereSimpleStatsHtml(string $module_server, string $query, $header_trad=[]) {
+    public static function genereSimpleStatsHtml(string $module_server, string $query, $header_trad = [])
+    {
         $data = AfwDatabase::db_recup_rows($query, $throw_error = true, $throw_analysis_crash = true, $module_server);
-        return AfwShowHelper::tableToHtml($data, $header_trad);        
+        return AfwShowHelper::tableToHtml($data, $header_trad);
     }
 
 
-    public static function genereCrossStatsHtml(string $module_server, string $query, string $stats_code, array $stats_config, $header_trad=[]) {
+    public static function genereCrossStatsHtml(
+        string $module_server,
+        string $query,
+        string $stats_code,
+        array $stats_config,
+        $header_trad = [],
+        $decodeArr = [], 
+        $answerTableArr = [], 
+        $arrColorOf = []
+    ) {
         $lang = AfwLanguageHelper::getGlobalLanguage();
         $statsData = AfwDatabase::db_recup_rows($query, $throw_error = true, $throw_analysis_crash = true, $module_server);
         $config_stats_display_cols = $stats_config['DISPLAY_COLS'];
@@ -20,8 +30,8 @@ class AfwSimpleStatsHelper
         foreach ($config_group_cols as $group_col_index => $group_col_item) {
             $group_cols_arr[] = $group_col_item['COLUMN'];
         }
-        list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) = self::statsDataToStatsCrossArrays($statsData, $config_stats_display_cols, $config_cross_stats_cols, $config_group_cols, $header_trad, $decodeArr=[], $answerTableArr=[], $arrColorOf=[], $lang);
-        return self::outputModeStatsTable($stats_config, $stat_trad, $stats_big_header, $stats_data_arr, $stats_code, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr, $lang);       
+        list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) = self::statsDataToStatsCrossArrays($statsData, $config_stats_display_cols, $config_cross_stats_cols, $config_group_cols, $header_trad, $decodeArr, $answerTableArr, $arrColorOf, $lang);
+        return self::outputModeStatsTable($stats_config, $stat_trad, $stats_big_header, $stats_data_arr, $stats_code, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr, $lang);
     }
 
 
@@ -102,8 +112,8 @@ class AfwSimpleStatsHelper
 
         $col_sum = $config_stats_display_cols[$val_key]['COL_SUM'];
 
-        if(!$stat_trad[$row_key]) $stat_trad[$row_key] = $row_key;
-        if(!$stat_trad["cross_total"]) $stat_trad["cross_total"] = "الإجمالي";
+        if (!$stat_trad[$row_key]) $stat_trad[$row_key] = $row_key;
+        if (!$stat_trad["cross_total"]) $stat_trad["cross_total"] = "الإجمالي";
         $stats_big_header[] = ['col_span' => 2, 'title' => '', 'color' => $big_color];
         $footer_sum_title_arr[$row_key]            = $stat_trad["cross_total"];
 
@@ -114,7 +124,7 @@ class AfwSimpleStatsHelper
         $big_obj_color = '';
 
         $objColList = $answerTableArr[$col_key];
-        if(!$objColList) throw new AfwRuntimeException("statsDataToStatsCrossArrays : no answer-table defined for $col_key in answerTableArr");
+        if (!$objColList) throw new AfwRuntimeException("statsDataToStatsCrossArrays : no answer-table defined for $col_key in answerTableArr");
         /**
          * @var AFWObject $objColItem
          */
@@ -136,7 +146,7 @@ class AfwSimpleStatsHelper
                             $big_category_col_span = 0;
                         }
                         $big_obj_color = $arrColorOf[$big_col_key][$bigValue];
-                        if(!$big_obj_color) $big_obj_color = "black";
+                        if (!$big_obj_color) $big_obj_color = "black";
                         $big_category_display = $bigDisplay;
                         $big_category = $bigValue;
                     }
@@ -201,15 +211,17 @@ class AfwSimpleStatsHelper
     }
 
 
-    private static function addOutput(string $new_html) {
-        self::$html .= $new_html."\n"; 
+    private static function addOutput(string $new_html)
+    {
+        self::$html .= $new_html . "\n";
     }
 
-    private static function renderOutput() {
+    private static function renderOutput()
+    {
         $self_html = self::$html;
         self::$html = "";
         return $self_html;
-}
+    }
 
     /**
      * @param array $stats_config
@@ -450,5 +462,4 @@ class AfwSimpleStatsHelper
 
         return self::renderOutput();
     }
-
 }
