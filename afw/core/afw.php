@@ -7116,8 +7116,7 @@ class AFWObject extends AFWRoot
 
     public function statsColCategory($col, $stats_code)
     {
-        if (AfwStringHelper::stringStartsWith($col, "cross_col")) return "stats_cross_col";
-        else return 'stats_cross_row';
+        return AfwShowHelper::statsColCategory($col);
     }
 
     public function executeItemsMethod($itemsMethod)

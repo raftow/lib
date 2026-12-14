@@ -3480,4 +3480,10 @@ class AfwShowHelper
             . htmlentities($data_errors)  // var_export($desc,true).
             . "'></a>";
     }
+
+
+    public static function statsColCategory(string $col){
+        if (AfwStringHelper::stringStartsWith($col, "cross_col")) return "stats_cross_col";
+        else return 'stats_cross_row';
+    }
 }

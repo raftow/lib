@@ -42,7 +42,7 @@ class AfwDataUpdateHelper
         
 
         if ($retreived > 2900) {
-            $next_minutes_inc = round($all_minutes_inc * 3000 / $retreived);
+            $next_minutes_inc = round($all_minutes_inc * 2900 / $retreived);
             if ($next_minutes_inc < 1) $next_minutes_inc = 1;
         }
         elseif ($retreived < 500) {
