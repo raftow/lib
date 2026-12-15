@@ -23,13 +23,17 @@ class AfwSimpleStatsHelper
         $lang = AfwLanguageHelper::getGlobalLanguage();
         $statsData = AfwDatabase::db_recup_rows($query, $throw_error = true, $throw_analysis_crash = true, $module_server);
         $config_stats_display_cols = $stats_config['DISPLAY_COLS'];
-        $group_cols_arr = [];
+        // $group_cols_arr = [];
         $config_group_cols      = $stats_config['GROUP_COLS'];
         $config_cross_stats_cols      = $stats_config['CROSS_STATS_COLS'];
 
+        /*
         foreach ($config_group_cols as $group_col_index => $group_col_item) {
             $group_cols_arr[] = $group_col_item['COLUMN'];
         }
+        */
+        
+    
         $arr = array(
             'statsData' => $statsData,
             'config_stats_display_cols' => $config_stats_display_cols,
@@ -42,8 +46,25 @@ class AfwSimpleStatsHelper
             'lang' => $lang
         );
 
-        return  "will run statsDataToStatsCrossArrays with : <br>\n" . AfwExportHelper::afwExport($arr);
+        $debugg_log = "rafik dbg genereCrossStatsHtml : will run statsDataToStatsCrossArrays with : <br>\n" . AfwExportHelper::afwExport($arr);
+
+
         list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) = self::statsDataToStatsCrossArrays($statsData, $config_stats_display_cols, $config_cross_stats_cols, $config_group_cols, $header_trad, $decodeArr, $answerTableArr, $arrColorOf, $lang);
+
+        $arrReturned = array(
+            'stat_trad' => $stat_trad,
+            'stats_data_arr' => $stats_data_arr,
+            'stats_big_header' => $stats_big_header,
+            'footer_sum_title_arr' => $footer_sum_title_arr,
+            'footer_total_arr' => $footer_total_arr,
+            'bloc_col_end' => $bloc_col_end,
+            'url_to_show_arr' => $url_to_show_arr,
+        );
+
+        $debugg_log .= "<br>\n <b>has returned</b> : <br>\n" . AfwExportHelper::afwExport($arrReturned);
+
+        return $debugg_log;
+
         return self::outputModeStatsTable($stats_config, $stat_trad, $stats_big_header, $stats_data_arr, $stats_code, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr, $lang);
     }
 

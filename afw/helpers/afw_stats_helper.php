@@ -535,7 +535,7 @@ class AfwStatsHelper
             }
             list($sql, $statsData) = AfwSqlHelper::multipleAggregFunction($myClassInstance, $arrAggregFunctions, $group_cols_list_sql, true, true, $filter_arr);
             $case = "multipleAggregFunction";
-            // die( "sql=$sql => res=".var_export( $statsData, true ) );
+            // die( "rafik dbg modeStatsInitialization sql=$sql => res=".var_export( $statsData, true ) );
             $stats_big_header = null;
             if ($config_cross_stats_cols) {
                 list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) =
