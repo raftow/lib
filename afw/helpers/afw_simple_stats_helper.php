@@ -215,6 +215,8 @@ class AfwSimpleStatsHelper
                 $stats_data_arr[$row_id] = array();
                 $stats_data_arr[$row_id][$row_key] = $group_col_show_arr[$row_key];
             }
+
+            die("row_id = $row_id = group_col_show_arr[${row_key}_value] col_id = $col_id = group_col_show_arr[${col_key}_value] objColList=" . var_export($objColList, true));
             reset($objColList);
             foreach ($objColList as $objColItemId => $objColItem) {
                 if (is_object($objColItem) and $objColItem->id and $objColItem->getShortDisplay($lang)) {
