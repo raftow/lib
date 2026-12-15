@@ -251,6 +251,7 @@ class AfwSimpleStatsHelper
                         $stats_data_arr[$row_id]["cross_total"] += $stats_value;
                     }
                 }
+                else die("rafik dbg 20261215 ($col_id != $objColItemId) or !objColItemDisplay = $objColItemDisplay");
             }
         }
 
