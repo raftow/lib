@@ -33,7 +33,7 @@ class AfwSimpleStatsHelper
         }
         */
         
-    
+        /*
         $arr = array(
             'statsData' => $statsData,
             'config_stats_display_cols' => $config_stats_display_cols,
@@ -47,10 +47,10 @@ class AfwSimpleStatsHelper
         );
 
         $debugg_log = "rafik dbg genereCrossStatsHtml : will run statsDataToStatsCrossArrays with : <br>\n" . AfwExportHelper::afwExport($arr);
-
+        */
 
         list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) = self::statsDataToStatsCrossArrays($statsData, $config_stats_display_cols, $config_cross_stats_cols, $config_group_cols, $header_trad, $decodeArr, $answerTableArr, $arrColorOf, $lang);
-
+        /*
         $arrReturned = array(
             'stat_trad' => $stat_trad,
             'stats_data_arr' => $stats_data_arr,
@@ -63,7 +63,7 @@ class AfwSimpleStatsHelper
 
         $debugg_log .= "<br>\n <b>has returned</b> : <br>\n" . AfwExportHelper::afwExport($arrReturned);
 
-        return $debugg_log;
+        return $debugg_log;*/
 
         return self::outputModeStatsTable($stats_config, $stat_trad, $stats_big_header, $stats_data_arr, $stats_code, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr, $lang);
     }
