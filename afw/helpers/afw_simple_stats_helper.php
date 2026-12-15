@@ -163,7 +163,7 @@ class AfwSimpleStatsHelper
          * @var AFWObject $objColItem
          */
         foreach ($objColList as $objColItemId => $objColItem) {
-            if ($objColItem->id and $objColItem->getShortDisplay($lang)) {
+            if (is_object($objColItem) and $objColItem->id and $objColItem->getShortDisplay($lang)) {
                 $cross_col = "cross_col_" . $objColItemId;
                 $stat_trad[$cross_col] = $objColItem->getShortDisplay($lang);
                 $bigDisplay = null;
@@ -187,6 +187,10 @@ class AfwSimpleStatsHelper
                     $big_category_col_span++;
                 }
             }
+            elseif(is_string($objColItem)) {
+                $cross_col = "cross_col_" . $objColItemId;
+                $stat_trad[$cross_col] = $objColItem;
+            }
         }
 
         if ($big_category_col_span and $big_category_display) {
@@ -203,8 +207,8 @@ class AfwSimpleStatsHelper
 
         foreach ($statsData as $stats_curr_row => $statsRow) {
             $group_col_show_arr = self::prepareShowRow($decodeArr, $config_group_cols, $statsRow, $lang);
-            $inputArr = array('decodeArr' => $decodeArr, 'config_group_cols' => $config_group_cols, 'statsRow' => $statsRow, 'lang' => $lang);
-            die("rafik dbg self::prepareShowRow of :".AfwExportHelper::afwExport($inputArr)." \n<br> returned ".AfwExportHelper::afwExport($group_col_show_arr));
+            // $inputArr = array('decodeArr' => $decodeArr, 'config_group_cols' => $config_group_cols, 'statsRow' => $statsRow, 'lang' => $lang);
+            // die("rafik dbg self::prepareShowRow of :".AfwExportHelper::afwExport($inputArr)." \n<br> returned ".AfwExportHelper::afwExport($group_col_show_arr));
             $row_id = $group_col_show_arr[$row_key . "_value"];
             $col_id = $group_col_show_arr[$col_key . "_value"];
             if (!$stats_data_arr[$row_id]) {
