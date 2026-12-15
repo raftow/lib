@@ -201,7 +201,7 @@ table.dataTable.display tbody td {
 }
 
 table.dataTable.display.stats_table tbody td {
-    font-weight: bold;
+    font-weight: normal;
 }
 
 

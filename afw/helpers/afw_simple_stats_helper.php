@@ -3,10 +3,12 @@
 class AfwSimpleStatsHelper
 {
     private static string $html = "";
-    public static function genereSimpleStatsHtml(string $module_server, string $query, $header_trad = [])
+    public static function genereSimpleStatsHtml(string $module_server, string $query, $header_trad = []) : string
     {
         $data = AfwDatabase::db_recup_rows($query, $throw_error = true, $throw_analysis_crash = true, $module_server);
-        return AfwShowHelper::tableToHtml($data, $header_trad);
+        list($html, $ids) = AfwShowHelper::tableToHtml($data, $header_trad);
+
+        return $html;
     }
 
 
