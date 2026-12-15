@@ -16,8 +16,8 @@ class AfwSimpleStatsHelper
         string $stats_code,
         array $stats_config,
         $header_trad = [],
-        $decodeArr = [], 
-        $answerTableArr = [], 
+        $decodeArr = [],
+        $answerTableArr = [],
         $arrColorOf = []
     ) {
         $lang = AfwLanguageHelper::getGlobalLanguage();
@@ -30,6 +30,19 @@ class AfwSimpleStatsHelper
         foreach ($config_group_cols as $group_col_index => $group_col_item) {
             $group_cols_arr[] = $group_col_item['COLUMN'];
         }
+        $arr = array(
+            'statsData' => $statsData,
+            'config_stats_display_cols' => $config_stats_display_cols,
+            'config_cross_stats_cols' => $config_cross_stats_cols,
+            'config_group_cols' => $config_group_cols,
+            'header_trad' => $header_trad,
+            'decodeArr' => $decodeArr,
+            'answerTableArr' => $answerTableArr,
+            'arrColorOf' => $arrColorOf,
+            'lang' => $lang
+        );
+
+        return  "will run statsDataToStatsCrossArrays with : <br>\n" . AfwExportHelper::afwExport($arr);
         list($stat_trad, $stats_data_arr, $stats_big_header, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr) = self::statsDataToStatsCrossArrays($statsData, $config_stats_display_cols, $config_cross_stats_cols, $config_group_cols, $header_trad, $decodeArr, $answerTableArr, $arrColorOf, $lang);
         return self::outputModeStatsTable($stats_config, $stat_trad, $stats_big_header, $stats_data_arr, $stats_code, $footer_sum_title_arr, $footer_total_arr, $bloc_col_end, $url_to_show_arr, $lang);
     }
