@@ -810,9 +810,9 @@ class AfwSession extends AFWRoot
                         }
                 }
 
+                $branch_from_authenticated_employee = self::config("branch-from-authenticated-employee", false);
 
-
-                if (!$branch_code) {
+                if ($branch_from_authenticated_employee and !$branch_code) {
                         $objme = self::getUserConnected();
                         if ($objme) {
                                 $myOrg = null;
@@ -833,21 +833,24 @@ class AfwSession extends AFWRoot
                 }
 
 
+                
+
+                $take_branch_name_from_uri_module = self::config("take_branch_name_from_uri_module", false);
+                if ((!$branch_code) and $take_branch_name_from_uri_module) {
+                        $branch_code = UfwUrlManager::currentURIModule();
+                        if ($branch_code) {
+                                $explanation = "branch name found in URI module : $branch_code";
+                        } else {
+                                $explanation = " > no branch name found in URI module : UfwUrlManager::currentURIModule() = $branch_code";
+                        }
+                }
+
                 if (!$branch_code) {
                         $branch_code = self::currentCompany();
                         if ($branch_code) {
                                 $explanation = "branch name found in current company : currentCompany()=$branch_code";
                         } else {
                                 $explanation .= " > branch name found in current company : currentCompany()=$branch_code";
-                        }
-                }
-
-                if ((!$branch_code) and $take_branch_name_from_server_name) {
-                        $branch_code = UfwUrlManager::currentURIModule();
-                        if ($branch_code) {
-                                $explanation = "branch name found in URI module : $branch_code";
-                        } else {
-                                $explanation = " > no branch name found in URI module : UfwUrlManager::currentURIModule() = $branch_code";
                         }
                 }
 
