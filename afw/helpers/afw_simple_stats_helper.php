@@ -217,7 +217,13 @@ class AfwSimpleStatsHelper
             }
             reset($objColList);
             foreach ($objColList as $objColItemId => $objColItem) {
-                if (($col_id == $objColItemId) and $objColItem->id and $objColItem->getShortDisplay($lang)) {
+                if (is_object($objColItem) and $objColItem->id and $objColItem->getShortDisplay($lang)) {
+                    $objColItemDisplay = $objColItem->getShortDisplay($lang);
+                }
+                elseif(is_string($objColItem)) {
+                    $objColItemDisplay = $objColItem;
+                }
+                if (($col_id == $objColItemId) and $objColItemDisplay) {
                     $cross_col = "cross_col_" . $objColItemId;
                     $stats_value = $stats_data_arr[$row_id][$cross_col] = $statsRow[$val_key] ? $statsRow[$val_key] : 0;
                     // die("col_key=$col_key row_key=$row_key val_key=$val_key statsRow[$val_key] = $stats_value statsRow=" . var_export($statsRow, true) . "<br> stats_data_arr=" . var_export($stats_data_arr, true));
