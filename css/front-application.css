@@ -3257,6 +3257,9 @@ screen and (max-width: 660px) {
     padding-top: 10px !important;
     font-size: 100% !important;
     font-family: title;
+    float: right;
+    width: 100%;
+    min-height: max-content;
 }
 
 .form-group {
@@ -5158,4 +5161,8 @@ div.bf.orgunit {
 div.bf.orgunit>a.hzm3-button.hzm3-light-grey.hzm3-block {
     background-color: transparent !important;
     border: none !important;
+}
+
+.hzm_data.hzm_data_galery_html.form-control {
+    min-height: min-content;
 }

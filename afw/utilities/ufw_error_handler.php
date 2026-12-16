@@ -38,7 +38,7 @@ if ((!function_exists("ufwErrorHandler")) and (!function_exists("ufwExceptionHan
     function cleanLineCode($line)
     {
         $line = str_replace("\n", "", $line);
-        $line = strip_tags($line);
+        $line = htmlentities($line);
 
         return $line;
     }
@@ -58,6 +58,7 @@ if ((!function_exists("ufwErrorHandler")) and (!function_exists("ufwExceptionHan
                     $line_num = $i + 1;
                     if ($i == $line - 1) $class_line_error = "line";
                     else $class_line_error = "";
+
                     $line_of_code = cleanLineCode($lines[$i]);
                     echo "<li class='$class_line_error'><div class='linenum'>$line_num</div>$line_of_code</li>";
                 }

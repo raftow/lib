@@ -505,4 +505,18 @@ class AfwMomkenObject extends AFWObject
             return $classAC::additional_idn_types();
         } else return array();
     }
+
+
+    public function calcBtn_close_html($what = 'value')
+    {
+        return "<div class='hzm_minibox_container'>
+                <input  type=\"button\"  
+                    class='hzm_minibox_close' 
+                    onclick=\"window.close();\" value=\"رجوع\">
+                </input>
+                    
+            </div>
+        
+        ";
+    }
 }

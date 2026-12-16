@@ -150,7 +150,7 @@ class AfwController extends AFWRoot
                 return ob_get_clean();
         }
 
-        public function renderHzm($view_name, $object, $data, $structure = "", $objme = null, $public_show = false)
+        public function renderHzm(string $view_name, AFWObject $object, array $data, $structure = "", $objme = null, $public_show = false)
         {
                 $token_arr = [];
                 foreach ($data as $key => $value) $token_arr["[$key]"] = $value;

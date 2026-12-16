@@ -3843,7 +3843,8 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
     /* do not change anymore and make more than 180px */
 }
 
-.width_pct_50 {
+.width_pct_50,
+.width_big_50 {
     width: 49% !important;
     margin-right: 0.5%;
     min-width: 170px;
@@ -3877,6 +3878,10 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
         width: 48% !important;
     }
 
+    .width_big_50 {
+        width: 100% !important;
+    }
+
     .width_pct_50 {
         width: 48% !important;
     }
@@ -3899,6 +3904,10 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
 
     .width_pct_33 {
         width: 48% !important;
+    }
+
+    .width_big_50 {
+        width: 100% !important;
     }
 
     .width_pct_50 {
@@ -3925,6 +3934,10 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
         width: 48% !important;
     }
 
+    .width_big_50 {
+        width: 100% !important;
+    }
+
     .width_pct_50 {
         width: 48% !important;
     }
@@ -3948,6 +3961,10 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
         width: 48% !important;
     }
 
+    .width_big_50 {
+        width: 100% !important;
+    }
+
     .width_pct_50 {
         width: 100% !important;
     }
@@ -3968,6 +3985,10 @@ rafik : please do not remove comment it is not ok css for my fixed tabs (job-eli
     }
 
     .width_pct_33 {
+        width: 100% !important;
+    }
+
+    .width_big_50 {
         width: 100% !important;
     }
 
@@ -8267,4 +8288,22 @@ button.btn-red {
 
 div#div_data_menuBfList {
     min-height: fit-content;
+}
+
+.hzm_minibox_container {
+    float: right;
+    width: 100%;
+}
+
+.hzm_minibox_close {
+    background-color: #245f91;
+    color: #fff;
+    font-size: 14px !important;
+    border: none;
+    padding: 12px;
+    width: 40%;
+    margin-right: 30%;
+    min-width: 150px;
+    margin-top: 15px;
+    margin-bottom: 35px;
 }

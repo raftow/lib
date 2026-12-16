@@ -265,7 +265,7 @@ class AFWObject extends AFWRoot
                 $def_val_force = true;
             }
         } else {
-            // if(($field_name=="act ive") and static::$TABLE == "bus_seat") die("struct = ".var_export($struct,true));
+            // if(($field_name=="act ive") and static::$TABLE == "bus_seat") d ie("struct = ".var_export($struct,true));
             $def_val = $struct['DEFAUT'];
             $def_val_force = $struct['DEFAULT_FORCE'];
         }
@@ -286,12 +286,12 @@ class AFWObject extends AFWRoot
             if ($def_val || $def_val_force) {
                 $this->setAfieldValue($field_name, $def_val);
                 $this->setAfieldDefaultValue($field_name, $def_val);
-                // if(($field_name=="act ive") and static::$TABLE == "bus_seat") die("this->FIELDS_INITED after setAfieldDefaultValue($field_name, $def_val) = ".var_export($this->FIELDS_INITED,true));
+                // if(($field_name=="act ive") and static::$TABLE == "bus_seat") d ie("this->FIELDS_INITED after setAfieldDefaultValue($field_name, $def_val) = ".var_export($this->FIELDS_INITED,true));
             }
         }
 
         $this->initObject();
-        // if(static::$TABLE == "bus_seat") die("this->FIELDS_INITED = ".var_export($this->FIELDS_INITED,true));
+        // if(static::$TABLE == "bus_seat") d ie("this->FIELDS_INITED = ".var_export($this->FIELDS_INITED,true));
     }
 
     public function getMyAnswerTableAndModuleFor($attribute, $struct = null)
@@ -336,7 +336,7 @@ class AFWObject extends AFWRoot
         $repare = true
     ) {
         $return = static::afwDbStructure($return_type, $attribute, 'all', null, null, $repare);
-        // if(($attribute == "applicantFileList") and !$return) die(static::$TABLE." :: afwDbStructure(return_type=$return_type, $attribute, 'all', null, null, repare=$repare) returned empty value");
+        // if(($attribute == "applicantFileList") and !$return) d ie(static::$TABLE." :: afwDbStructure(return_type=$return_type, $attribute, 'all', null, null, repare=$repare) returned empty value");
         return $return;
     }
 
@@ -493,7 +493,7 @@ class AFWObject extends AFWRoot
     protected function tableQueried($sql, $row_count, $affected_row_count)
     {
         if ($this->debuggTableQueries($sql))
-            die("tableQueried : $sql, row_count=$row_count, affected_row_count=$affected_row_count");
+            AfwRunHelper::safeDie("tableQueried : $sql, row_count=$row_count, affected_row_count=$affected_row_count");
         // or @toReImplement in subclasses
     }
 
@@ -891,7 +891,7 @@ class AFWObject extends AFWRoot
         /*
          * if($obj->id == '1114138306')
          * {
-         *     die("rafik for 1114138306 : avoid_if_filled_fields = ".var_export($avoid_if_filled_fields,true)." fields0 = ".var_export($fields0,true));
+         *     d ie("rafik for 1114138306 : avoid_if_filled_fields = ".var_export($avoid_if_filled_fields,true)." fields0 = ".var_export($fields0,true));
          * }
          */
 
@@ -901,7 +901,7 @@ class AFWObject extends AFWRoot
             $this->commit();
 
         if (in_array('xxxxxx', $fields1) or (trim($this->getVal('lastname')) == '-----xxxx')) {
-            die('syncSameFieldsWith :::: obj=' . var_export($obj, true)
+            AfwRunHelper::safeDie('syncSameFieldsWith :::: obj=' . var_export($obj, true)
                 . "<br>\n<br>\n<br>\n<br>\n<br>\n this=" . var_export($this, true)
                 . "<br>\n<br>\n<br>\n<br>\n<br>\n fields0=" . var_export($fields0, true)
                 . "<br>\n<br>\n<br>\n<br>\n<br>\n fields1=" . var_export($fields1, true));
@@ -972,14 +972,14 @@ class AFWObject extends AFWRoot
                             else
                                 $fields_updated[] = $field_name . " was '$old_val' become '$val' explanation : $erase_even_if_filled_log";
                         } else if ($field_name == $field_name_to_debugg)
-                            die("val=$val empty or same as old_val=$old_val ");
+                            AfwRunHelper::safeDie("val=$val empty or same as old_val=$old_val ");
                     } else if ($field_name == $field_name_to_debugg)
-                        die("old_val=$old_val is filled or $field_name is in avoid_if_filled_fields=" . var_export($avoid_if_filled_fields, true) . ' ??');
+                        AfwRunHelper::safeDie("old_val=$old_val is filled or $field_name is in avoid_if_filled_fields=" . var_export($avoid_if_filled_fields, true) . ' ??');
                 } else if ($field_name == $field_name_to_debugg)
-                    die("$field_name_to_debugg is in UNIQUE_KEY");
+                    AfwRunHelper::safeDie("$field_name_to_debugg is in UNIQUE_KEY");
             } else {
                 if ($field_name == $field_name_to_debugg)
-                    die("is_settable=$is_settable except_fields[$field_name]=" . $exception_fields[$field_name]);
+                    AfwRunHelper::safeDie("is_settable=$is_settable except_fields[$field_name]=" . $exception_fields[$field_name]);
             }
         }
 
@@ -1434,7 +1434,7 @@ class AFWObject extends AFWRoot
 
         /*if(static::$TABLE=="application_desire")
         {
-            die("For This debugged table pk_field=$return this=".var_export($this, true));
+            d ie("For This debugged table pk_field=$return this=".var_export($this, true));
         }*/
 
         return $return;
@@ -1522,7 +1522,7 @@ class AFWObject extends AFWRoot
             /*
              * if((!$all_null) and count($this->PK_MULTIPLE_ARR)==8)
              * {
-             *     die("pk_val_arr = ".var_export($pk_val_arr,true)."<br> MPK = ".var_export($this->PK_MULTIPLE_ARR,true)."<br> FVAL = ".var_export($this->getAllfieldValues(),true));
+             *     d ie("pk_val_arr = ".var_export($pk_val_arr,true)."<br> MPK = ".var_export($this->PK_MULTIPLE_ARR,true)."<br> FVAL = ".var_export($this->getAllfieldValues(),true));
              * }
              */
             if ($force_sep) {
@@ -1534,7 +1534,7 @@ class AFWObject extends AFWRoot
             }
             return implode($sep, $pk_val_arr);
         } else {
-            // if(static::$TABLE == "auser") $this->lightSafeDie("get ID : this->getAfieldValue(".$this->getPKField().") = ".$this->getAfieldValue($this->getPKField()) ." this->getAllfieldValues() = ".var_export($this->getAllfieldValues(),true));
+            // if(static::$TABLE == "auser") $this->lightSafed ie("get ID : this->getAfieldValue(".$this->getPKField().") = ".$this->getAfieldValue($this->getPKField()) ." this->getAllfieldValues() = ".var_export($this->getAllfieldValues(),true));
             return $this->getAfieldValue($this->getPKField());
         }
     }
@@ -1629,7 +1629,7 @@ class AFWObject extends AFWRoot
         if ($struct["CATEGORY"] == "FORMULA") $value = $this->getFormuleResult($attribute, 'value');
         else $value = $this->getVal($attribute);
 
-        // if ($attribute == "is_enum") die("attribute=$attribute, [$value] =  this->getVal/calc($attribute) ");
+        // if ($attribute == "is_enum") d ie("attribute=$attribute, [$value] =  this->getVal/calc($attribute) ");
 
         if (!$value) {
             $value = $def_val;
@@ -1688,7 +1688,7 @@ class AFWObject extends AFWRoot
     {
         $attribute_old = $attribute;
         $attribute = AfwStructureHelper::shortNameToAttributeName($this, $attribute_old);
-        // die("attribute_old=$attribute_old, $attribute = $attribute_old");
+        // d ie("attribute_old=$attribute_old, $attribute = $attribute_old");
 
         if (!$struct)
             $struct = AfwStructureHelper::getStructureOf($this, $attribute);
@@ -1847,7 +1847,7 @@ class AFWObject extends AFWRoot
      */
     public function getAttributeLabel($attribute, $lang = 'ar', $short = false, $AIT = true)
     {
-        // die("calling getAttributeLabel($attribute, $lang, short=$short)");
+        // d ie("calling getAttributeLabel($attribute, $lang, short=$short)");
         return AfwLanguageHelper::getAttributeTranslation($this, $attribute, $lang, $short, $AIT);
     }
 
@@ -2009,7 +2009,7 @@ class AFWObject extends AFWRoot
         }
 
         $this->arr_erros = AfwDataQualityHelper::getDataErrors($this, $langue, true, $force, $returnErrorsStep, $ignore_fields_arr, null, $stop_on_first_error, $start_step, $end_step, false, $checkPoles);
-        // die("showErrorsAsSessionWarnings:: getDataErrors($langue, true, $force, $returnErrorsStep, $ignore_fields_arr, null, $stop_on_first_error, $start_step, $end_step) => ".var_export($dataErr,true));
+        // d ie("showErrorsAsSessionWarnings:: getDataErrors($langue, true, $force, $returnErrorsStep, $ignore_fields_arr, null, $stop_on_first_error, $start_step, $end_step) => ".var_export($dataErr,true));
         $is_ok = (count($this->arr_erros) == 0);
         if (!$returnErrors)
             return $is_ok;
@@ -2342,7 +2342,7 @@ class AFWObject extends AFWRoot
      */
     public function decode($attribute, $format = '', $integrity = false, $lang = 'ar')
     {
-        // if($attribute == "session_status_id") die("decode($attribute, $format, $integrity)");
+        // if($attribute == "session_status_id") d ie("decode($attribute, $format, $integrity)");
         if (strtolower($format) == 'value') {
             $return = $this->getVal($attribute);
             // $case = "this->getVal($attribute)";
@@ -2350,7 +2350,7 @@ class AFWObject extends AFWRoot
             $return = $this->get($attribute, 'decodeme', $format, $integrity, false, true, $lang);
             // $case = "this->get($attribute,decodeme,$format, $integrity, false, true, $lang)";
         }
-        // if($attribute == "college_id") die("rafik debugging ... case = $case = $return");
+        // if($attribute == "college_id") d ie("rafik debugging ... case = $case = $return");
         return $return;
     }
 
@@ -2439,7 +2439,7 @@ class AFWObject extends AFWRoot
          *     $value == $old_value and
          *     AfwStringHelper::stringContain($value, 'ر')
          * ) {
-         *     die(
+         *     d ie(
          *         "value_exists=$value_exists,value_same=$value_same,old_value=" .
          *             var_export($old_value, true) .
          *             ',value=' .
@@ -2475,7 +2475,7 @@ class AFWObject extends AFWRoot
             /*
              * if(($attribute=="email"))
              * {
-             *     die(" nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->getAfieldValue($attribute) = ".$this->getAfieldValue($attribute));
+             *     d ie(" nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->getAfieldValue($attribute) = ".$this->getAfieldValue($attribute));
              * }
              */
             if ($nothing_updated) {
@@ -2485,7 +2485,7 @@ class AFWObject extends AFWRoot
             } elseif ($simul_do_not_save) {
                 // $this->debugg_simul_do_not_save_to = $value;
                 // it means it is simulation only
-                // if(($attribute=="email")) die(" nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->FIELDS_UPDATED=".var_export($this->FIELDS_UPDATED,true));
+                // if(($attribute=="email")) d ie(" nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->FIELDS_UPDATED=".var_export($this->FIELDS_UPDATED,true));
             } elseif ($this->FIELDS_UPDATED[$attribute]) {
                 // it means updated twice we keep storing the first value before first update
             } else {
@@ -2513,7 +2513,7 @@ class AFWObject extends AFWRoot
 
             $return = true;
         }
-        // if(($attribute=="email")) die("value_doesnt_exist_and_set_to_empty_and_no_force=$value_doesnt_exist_and_set_to_empty_and_no_force, value_exists_and_same_and_no_force=$value_exists_and_same_and_no_force return =$return, nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->FIELDS_UPDATED=".var_export($this->FIELDS_UPDATED,true));
+        // if(($attribute=="email")) d ie("value_doesnt_exist_and_set_to_empty_and_no_force=$value_doesnt_exist_and_set_to_empty_and_no_force, value_exists_and_same_and_no_force=$value_exists_and_same_and_no_force return =$return, nothing_updated = $nothing_updated, simul_do_not_save = $simul_do_not_save id=".$this->getId().", attribute=$attribute, value = $value, this->FIELDS_UPDATED=".var_export($this->FIELDS_UPDATED,true));
 
         return $return;
     }
@@ -2617,20 +2617,20 @@ class AFWObject extends AFWRoot
         if (!$struct)
             $struct = AfwStructureHelper::getStructureOf($this, $attribute);
 
-        // if($attribute=="nasrani_birth_date") die("afterSetOfAttribute($attribute) -> struct : ".var_export($struct,true));
+        // if($attribute=="nasrani_birth_date") d ie("afterSetOfAttribute($attribute) -> struct : ".var_export($struct,true));
         if ($struct['DATE_CONVERT'] == 'NASRANI') {
             $attribute_original = $struct['ORIGINAL_ATTRIBUTE'];
             if (!$attribute_original) {
                 $attribute_original = str_replace('nasrani_', '', $attribute);
             }
-            // die("afterSetOfAttribute($attribute) -> update of $attribute_original");
+            // d ie("afterSetOfAttribute($attribute) -> update of $attribute_original");
             if ($attribute_original) {
                 $nasrani_val = $newvalue;
                 $this->set(
                     $attribute_original,
                     AfwDateHelper::to_hijri($nasrani_val)
                 );
-                // die("afterSetOfAttribute : $attribute, $attribute_original = to_hijri($nasrani_val) = ".$this->getVal($attribute_original));
+                // d ie("afterSetOfAttribute : $attribute, $attribute_original = to_hijri($nasrani_val) = ".$this->getVal($attribute_original));
             }
         }
 
@@ -2700,7 +2700,7 @@ class AFWObject extends AFWRoot
     {
         if (AfwStructureHelper::fieldExists($this, 'draft')) {
             // $cl = $this->getMyClass();
-            // if($cl == "Student") die("$cl has draft field");
+            // if($cl == "Student") d ie("$cl has draft field");
             return $this->estDraft();
         }
         // rafik : if draft is not defined all are drafts and no error considered if
@@ -2803,14 +2803,14 @@ class AFWObject extends AFWRoot
 
     final public function getDebuggAttributeValue($attribute)
     {
-        // if(AfwStringHelper::stringStartsWith($attribute,"mfk_val_city1_hotel_mfk")) die("getDebuggAttributeValue($attribute) : this->debuggs => ".var_export($this->debuggs,true));
+        // if(AfwStringHelper::stringStartsWith($attribute,"mfk_val_city1_hotel_mfk")) d ie("getDebuggAttributeValue($attribute) : this->debuggs => ".var_export($this->debuggs,true));
         return $this->debuggs[$attribute];
     }
 
     public final function setDebuggAttributeValue($attribute, $value)
     {
         $this->debuggs[$attribute] = $value;
-        // if(AfwStringHelper::stringStartsWith($attribute,"mfk_val_city1_hotel_mfk")) die("setDebuggAttributeValue($attribute, $value) : this->debuggs => ".var_export($this->debuggs,true));
+        // if(AfwStringHelper::stringStartsWith($attribute,"mfk_val_city1_hotel_mfk")) d ie("setDebuggAttributeValue($attribute, $value) : this->debuggs => ".var_export($this->debuggs,true));
     }
 
     public function easyModeNotOptim()
@@ -3040,7 +3040,7 @@ class AFWObject extends AFWRoot
         // overridde your code here
         /*if((get_class($this)=="Application") and ($attribute=="idn"))
         {
-            die("after select $attribute getSQL() = ".$this->getSQL());
+            d ie("after select $attribute getSQL() = ".$this->getSQL());
         }*/
     }
 
@@ -3481,7 +3481,7 @@ class AFWObject extends AFWRoot
     public function getUpdateUserId()
     {
         $return = $this->getVal($this->fld_UPDATE_USER_ID());
-        // if(!$return) die(var_export($this,true));
+        // if(!$return) d ie(var_export($this,true));
         return $return;
     }
 
@@ -3885,7 +3885,7 @@ class AFWObject extends AFWRoot
             if (!$lang)
                 $lang = AfwLanguageHelper::getGlobalLanguage();
             $this->DISPLAY_FIELD = $this->DISPLAY_FIELD_BY_LANG[$lang];
-            // die(var_export($this->DISPLAY_FIELD, true)."=this->DISPLAY_FIELD = this->DISPLAY_FIELD_BY_LANG[$lang] this->DISPLAY_FIELD_BY_LANG=" . var_export($this->DISPLAY_FIELD_BY_LANG,true));
+            // d ie(var_export($this->DISPLAY_FIELD, true)."=this->DISPLAY_FIELD = this->DISPLAY_FIELD_BY_LANG[$lang] this->DISPLAY_FIELD_BY_LANG=" . var_export($this->DISPLAY_FIELD_BY_LANG,true));
         }
 
         return $this->DISPLAY_FIELD;
@@ -3899,7 +3899,7 @@ class AFWObject extends AFWRoot
         $sep = $this->DISPLAY_SEPARATOR;
         if (!$sep)
             $sep = $implodeChar;
-        // if ($this instanceof Applicant) die("df is ".var_export($this->DISPLAY_FIELD,true));
+        // if ($this instanceof Applicant) d ie("df is ".var_export($this->DISPLAY_FIELD,true));
         if (!$this->id) {
             $return = $this->insertNewLabel($lang);
 
@@ -3912,13 +3912,13 @@ class AFWObject extends AFWRoot
              */
         } else {
             if (is_array($this->DISPLAY_FIELD) and count($this->DISPLAY_FIELD) > 0) {
-                // if ($this instanceof Applicant) die("df is an array : ".var_export($this->DISPLAY_FIELD,true));
+                // if ($this instanceof Applicant) d ie("df is an array : ".var_export($this->DISPLAY_FIELD,true));
                 $disp_decoded = [];
                 foreach ($this->DISPLAY_FIELD as $key) {
                     $disp_decoded[] = $this->decode($key);
                 }
                 $return = implode($sep, $disp_decoded);
-                // if ($this instanceof Application) die("for instanceof Application return = $return because disp_decoded = ".var_export($disp_decoded,true)." from decode of this->DISPLAY_FIELD = ".var_export($this->DISPLAY_FIELD,true));
+                // if ($this instanceof Application) d ie("for instanceof Application return = $return because disp_decoded = ".var_export($disp_decoded,true)." from decode of this->DISPLAY_FIELD = ".var_export($this->DISPLAY_FIELD,true));
             } elseif ($this->DISPLAY_FIELD) {
                 $return = $this->getVal($this->DISPLAY_FIELD);
             }
@@ -4023,9 +4023,9 @@ class AFWObject extends AFWRoot
         $token_arr = []
     ) {
         $token_arr = AfwPrevilegeHelper::prepareAfwTokens($this, $text_to_decode, $lang, $trad_erase, $token_arr);
-        // if(get_class($this)=="CrmCustomer") die("token_arr=".var_export($token_arr,true));
+        // if(get_class($this)=="CrmCustomer") d ie("token_arr=".var_export($token_arr,true));
         foreach ($token_arr as $token => $val_token) {
-            // if($token=="[travelStationList.no_icons]") die("for the token $token value is $val_token , token_arr = ".var_export($token_arr,true)." text_to_decode=$text_to_decode");
+            // if($token=="[travelStationList.no_icons]") d ie("for the token $token value is $val_token , token_arr = ".var_export($token_arr,true)." text_to_decode=$text_to_decode");
             $text_to_decode = str_replace($token, $val_token, $text_to_decode);
         }
 
@@ -4056,7 +4056,7 @@ class AFWObject extends AFWRoot
     {
         $attribute_val = $this->calc($attribute);
         $tvf_code = $attribute . '.' . $attribute_val;
-        // die("attribute_val of $attribute = $attribute_val");
+        // d ie("attribute_val of $attribute = $attribute_val");
         return $this->translate($tvf_code);
     }
 
@@ -4091,7 +4091,7 @@ class AFWObject extends AFWRoot
         $token_arr = []
     ) {
         // throw new AfwRuntimeException("token_arr = ".var_export($token_arr,true)." html_template=$html_template");
-        // die("html_template=$html_template");
+        // d ie("html_template=$html_template");
         $html_template_file = AfwStringHelper::getFileNameFullPath($html_template, static::$MODULE);
         if (file_exists($html_template_file)) {
             ob_start();
@@ -4247,7 +4247,7 @@ class AFWObject extends AFWRoot
             $AI_Translation
         );
 
-        // if($column_name=="name_ar_warning") die("$return = AfwLanguageHelper::tarjem($column_name,$lang)");
+        // if($column_name=="name_ar_warning") d ie("$return = AfwLanguageHelper::tarjem($column_name,$lang)");
         /*
         if ($nom_table=="request") {
                         throw new AfwRuntimeException("Bad tarjema $return = AfwLanguageHelper::tarjem(
@@ -4261,11 +4261,11 @@ class AFWObject extends AFWRoot
 
         if ($AI_Translation and AfwStringHelper::isBadTranslatedString($column_name, $return)) {
             $return = AfwStringHelper::methodToTitle($column_name); // ."<!-- methodToTitle $column_name -->";
-            // if($column_name=="name_ar_warning") die("after isBadTranslatedString $return = AfwStringHelper::methodToTitle($column_name)");
+            // if($column_name=="name_ar_warning") d ie("after isBadTranslatedString $return = AfwStringHelper::methodToTitle($column_name)");
         }
         $return_before = $return;
         $return = UfwReplacement::trans_replace($return, $module, $lang);
-        // if($return_before=="name_ar_warning") die("$return = UfwReplacement::trans_replace($return_before, $module, $lang)");
+        // if($return_before=="name_ar_warning") d ie("$return = UfwReplacement::trans_replace($return_before, $module, $lang)");
         /*if ($column_name == 'trainingunittype.single') {
             throw new AfwRuntimeException("$return = AfwLanguageHelper::tarjem(col=$column_name, lng=$langue, oper=$operator, tbl=$nom_table, module=$module) (intermediaire = $return_before)");
         }*/
@@ -4279,11 +4279,11 @@ class AFWObject extends AFWRoot
             if (!$is_technical_string and $all_string_same_case) {
                 $return_before = $return;
                 $return = AfwStringHelper::firstCharUpper(strtolower($return));
-                // if($return_before=="name_ar_warning") die("$return = AfwStringHelper::firstCharUpper(strtolower($return_before))");
+                // if($return_before=="name_ar_warning") d ie("$return = AfwStringHelper::firstCharUpper(strtolower($return_before))");
             }
         }
 
-        // if($column_name=="name_ar_warning") die("end of :: t() return = $return");
+        // if($column_name=="name_ar_warning") d ie("end of :: t() return = $return");
 
         return $return;
     }
@@ -4625,12 +4625,12 @@ class AFWObject extends AFWRoot
          * {
          *     echo "selects : <br>";
          *     echo var_export($selects,true);
-         *     die();
+         *     d ie();
          * }
          */
         foreach ($selects as $colselect => $valselect) {
             if (AfwStructureHelper::fieldExists($this, $colselect)) {
-                // if($colselect == "employee_id") die("$this this->select($colselect,$valselect);");
+                // if($colselect == "employee_id") d ie("$this this->select($colselect,$valselect);");
                 $this->select($colselect, $valselect);
             } else {
                 throw new AfwRuntimeException(get_class($this) . " : trying to sql-select the field '$colselect' but does not exist, selects =" . var_export($selects, true));
@@ -4639,7 +4639,7 @@ class AFWObject extends AFWRoot
 
 
         if (static::$TABLE == "crm_employeeXXX") {
-            die("rafik debugg 20260929 : " . $this->SEARCH);
+            AfwRunHelper::safeDie("rafik debugg 20260929 : " . $this->SEARCH);
         }
     }
 
@@ -4670,7 +4670,7 @@ class AFWObject extends AFWRoot
 
     public function getMyModule()
     {
-        // if(static::$TABLE=="acondition") die("for ".static::$TABLE." module is ".static::$MODULE);
+        // if(static::$TABLE=="acondition") d ie("for ".static::$TABLE." module is ".static::$MODULE);
         return static::$MODULE;
     }
 
@@ -4987,7 +4987,7 @@ class AFWObject extends AFWRoot
         }
         /*
         if($attribute=="applicantFileList") {
-                die("<textarea rows='100' cols='128' class='php'>rafik 004 structure = ".var_export($structure,true)." casestr=$casestr </textarea>");
+                d ie("<textarea rows='100' cols='128' class='php'>rafik 004 structure = ".var_export($structure,true)." casestr=$casestr </textarea>");
         }*/
 
         if (!$this->id_origin) {
@@ -5000,7 +5000,7 @@ class AFWObject extends AFWRoot
             $module_origin = $this->module_origin;
         }
         $key = $attribute;
-        // if(($structure["TYPE"] == "ENUM") and ($structure["HZM-CSS"])) die("key=$key, TYPE=".$structure["TYPE"].", HZM-CSS=".$structure["HZM-CSS"]);
+        // if(($structure["TYPE"] == "ENUM") and ($structure["HZM-CSS"])) d ie("key=$key, TYPE=".$structure["TYPE"].", HZM-CSS=".$structure["HZM-CSS"]);
 
         $intelligent_category = $structure['SUPER-CATEGORY'];
         if (!$intelligent_category) {
@@ -5033,18 +5033,18 @@ class AFWObject extends AFWRoot
             else
                 $value = $this->getVal($key);
 
-            // if($key == "adm_orgunit_id") die("$value = this->getVal($key)");
+            // if($key == "adm_orgunit_id") d ie("$value = this->getVal($key)");
             list(
                 $formatted,
                 $data_to_display,
                 $link_to_display,
             ) = AfwFormatHelper::formatValue($value, $key, $structure, $getFormatLink, $this);
-            // if($key == "adm_orgunit_id") die("dbg 55477 rafik : list($formatted, $data_to_display, $link_to_display,) = AfwFormatHelper::formatValue($value, $key, ..)");
+            // if($key == "adm_orgunit_id") d ie("dbg 55477 rafik : list($formatted, $data_to_display, $link_to_display,) = AfwFormatHelper::formatValue($value, $key, ..)");
         }
 
         /*
         if($attribute=="applicantFileList") {
-                            die("<textarea rows='100' cols='128' class='php'>rafik 003 structure = ".var_export($structure,true)." intelligent_category=$intelligent_category formatted=$formatted structure[DO-NOT-RETRIEVE-COLS]=".var_export($structure["DO-NOT-RETRIEVE-COLS"],true)."</textarea>");
+                            d ie("<textarea rows='100' cols='128' class='php'>rafik 003 structure = ".var_export($structure,true)." intelligent_category=$intelligent_category formatted=$formatted structure[DO-NOT-RETRIEVE-COLS]=".var_export($structure["DO-NOT-RETRIEVE-COLS"],true)."</textarea>");
         }*/
 
         if ($formatted) {
@@ -5101,10 +5101,10 @@ class AFWObject extends AFWRoot
         } else {
             $data_to_display = $this->decode($key, '', false, $langue);
             if ($debugg) $data_to_display .= " comes from decode($key, '', false, $langue)";
-            // if($key=="response_templates") die("data_to_display of ($key val:$value) is $data_to_display");
+            // if($key=="response_templates") d ie("data_to_display of ($key val:$value) is $data_to_display");
         }
 
-        // if($attribute=="warning_nb") die("Rafik CSSED($cssed_to_class) : data_to_display of ($key) is $data_to_display");
+        // if($attribute=="warning_nb") d ie("Rafik CSSED($cssed_to_class) : data_to_display of ($key) is $data_to_display");
 
         if (!$merge) {
             // if($key == "response_templates") throw new AfwRuntimeException("no merge we will return [$data_to_display, $link_to_display]");
@@ -5209,7 +5209,7 @@ class AFWObject extends AFWRoot
                     $field_val = $this->calc($fieldname);
                     /* if($fieldname == "date_start_perf_greg")
                     {
-                        die("debugg rafik 2024092808 <br> [$field_val] = $this => calc($fieldname)");
+                        d ie("debugg rafik 2024092808 <br> [$field_val] = $this => calc($fieldname)");
                     }*/
                     if ($add_cotes and !$struct_item['NO-COTE'] and $struct_item['TYPE'] != 'PK') {
                         $val_token = "'" . $field_val . "'";
@@ -5221,7 +5221,7 @@ class AFWObject extends AFWRoot
                 }
             }
 
-            // if($text_to_decode == "تقرير الأداء لفترة من [date_start_perf_greg]") die("this_db_structure = ".var_export($this_db_structure,true)." arr_tokens = ".var_export($arr_tokens,true));
+            // if($text_to_decode == "تقرير الأداء لفترة من [date_start_perf_greg]") d ie("this_db_structure = ".var_export($this_db_structure,true)." arr_tokens = ".var_export($arr_tokens,true));
 
             $arr_spec_fields = $this->getMySpecialFields();
             foreach (
@@ -5239,11 +5239,11 @@ class AFWObject extends AFWRoot
                     $arr_tokens[$token] = $val_token;
                 }
             }
-            // die(var_export($module_config_token,true));
+            // d ie(var_export($module_config_token,true));
             foreach ($module_config_token as $mc_token => $mc_token_value) {
                 $arr_tokens[$sepBefore . 'module_config_token_' . $mc_token . $sepAfter] = $mc_token_value;
 
-                // if($mc_token=="file_types") die("arr_tokens = ".var_export($arr_tokens,true));
+                // if($mc_token=="file_types") d ie("arr_tokens = ".var_export($arr_tokens,true));
             }
 
             $file_types = UfwFileUploader::getDocTypes($this->getMyModule());
@@ -5320,7 +5320,7 @@ class AFWObject extends AFWRoot
             return $final_other_links_arr;
         $other_links_arr = $this->getOtherLinksArray($mode, $genereLog, $step);
         /*
-        if ($mode == "edit")  die("rafik 2026-11-17 Maintenance is ongoing : 
+        if ($mode == "edit")  d ie("rafik 2026-11-17 Maintenance is ongoing : 
               this->getOtherLinksArray($mode, $genereLog, $step) => other_links_arr = " . var_export($other_links_arr, true));
               */
         $count_other_links_arr = count($other_links_arr);
@@ -5387,7 +5387,7 @@ class AFWObject extends AFWRoot
                     /*
                      * if($other_link["OWNER"])
                      * {
-                     * die("$this : uid = ".$auser->getId()." oid = ".$this->getMyOwnerId());
+                     * d ie("$this : uid = ".$auser->getId()." oid = ".$this->getMyOwnerId());
                      * }
                      */
                     $public = $other_link['PUBLIC'];
@@ -5425,7 +5425,7 @@ class AFWObject extends AFWRoot
                             }
                             if ($belongs_to_ugroup) {
                                 $other_link['AUTH_TYPE'] = 'belongs-to-ugroup';
-                                // die("other_link = ".var_export($other_link,true));
+                                // d ie("other_link = ".var_export($other_link,true));
                             }
                             if ($user_is_owner) {
                                 $other_link['AUTH_TYPE'] = 'user-is-owner';
@@ -5506,7 +5506,7 @@ class AFWObject extends AFWRoot
             }
 
             if ($other_link['CODE'] == 'stop.and.debugg') {
-                // die("other_link_authorized=$other_link_authorized reason=$reason AUTH_TYPE=".$other_link['AUTH_TYPE']);
+                // d ie("other_link_authorized=$other_link_authorized reason=$reason AUTH_TYPE=".$other_link['AUTH_TYPE']);
             }
 
             if ($other_link_authorized) {
@@ -5525,11 +5525,11 @@ class AFWObject extends AFWRoot
                 $final_other_links_arr[] = $other_link;
 
                 if ($other_link['CODE'] == 'stop.and.debugg') {
-                    // die("stop.and.debugg final_other_links_arr=".var_export($final_other_links_arr,true));
+                    // d ie("stop.and.debugg final_other_links_arr=".var_export($final_other_links_arr,true));
                 }
             }
         }
-        // die("final_other_links_arr=".var_export($final_other_links_arr,true));
+        // d ie("final_other_links_arr=".var_export($final_other_links_arr,true));
         return $final_other_links_arr;
     }
 
@@ -5576,7 +5576,7 @@ class AFWObject extends AFWRoot
             AfwSession::pushWarning($message);
         }
 
-        // die("message =$message / allowed_pbm_arr=".var_export($allowed_pbm_arr, true));
+        // d ie("message =$message / allowed_pbm_arr=".var_export($allowed_pbm_arr, true));
 
         $final_pbm_arr = [];
         foreach ($allowed_pbm_arr as $pbm_code => $pbm_item) {
@@ -5585,7 +5585,7 @@ class AFWObject extends AFWRoot
             }
         }
 
-        // die("final_pbm_arr=".var_export($final_pbm_arr, true));
+        // d ie("final_pbm_arr=".var_export($final_pbm_arr, true));
         return $final_pbm_arr;
     }
 
@@ -6355,7 +6355,7 @@ class AFWObject extends AFWRoot
         if ($this->getVal('sci_id') > 0) {
             return $this->getVal('sci_id');
         } elseif ($simulation) {
-            // die("table=static::$TABLE  editByStep=$this->editByStep ");
+            // d ie("table=static::$TABLE  editByStep=$this->editByStep ");
             return $this->getDoneSteps();
         } else {
             return ($this->id > 0) ? 1 : 0;
@@ -6379,10 +6379,10 @@ class AFWObject extends AFWRoot
     public function getDoneSteps($error_offset = 0)
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();
-        // die("getDoneSteps for static::$TABLE ");
+        // d ie("getDoneSteps for static::$TABLE ");
         if ($this->editByStep) {
             for ($istep = 1; $istep <= $this->editNbSteps; $istep++) {
-                // die("istep=$istep before getStepErrors ");
+                // d ie("istep=$istep before getStepErrors ");
                 $err_arr = AfwDataQualityHelper::getStepErrors(
                     $this,
                     $istep,
@@ -6390,7 +6390,7 @@ class AFWObject extends AFWRoot
                     $show_val = true,
                     $recheck = true
                 );
-                // die(var_export($err_arr,true));
+                // d ie(var_export($err_arr,true));
                 if (count($err_arr) > 0) {
                     return $istep + $error_offset;
                 }

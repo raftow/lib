@@ -52,6 +52,7 @@ class AfwShowHelper
         $options = [],
         $public_show = false
     ) {
+        //die("rafik dbg 001 manyMiniBoxes structure=" . AfwExportHelper::afwExport($structure));
         $images = AfwThemeHelper::loadTheme();
         foreach ($images as $theme => $themeValue) {
             $$theme = $themeValue;
@@ -133,7 +134,7 @@ class AfwShowHelper
             }
         }
 
-        // die("cols_minibox = ".var_export($cols_minibox,true));
+        // die("rafik dbg cols_minibox = " . AfwExportHelper::afwExport($cols_minibox, true));
         // die(var_export($cols_minibox,true));
         if (count($cols_minibox) != 0) {
             $header = &$cols_minibox;
@@ -272,11 +273,22 @@ class AfwShowHelper
                                 $tuple['del_status'] = 'locked';
                             }
                         } else {
-                            $get_val_col = $liste_obj[$id]->getVal($col);
+                            $orig_val_col = $get_val_col = $liste_obj[$id]->getVal($col);
+                            $get_val_col = strip_tags($get_val_col);
+                            if ($orig_val_col != $get_val_col) {
+                                if (strlen($get_val_col) > 100) $get_val_col = "";
+                                if (strlen($get_val_col) > 48) {
+                                    $get_val_col = substr($get_val_col, 0, 48) . "...";
+                                }
+                            }
+
+
+
+                            $debugg_html = "<!-- showAttribute of $col val [$get_val_col] -->";
                             $tuple[$col] = $liste_obj[$id]->showAttribute(
                                 $col,
                                 $desc
-                            ) . "<!-- showAttribute of $col val [$get_val_col] -->";
+                            ) . $debugg_html;
                             // if($col=="المسح") die("tuple[$col] = ".$tuple[$col]);
                         }
                     }
@@ -416,11 +428,14 @@ class AfwShowHelper
                         if (!$css_custom) {
                             $css_custom = $desc['CSS'];
                         }
+                        if (!$desc['NO-LABEL'])
+                            $html_label = "<label for=\"$nom_col\" class=\"hzm_label hzm_label_$nom_col \">$trad_col :  </label>";
+                        else
+                            $html_label = "";
                         $html .= "
 
                         <div id=\"fg-$nom_col\" class=\"minibox attrib-$nom_col form-group $css_custom\">
-                            <label for=\"$nom_col\" class=\"hzm_label hzm_label_$nom_col \">$trad_col :  
-                            </label>
+                            $html_label
                             <div class=\"hzm_data hzm_data_$nom_col form-control $lang_input inputreadonly $inputarea\" style=\"\">            
                             $data_col       
                             </div>                        
@@ -2821,7 +2836,7 @@ class AfwShowHelper
 
 
     public static function showMinibox(
-        $object,
+        AFWObject $object,
         $structure = null,
         $lang = 'ar',
         $token_arr = null,
@@ -2889,13 +2904,17 @@ class AfwShowHelper
                 $public_show
             );
 
-            // die($this->getDisplay($lang)." AfwShowHelper::manyMiniBoxes showed [for $ids, public_show=$public_show] : ".$data_to_display." report=$report");
+            // die($first_item->getDisplay($lang) . " AfwShowHelper::manyMiniBoxes showed [" . $data_to_display . "] [for $ids, public_show=$public_show] :  report=$report using items_objs= " . AfwExportHelper::afwExport($items_objs));
         }
+
+        // die("file_tpl=$file_tpl data_to_display=$data_to_display");
 
         if (!$data_to_display) {
             if ($structure) $data_to_display = AfwFormatHelper::getItemsEmptyMessage($object, $structure, $lang);
             else return "<!-- empty minibox -->";
         }
+
+
 
         return $data_to_display;
     }
@@ -3482,7 +3501,8 @@ class AfwShowHelper
     }
 
 
-    public static function statsColCategory(string $col){
+    public static function statsColCategory(string $col)
+    {
         if (AfwStringHelper::stringStartsWith($col, "cross_col")) return "stats_cross_col";
         else return 'stats_cross_row';
     }
