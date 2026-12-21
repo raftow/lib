@@ -170,7 +170,7 @@ class AfwLimeHelper
 
         if ($token_already_exists) {
             $sql_update_survey_token = "update survey.lime_tokens_$crm_survey_id set firstname = _utf8'$firstname_value', lastname = _utf8'$lastname_value', email='$email_value',language='$language_value' $attribute_names_set_values where $unique_index='$unique_index_value'";
-            AfwDatabase::db_query($sql_update_survey_token, true, true, "limesurvey");
+            list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_update_survey_token, true, true, "limesurvey");
             $message = self::getUrlForParticipantWithToken($crm_survey_id, $token_already_exists);
             if ($debugg) $warning = "$sql_check_mpid_already_have_token has gived that the token '$token_already_exists' already exists";
             return ['success' => true, 'token' => $token_already_exists, 'case' => 'token exists and updated', 'message' => $message, 'warning' => $warning, 'action' => 'updated'];
@@ -195,8 +195,8 @@ class AfwLimeHelper
 
 
         
-        $execRes = AfwDatabase::db_query($sql_migrate_to_survey_system, true, true, "limesurvey");
-        if ($execRes['affected_rows'] > 0) {
+        list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_migrate_to_survey_system, true, true, "limesurvey");
+        if ($affected_row_count > 0) {
             $warning = "SQL of new token was : $sql_migrate_to_survey_system";
             $message = self::getUrlForParticipantWithToken($crm_survey_id, $token);
             return ['success' => true, 'token' => $token, 'case' => 'new token inserted', 'message' => $message,  'warning' => $warning, 'action' => 'inserted'];
