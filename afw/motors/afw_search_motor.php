@@ -226,7 +226,7 @@ public static function type_input($col_name, $desc, $obj, $selected = false)
         case 'TEXT':
         case 'PCTG':
         case 'INT':
-        case 'AMNT':
+        case 'AMOUNT':
 
             ?> <input type="text" class="form-control <?php echo  trim(" $class_inputSearch " . $inp_selected) ?>" name="<?php echo $col_name ?>" value="<?php echo ((isset($_POST[$col_name])) ? $_POST[$col_name] : ''); ?>" size=32 maxlength="<?php echo  $maxlength_input ?>">
         <?php echo $desc["UNIT"];
@@ -329,7 +329,7 @@ public static function type_oper($col_name, $desc, $obj, $selected = false)
             break;
         case 'PCTG':
         case 'INT':
-        case 'AMNT':
+        case 'AMOUNT':
 
             self::select(
                 array(

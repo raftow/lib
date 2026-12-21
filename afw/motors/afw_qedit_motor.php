@@ -509,7 +509,7 @@ class AfwQeditMotor
                 break;
             case 'PCTG':
             case 'INT':
-            case 'AMNT':
+            case 'AMOUNT':
                 $fromListMethod = $desc["FROM_LIST"];
                 if ($fromListMethod) {
                     $fromList = $obj->$fromListMethod();

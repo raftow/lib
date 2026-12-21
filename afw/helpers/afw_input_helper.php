@@ -32,18 +32,18 @@ class AfwInputHelper extends AFWRoot
                                 $placeholder_code = $placeholder_standard_code;
 
                         $placeholder = $obj->getAttributeLabel($placeholder_code, $lang, false, false);
-                        if($placeholder == $placeholder_code) {
+                        if ($placeholder == $placeholder_code) {
                                 $placeholder = "";
                         }
-                        if(!$placeholder) $placeholder = $obj->translateMessage($placeholder_code, $lang);
-                        if($placeholder == $placeholder_code) {
+                        if (!$placeholder) $placeholder = $obj->translateMessage($placeholder_code, $lang);
+                        if ($placeholder == $placeholder_code) {
                                 $placeholder = "";
                         }
 
-                        if(AfwStringHelper::stringStartsWith($placeholder, "placeholder-")) {
+                        if (AfwStringHelper::stringStartsWith($placeholder, "placeholder-")) {
                                 $placeholder = "";
                         }
-                        
+
 
                         if ((!$placeholder) or ($placeholder == $placeholder_standard_code)) {
                                 if (($desc['MANDATORY']) and ($desc['TYPE'] != 'TEXT')) {
@@ -467,9 +467,9 @@ class AfwInputHelper extends AFWRoot
                         case 'PCTG':
                         case 'INT':
                         case 'FLOAT':
-                        case 'AMNT':
+                        case 'AMOUNT':
                                 $input_type_html = 'text';
-                                $format_type = ""; 
+                                $format_type = "";
                                 $format_param1 = "";
                                 $format_param2 = "";
                                 $format_param3 = "";
@@ -479,7 +479,7 @@ class AfwInputHelper extends AFWRoot
                                 $input_options_html = '';
                                 if ($desc['TYPE'] == 'INT') {
                                         $input_type_html = 'number';
-                                        
+
                                         if ($desc['FORMAT']) {
                                                 list($format_type, $format_param1, $format_param2, $format_param3) = explode(':', $desc['FORMAT']);  // ex FORMAT=>"STEP:0:3:1"  or DROPDOWN=>"STEP:0:3:1"
                                                 if ($format_type == 'STEP') {
@@ -844,7 +844,7 @@ class AfwInputHelper extends AFWRoot
                                 $data_content = "data-content=\"<span class='$opt_css'>$val</span>\"";
                         }
                         if ($data_images) {
-                                
+
                                 if (is_array($data_images)) {
                                         $data_images_arr = $data_images;
                                         $data_image_html = "data-image='" . $data_images_arr[$id] . "'";
@@ -1053,14 +1053,14 @@ class AfwInputHelper extends AFWRoot
         }
 
 
-        public static function multipleFileUploaderLabels($lang="ar") {
-                if($lang=="ar") {
+        public static function multipleFileUploaderLabels($lang = "ar")
+        {
+                if ($lang == "ar") {
                         $file_title_0 = "الملف رقم";
-                        $file_order_labels = [1 => 'الملف الأول', 2 => 'الملف الثاني', 3 => 'الملف الثالث', 4 => 'الملف الرابع', 5 => 'الملف الخامس', ];
-                } 
-                else {
+                        $file_order_labels = [1 => 'الملف الأول', 2 => 'الملف الثاني', 3 => 'الملف الثالث', 4 => 'الملف الرابع', 5 => 'الملف الخامس',];
+                } else {
                         $file_title_0 = "File Number ";
-                        $file_order_labels = [1 => 'First file', 2 => 'Second file', 3 => 'Third file', 4 => 'Fourth file', 5 => 'Fifth file', ];
+                        $file_order_labels = [1 => 'First file', 2 => 'Second file', 3 => 'Third file', 4 => 'Fourth file', 5 => 'Fifth file',];
                 }
 
                 return [$file_title_0, $file_order_labels];
@@ -1070,89 +1070,88 @@ class AfwInputHelper extends AFWRoot
          * @param int $nb_files, 
          * @param int $max_files_nb
          */
-        public static function multipleFileUploader($nb_files, $canAddRemoveFiles=true, $max_files_nb=5, $file_labels=[], $file_required_arr=[], $lang="ar")
+        public static function multipleFileUploader($nb_files, $canAddRemoveFiles = true, $max_files_nb = 5, $file_labels = [], $file_required_arr = [], $lang = "ar")
         {
-                if(!$canAddRemoveFiles) $max_files_nb = $nb_files;
+                if (!$canAddRemoveFiles) $max_files_nb = $nb_files;
                 list($file_title_0, $file_order_labels) = AfwInputHelper::multipleFileUploaderLabels($lang);
                 ob_start();
-                if($canAddRemoveFiles) {
-        ?>
-                <div class="btn-container"> 
-                    <button type='button' id='add-file' class='btn-green btn-very-small'>+</button>  
-                    <button type='button' id='remove-file' class='btn-red btn-very-small'>-</button>                       
-                    <input type="hidden" value="1" id="nb_files" name="nb_files">
-                    <input type="hidden" value="<?php echo $max_files_nb ?>" id="max_files_nb" name="max_files_nb">
-                </div>
+                if ($canAddRemoveFiles) {
+?>
+                        <div class="btn-container">
+                                <button type='button' id='add-file' class='btn-green btn-very-small'>+</button>
+                                <button type='button' id='remove-file' class='btn-red btn-very-small'>-</button>
+                                <input type="hidden" value="1" id="nb_files" name="nb_files">
+                                <input type="hidden" value="<?php echo $max_files_nb ?>" id="max_files_nb" name="max_files_nb">
+                        </div>
 
-        <?php
+                <?php
                 }
                 // echo var_export($files_list, true);
-                for($file_order=1; $file_order<=$max_files_nb;$file_order++)
-                {
-                        if($file_order <= $nb_files) $input_file_hide = "";
+                for ($file_order = 1; $file_order <= $max_files_nb; $file_order++) {
+                        if ($file_order <= $nb_files) $input_file_hide = "";
                         else $input_file_hide = "notvisible";
                         $file_title = $file_labels[$file_order];
-                        if(!$file_title) $file_title = $file_order_labels[$file_order];
-                        if(!$file_title) $file_title = $file_title_0 . $file_order;
-                        $file_input_name = "file_".$file_order;
+                        if (!$file_title) $file_title = $file_order_labels[$file_order];
+                        if (!$file_title) $file_title = $file_title_0 . $file_order;
+                        $file_input_name = "file_" . $file_order;
 
                         $file_required = $file_required_arr[$file_order] ? "required" : "";
-        ?>
-                <div class='<?php echo $input_file_hide ?> upl-file' id='upl-file-<?php echo $file_order ?>'>
-                        <label class="hzm_label <?php echo "for_file $file_input_name" ?>"><?php echo $file_title ?></label>
-                        <p class="for_file"><input name="<?php echo $file_input_name ?>" id="<?php echo $file_input_name ?>" type="file" class="nicefileinput nice" <?php echo $file_required?>/></p>
-</div>
-        <?php
+                ?>
+                        <div class='<?php echo $input_file_hide ?> upl-file' id='upl-file-<?php echo $file_order ?>'>
+                                <label class="hzm_label <?php echo "for_file $file_input_name" ?>"><?php echo $file_title ?></label>
+                                <p class="for_file"><input name="<?php echo $file_input_name ?>" id="<?php echo $file_input_name ?>" type="file" class="nicefileinput nice" <?php echo $file_required ?> /></p>
+                        </div>
+                <?php
                 }
 
-                if($canAddRemoveFiles) {
-        ?>
-                
-                <script type="text/javascript">
-                        $("#remove-file").click(function() {
-                                                nb_files = $("#nb_files").val();
-                                                if(nb_files>0) {
-                                                        old_nb_files = nb_files;
-                                                        nb_files--;
-                                                        $("#upl-file-"+old_nb_files).addClass("notvisible");
-                                                } 
-                                                $("#nb_files").val(nb_files);
-                                                console.log("remove-file clicked, nb_files become : "+$("#nb_files").val());
-                                        });
+                if ($canAddRemoveFiles) {
+                ?>
 
-                        $('#add-file').click(function() {
-                                                nb_files = $("#nb_files").val();
-                                                max_files_nb = $("#max_files_nb").val();
-                                                if(nb_files<max_files_nb) {
-                                                        nb_files++;
-                                                        
-                                                        $("#upl-file-"+nb_files).removeClass("notvisible");
-                                                } 
-                                                $("#nb_files").val(nb_files);
-                                                console.log("add-file clicked, nb_files become : "+$("#nb_files").val());
-                                        });
+                        <script type="text/javascript">
+                                $("#remove-file").click(function() {
+                                        nb_files = $("#nb_files").val();
+                                        if (nb_files > 0) {
+                                                old_nb_files = nb_files;
+                                                nb_files--;
+                                                $("#upl-file-" + old_nb_files).addClass("notvisible");
+                                        }
+                                        $("#nb_files").val(nb_files);
+                                        console.log("remove-file clicked, nb_files become : " + $("#nb_files").val());
+                                });
+
+                                $('#add-file').click(function() {
+                                        nb_files = $("#nb_files").val();
+                                        max_files_nb = $("#max_files_nb").val();
+                                        if (nb_files < max_files_nb) {
+                                                nb_files++;
+
+                                                $("#upl-file-" + nb_files).removeClass("notvisible");
+                                        }
+                                        $("#nb_files").val(nb_files);
+                                        console.log("add-file clicked, nb_files become : " + $("#nb_files").val());
+                                });
+                                <?php
+                        }
+
+                                ?>
+                                $(document).ready(function() {
+                                        nb_files = $("#nb_files").val();
+                                        console.log("document is ready called, nb_files is " + nb_files);
+                                        <?php
+                                        // echo var_export($files_list, true);
+                                        for ($file_order = 1; $file_order <= $max_files_nb; $file_order++) {
+                                                $file_input_name = "file_" . $file_order;
+                                        ?>
+                                                $("#<?php echo $file_input_name ?>").nicefileinput({
+                                                        label: 'إختيار الملف'
+                                                });
+                                        <?php
+                                        }
+                                        ?>
+                                });
+                        </script>
         <?php
-                }
-                
-        ?>
-                        $(document).ready(function(){
-                                nb_files = $("#nb_files").val();
-                                console.log("document is ready called, nb_files is "+nb_files);
-                        <?php
-                                // echo var_export($files_list, true);
-                                for($file_order=1; $file_order<=$max_files_nb;$file_order++)
-                                {
-                                        $file_input_name = "file_".$file_order;
-                        ?>                                        
-                                $("#<?php echo $file_input_name ?>").nicefileinput({ label : 'إختيار الملف' });
-                        <?php
-                                }
-                        ?>
-                        });
-                </script>        
-        <?php
-                
+
                 return ob_get_clean();
         }
-
 }

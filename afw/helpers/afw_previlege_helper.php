@@ -931,11 +931,11 @@ class AfwPrevilegeHelper
                     $desc['TYPE'] == 'ENUM' or
                     $desc['TYPE'] == 'YN' or
                     $desc['TYPE'] == 'INT' or
-                    $desc['TYPE'] == 'AMNT' or
+                    $desc['TYPE'] == 'AMOUNT' or
                     $desc['TYPE'] == 'PCTG' or
                     $desc['TYPE'] == 'DATE' or
                     $desc['TYPE'] == 'GDATE' or
-                    $desc['TYPE'] == 'GDAT'// or $desc['TYPE'] == 'TEXT' => strange it make all TEXT fields SEARCHABLE-SEPARATED
+                    $desc['TYPE'] == 'GDAT' // or $desc['TYPE'] == 'TEXT' => strange it make all TEXT fields SEARCHABLE-SEPARATED
                 )
                     or
                     $desc['TEXT-SEARCHABLE-SEPARATED']));
@@ -960,7 +960,7 @@ class AfwPrevilegeHelper
             $desc = AfwStructureHelper::repareMyStructure($object, $desc, $attribute);
         }
         list($is_searchable, $reason_ns) = AfwPrevilegeHelper::isSearchCol($object, $attribute, $desc, true);
-        if (!$is_searchable) return 'is not searchable column : '.$reason_ns;
+        if (!$is_searchable) return 'is not searchable column : ' . $reason_ns;
         $can_qsearch =
             ($desc['QSEARCH'] or
                 !isset($desc['QSEARCH']) and $desc['SEARCH-BY-ONE']);
@@ -972,7 +972,7 @@ class AfwPrevilegeHelper
                 $desc['TYPE'] == 'ENUM' or
                 $desc['TYPE'] == 'YN' or
                 $desc['TYPE'] == 'INT' or
-                $desc['TYPE'] == 'AMNT' or
+                $desc['TYPE'] == 'AMOUNT' or
                 $desc['TYPE'] == 'PCTG' or
                 $desc['TYPE'] == 'DATE' or
                 $desc['TYPE'] == 'GDATE' or
@@ -987,7 +987,7 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function isSearchCol($object, $attribute, $desc = '', $returnReason=false)
+    public static final function isSearchCol($object, $attribute, $desc = '', $returnReason = false)
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();
 
@@ -1012,8 +1012,8 @@ class AfwPrevilegeHelper
         //    "SHORTCUT-PART-JOIN" est un attribue temporaire n'as aucun sens sauf activer le QSearch pour un shortcut
         //    pour mes print screen pour ecriture des specifications
         $can_be_searched_technically =
-            ($desc['CATEGORY'] == 'SEARCHABLE' or 
-             $desc['CATEGORY'] == '' or
+            ($desc['CATEGORY'] == 'SEARCHABLE' or
+                $desc['CATEGORY'] == '' or
                 $desc['FIELD-FORMULA'] or
                 $desc['SHORTCUT'] and $desc['SHORTCUT-PART-JOIN']);
 
@@ -1031,20 +1031,20 @@ class AfwPrevilegeHelper
             );
         }
 
-        
+
 
 
         $return =
             ($attributeIsToDisplayForMe and
                 $can_be_searched_technically and
                 $is_searchable);
-                
+
         $reason = "";
 
-        if(!$return and $returnReason) {
+        if (!$return and $returnReason) {
             $reason = $attributeIsToDisplayForMe ? "" : "column is not searchable because not showable";
-            if(!$reason) $reason = $can_be_searched_technically ? "" : "column is not searchable because not CATEGORY SEARCHABLE neither CATEGORY empty neither has FIELD-FORMULA nor SHORTCUT-PART-JOIN nor SHORTCUT attributes";
-            if(!$reason) $reason = $is_searchable ? "" : "column is not searchable because not PK has not SEARCH-BY-ONE nor SEARCH attributes and it is not admin searchable for admin autheticated user";
+            if (!$reason) $reason = $can_be_searched_technically ? "" : "column is not searchable because not CATEGORY SEARCHABLE neither CATEGORY empty neither has FIELD-FORMULA nor SHORTCUT-PART-JOIN nor SHORTCUT attributes";
+            if (!$reason) $reason = $is_searchable ? "" : "column is not searchable because not PK has not SEARCH-BY-ONE nor SEARCH attributes and it is not admin searchable for admin autheticated user";
         }
         //die("$attribute : return=$return = $attributeIsToDisplayForMe and $can_be_searched_technically and $is_searchable ".var_export($desc,true));
         return $returnReason ? [$return, $reason] : $return;

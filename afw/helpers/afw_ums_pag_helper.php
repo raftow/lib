@@ -692,7 +692,7 @@ class AfwUmsPagHelper extends AFWRoot
             return AfwUmsPagHelper::$afield_type_smallint;
         } elseif ($afwType == 'ENUM') {
             return AfwUmsPagHelper::$afield_type_enum;
-        } elseif ($afwType == 'AMNT') {
+        } elseif ($afwType == 'AMOUNT') {
             return AfwUmsPagHelper::$afield_type_amnt;
         } elseif ($afwType == 'PCTG') {
             return AfwUmsPagHelper::$afield_type_pctg;

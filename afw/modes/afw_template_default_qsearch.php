@@ -94,11 +94,9 @@ foreach ($formColumns as $nom_col) {
 
                         $data[$nom_col]["qsize"] = $desc["QSIZE"];
                         if (!$data[$nom_col]["qsize"]) {
-                                if(($desc["TYPE"]=="DATE") or ($desc["TYPE"]=="GDAT") or ($desc["TYPE"]=="GDATE"))
-                                {
-                                     $data[$nom_col]["qsize"] = 6;   
-                                }
-                                else $data[$nom_col]["qsize"] = 3;
+                                if (($desc["TYPE"] == "DATE") or ($desc["TYPE"] == "GDAT") or ($desc["TYPE"] == "GDATE")) {
+                                        $data[$nom_col]["qsize"] = 6;
+                                } else $data[$nom_col]["qsize"] = 3;
                         }
                         $total_qsize += $data[$nom_col]["qsize"];
 
@@ -120,7 +118,7 @@ foreach ($formColumns as $nom_col) {
                                         ($desc["TYPE"] == "GDATE") or
                                         ($desc["TYPE"] == "PCTG") or
                                         ($desc["TYPE"] == "INT") or
-                                        ($desc["TYPE"] == "AMNT")
+                                        ($desc["TYPE"] == "AMOUNT")
                                 ) {
                                         $oper_qsearch = "between";
                                 } elseif ($desc["SEARCH-MULTIPLE"]) {
