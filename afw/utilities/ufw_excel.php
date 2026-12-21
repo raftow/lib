@@ -478,7 +478,7 @@ class UfwExcel
 		$writer = new Xlsx($objSpreadsheet);
 
 
-
+		$link = "#";
 		if ($genereFileName) {
 			$upld_path = AfwSession::config("uploads_http_path", "");
 			$uploads_root_path = AfwSession::config("uploads_root_path", "");
@@ -614,12 +614,12 @@ class UfwExcel
 
 		//if($nb_get_xls_data>1) throw new AfwRuntimeException("HzmExcel::getData called twice".var_export($callers_arr,true));
 
-
+		/* rafik 21/12/2026 : It is not clear why this below
 		if ($row_num_end < 0) {
 			$error = "HzmExcel::getData row_num_end = $row_num_end not allowed for the moment";
 			if ($objme) throw new AfwRuntimeException($error);
 			else throw new AfwRuntimeException($error);
-		}
+		}*/
 
 
 		$data = [];
