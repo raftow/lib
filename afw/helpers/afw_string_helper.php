@@ -1582,13 +1582,14 @@ class AfwStringHelper
                 return $arr_final;
         }
 
-        /**
-         * @param string $full_name 
-         */
-
-        public static function arabic_full_name_explode($full_name, $gfather = false)
+        public static function splitArabicFullName(string $full_name_ar, $gfather = false)
         {
-                $full_name_arr = explode(" ", $full_name);
+                return self::arabic_full_name_explode($full_name_ar, $gfather);
+        }
+
+        public static function arabic_full_name_explode(string $full_name_ar, $gfather = false)
+        {
+                $full_name_arr = explode(" ", $full_name_ar);
 
                 $prefix_items = array(
                         "عبد" => true,

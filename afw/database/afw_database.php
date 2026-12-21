@@ -144,7 +144,8 @@ class AfwDatabase extends AFWRoot
         $query,
         $throw_error = true,
         $throw_analysis_crash = true,
-        $module_server = ''
+        $module_server = '',
+        $attribute = ''
     ) {
         $result = self::db_recup_row(
             $query,
@@ -152,7 +153,10 @@ class AfwDatabase extends AFWRoot
             $throw_analysis_crash,
             $module_server
         );
-        if (count($result)) {
+        if($attribute) {
+            $return = $result[$attribute];
+        }
+        elseif (count($result)) {
             $return = $result[0];
         } else {
             $return = false;
