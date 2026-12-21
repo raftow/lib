@@ -1853,4 +1853,30 @@ class AfwStringHelper
 
                 return false;
         }
+
+   /**
+     * @param string $text_to_decode
+     * @param array $arr_tokens
+     * @return string
+     */
+
+    public static function fillTextTemplate($text_to_decode, $arr_tokens, $sepBefore="{", $sepAfter="}",$tokenUpper=true)
+    {
+        if (
+            $text_to_decode && strpos($text_to_decode, $sepBefore) !== false and
+            strpos($text_to_decode, $sepAfter) !== false
+        ) {
+        foreach ($arr_tokens as $token_item => $token_val) {
+                // if($this->MY_DEBUG) AFWDebugg::log("text_to_decode before decode of $fieldname for $token with $val_token : $text_to_decode");
+                if($tokenUpper) $token_item = strtoupper($token_item);
+                $text_to_decode = str_replace(
+                    $sepBefore.$token_item.$sepAfter,
+                    $token_val,
+                    $text_to_decode
+                );
+                // if($this->MY_DEBUG) AFWDebugg::log("text_to_decode after decode $text_to_decode");
+            }
+        }
+        return $text_to_decode;
+    }
 }

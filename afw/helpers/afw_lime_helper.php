@@ -25,7 +25,7 @@ class AfwLimeHelper
         return [$names, $values, $attribute_names_set_values];
     }
 
-    
+
 
     /**
      * @param int $crm_survey_id
@@ -38,7 +38,7 @@ class AfwLimeHelper
 
 
 
-        return AfwDatabase::db_recup_row($sqlSurveyRecord,true,true,"limesurvey");
+        return AfwDatabase::db_recup_row($sqlSurveyRecord, true, true, "limesurvey");
     }
 
     /**
@@ -61,7 +61,7 @@ class AfwLimeHelper
 
 
 
-        return AfwDatabase::db_recup_row($sql_check_mpid_already_have_token,true,true,"limesurvey");
+        return AfwDatabase::db_recup_row($sql_check_mpid_already_have_token, true, true, "limesurvey");
     }
 
 
@@ -166,7 +166,7 @@ class AfwLimeHelper
 
 
 
-        $token_already_exists = AfwDatabase::db_recup_value($sql_check_mpid_already_have_token,true,true,"limesurvey","token");
+        $token_already_exists = AfwDatabase::db_recup_value($sql_check_mpid_already_have_token, true, true, "limesurvey", "token");
 
         if ($token_already_exists) {
             $sql_update_survey_token = "update survey.lime_tokens_$crm_survey_id set firstname = _utf8'$firstname_value', lastname = _utf8'$lastname_value', email='$email_value',language='$language_value' $attribute_names_set_values where $unique_index='$unique_index_value'";
@@ -182,7 +182,7 @@ class AfwLimeHelper
             $token = substr(md5($rand . trim($firstname_value) . trim($lastname_value) . trim($email_value) . $mpid_value), 0, 15);
 
             $sql_check_token_already_used = "select max(mpid) as mpid from survey.lime_tokens_$crm_survey_id where token='$token'";
-            $token_already_used = AfwDatabase::db_recup_value($sql_check_token_already_used,true,true,"limesurvey","mpid");
+            $token_already_used = AfwDatabase::db_recup_value($sql_check_token_already_used, true, true, "limesurvey", "mpid");
         } while ($token_already_used);
 
         // token valid from yesterday
@@ -194,7 +194,7 @@ class AfwLimeHelper
                     $attribute_values '$validfrom',40)";
 
 
-        
+
         list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_migrate_to_survey_system, true, true, "limesurvey");
         if ($affected_row_count > 0) {
             $warning = "SQL of new token was : $sql_migrate_to_survey_system";
@@ -217,6 +217,122 @@ class AfwLimeHelper
         $company = AfwSession::currentCompany();
         $lime_url_default = "https://survey.$company.gov.sa/limesurvey";
         $lime_url = AfwSession::config("lime-url", $lime_url_default);
-        return $prefix . $lime_url."/index.php/$crm_survey_id?token=$token";
+        return $prefix . $lime_url . "/index.php/$crm_survey_id?token=$token";
+    }
+
+    /**
+     * @param array $request
+     * @param string $lang
+     */
+    public static function sendEmailParticipantInvitation($request, string $template_invitation_file_full_path, $lang)
+    {
+        $crm_survey_id = $request["crm_survey_id"];
+        if (!$crm_survey_id) {
+            $message = "crm_survey_id is mandatory and not defined";
+            $warning = "your request array : " . var_export($request, true);
+            return ['success' => false, 'message' => $message, 'warning' => $warning];
+        }
+
+        list($template_subject, $template_body) = require($template_invitation_file_full_path);
+
+        if (!$request["unique_index"]) $request["unique_index"] = "mpid";
+        $unique_index = $request["unique_index"];
+        $unique_index_value  = $request[$unique_index];
+        $email = $request["email"];
+        $to_email_arr = [];
+        // $to_email_arr[] = "rboubaker@tvtc.gov.sa";
+        $to_email_arr[] = $email;
+        $subject = AfwStringHelper::fillTextTemplate($template_subject, $request);
+        $bodyHtml = AfwStringHelper::fillTextTemplate($template_body, $request);
+
+        $res = UfwMailer::htmlSimpleMail("afw-lime", "tkt-$unique_index_value", $to_email_arr, $subject, $bodyHtml, $lang);
+
+        return $res;
+    }
+
+
+    public static function sendSmsParticipantInvitation(array $request, string $template_invitation_file_full_path, string $lang)
+    {
+        $crm_survey_id = $request["crm_survey_id"];
+        if (!$crm_survey_id) {
+            $message = "crm_survey_id is mandatory and not defined";
+            $warning = "your request array : " . var_export($request, true);
+            return ['success' => false, 'message' => $message, 'warning' => $warning];
+        }
+
+        $template_sms = require($template_invitation_file_full_path);
+
+        if (!$request["unique_index"]) $request["unique_index"] = "mpid";
+        $unique_index = $request["unique_index"];
+        $unique_index_value  = $request[$unique_index];
+        $customer_mobile = $request["mobile"];
+        $customer_mobile = "0598988330";
+
+        if ($customer_mobile) $customer_mobile = AfwFormatHelper::formatMobile($customer_mobile);
+        $customer_mobile_correct = AfwFormatHelper::isCorrectMobileNum($customer_mobile);
+        $res = [];
+        if ($customer_mobile and $customer_mobile_correct) {
+            $sms_body = AfwStringHelper::fillTextTemplate($template_sms, $request);
+            list($sms_ok, $sms_info) = UfwSmsSender::sendSMS($customer_mobile, $sms_body);
+            $res['success'] = $sms_ok;
+            $res['message'] = $sms_info;
+        } else {
+            $res['success'] = false;
+            $res['message'] = "This customer does not have correct mobile number  [$unique_index_value] [mobile=$customer_mobile]";
+        }
+
+        
+
+
+
+        return $res;
+    }
+
+    public static function send_notification(array $request, array $decodeAttributesArr, string $token, array $notification_templates, $lang = 'ar')
+    {
+        $return = [];
+
+
+        $token_row = self::getTokenRecord($request["crm_survey_id"], $decodeAttributesArr, $token);
+        $survey_row = self::getSurveyRecord($request["crm_survey_id"], $lang);
+        $token_row["crm_survey_id"] = $request["crm_survey_id"];
+        $token_row["SURVEYNAME"] = $survey_row["title"];
+        $token_row["SURVEYDESCRIPTION"] = $survey_row["description"];
+        $token_row["SURVEYURL"] = self::getUrlForParticipantWithToken($request["crm_survey_id"], $token, "");
+
+        if ($request["send_email_invitation"]) {
+            $template_invitation_file_full_path = $notification_templates['email_invitation'];
+            if($template_invitation_file_full_path) {
+                $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
+                $return['email_invitation'] = ['result' => $res];
+            }
+        }
+
+        if ($request["send_email_reminder"]) {
+            $template_invitation_file_full_path = $notification_templates['email_reminder'];
+            if($template_invitation_file_full_path) {
+                $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
+                $return['email_reminder'] = ['result' => $res];
+            }
+        }
+
+        if ($request["send_sms_invitation"]) {
+            $template_invitation_file_full_path = $notification_templates['sms_invitation'];
+            if($template_invitation_file_full_path) {
+                $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
+                $return['sms_invitation'] = ['result' => $res];
+            }
+            
+        }
+
+        if ($request["send_sms_reminder"]) {
+            $template_invitation_file_full_path = $notification_templates['sms_reminder'];
+            if($template_invitation_file_full_path) {
+                $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
+                $return['sms_reminder'] = ['result' => $res];
+            }
+        }
+
+        return $return;
     }
 }

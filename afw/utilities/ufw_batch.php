@@ -92,7 +92,7 @@
             return $echo_text; 
         }
         
-        public static function print_error($string)
+        public static function print_error(string $string)
         {
             self::$errors_arr[] = $string;
             // -- hzmc
@@ -102,7 +102,7 @@
         }
         
         
-        public static function print_warning($string)
+        public static function print_warning(string $string)
         {
             self::$warnings_arr[] = $string;
             // -- hzmc
@@ -111,7 +111,7 @@
             return $echo_text;
         }
         
-        public static function print_info($string)
+        public static function print_info(string $string)
         {
             self::$infos_arr[] = $string;
             // -- hzmc
@@ -119,6 +119,19 @@
             self::echo_batch($echo_text);
             return $echo_text;
         }
+
+        public static function print_array(string $name, array $arr)
+        {
+            self::$infos_arr[] = $string = $name." : ".var_export($arr, true);
+            // -- hzmc
+            $echo_text = UfwBatchColors::getColoredString($string, $foreground_color = "light_green")."\n";
+            self::echo_batch($echo_text);
+            return $echo_text;
+        }
+
+
+
+        
 
         public static function getInfos($sep=null)
         {
