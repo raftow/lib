@@ -52,10 +52,9 @@ class AfwSqlHelper extends AFWRoot
             elseif ($isDatetime[$row_col]) {
                 list($dateformat_tmp, $timeformat_tmp) = explode(' ', $datetimeformat);
                 list($row_val_date, $row_val_time) = explode(' ', $row_val);
-                if(strtoupper($row_val_date) == 'NULL') {
+                if (strtoupper($row_val_date) == 'NULL') {
                     $row_val_string = "null";
-                }
-                else {
+                } else {
                     $row_val_time_parts = explode(":", $row_val_time);
                     $row_val_time_parts_repared = [];
                     foreach ($row_val_time_parts as $tpi => $row_val_time_part) {
@@ -74,12 +73,10 @@ class AfwSqlHelper extends AFWRoot
                     }
                     $row_val_string = "TO_DATE('$row_val', '$datetimeformat')";
                 }
-                
             } elseif ($isDate[$row_col]) {
-                if(strtoupper($row_val) == 'NULL') {
+                if (strtoupper($row_val) == 'NULL') {
                     $row_val_string = "null";
-                }
-                else {
+                } else {
                     if (!AfwDateHelper::checkDateFormat($row_val, $intermediateDateFormat, true)) {
                         $errors[] = "$row_col is Date field || value=[$row_val] does not match date format $intermediateDateFormat canbenull=" . $isToSetNullWhenEmptyString[$row_col] . " null? = [" . strtoupper($row_val) . "] " . AfwDateHelper::checkDateFormatReason($row_val, $intermediateDateFormat, true, true);
                     }
@@ -756,7 +753,7 @@ class AfwSqlHelper extends AFWRoot
                 $between_quote = "'";
             case 'PCTG':
             case 'INT':
-            case 'AMNT':
+            case 'AMOUNT':
                 if (!$val_col2) {
                     $val_col2 = $val_col2_default;
                 }
@@ -798,12 +795,12 @@ class AfwSqlHelper extends AFWRoot
                         . $all_oper_arr[$oper]
                         . "</span> : <span class='crit_field_value'> [$val_col] </span>";
                     // $phraseLangWhere = $object->translate($original_nom_col, $lang) . " " . $all_oper_arr[$oper] . " [$val_col] ";
-                    if(AfwStringHelper::isMfk($val_col,false))
+                    if (AfwStringHelper::isMfk($val_col, false))
                         $the_cond = $prefixed_nom_col . ' in (' . $val_col . ')';
-                    else 
+                    else
                         $the_cond = $prefixed_nom_col . "='" . $val_col . "'";
 
-                    return [$the_cond , '', $phraseLangWhere, ];
+                    return [$the_cond, '', $phraseLangWhere,];
                 } else {
                     $phraseLangWhere =
                         "<span class='crit_field_name'>"
@@ -1365,7 +1362,7 @@ class AfwSqlHelper extends AFWRoot
      */
     public static function updateObject(&$object, $only_me = true, $nocote_fields = null, $onlyReturnSQL = false, $disableAfterCommitDBEvent = false, $update_context = "")
     {
-        
+
         if ($object->IS_COMMITING)
             throw new AfwRuntimeException('To avoid infinite loop avoid to commit inside beforeMaj beforeUpdate beforeInsert context methods');
         $object->IS_COMMITING = true;
@@ -1377,7 +1374,7 @@ class AfwSqlHelper extends AFWRoot
 
         $user_id = AfwSession::getUserIdActing();
 
-        $devMode = (AfwSession::config("MODE_DEVELOPMENT", false) or ($user_id==1));
+        $devMode = (AfwSession::config("MODE_DEVELOPMENT", false) or ($user_id == 1));
 
         if ($object->IS_VIRTUAL) {
             throw new AfwRuntimeException(

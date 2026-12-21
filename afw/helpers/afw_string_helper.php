@@ -1216,7 +1216,7 @@ class AfwStringHelper
                 $arr = explode(",", $string);
                 foreach ($arr as $tmp) {
                         $tmp = trim($tmp);
-                        if (!is_integer($tmp)) return false;
+                        if (!is_numeric($tmp)) return false;
                 }
 
                 return true;

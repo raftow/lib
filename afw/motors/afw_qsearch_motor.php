@@ -252,7 +252,7 @@ class AfwQsearchMotor
 				break;
 			case 'PCTG':
 			case 'INT':
-			case 'AMNT':
+			case 'AMOUNT':
 			?><!-- between table -->
 				<table style="border: 1px silver solid;width:100%">
 					<tr>
@@ -277,18 +277,18 @@ class AfwQsearchMotor
 				<table style="border: 1px silver solid;width:100%">
 					<tr>
 						<?php
-							$val_DAT = ((isset($_POST[$col_name])) ? $_POST[$col_name] : '');
-							$val_DAT_2 = ((isset($_POST[$col_name . "_2"])) ? $_POST[$col_name . "_2"] : '');
+						$val_DAT = ((isset($_POST[$col_name])) ? $_POST[$col_name] : '');
+						$val_DAT_2 = ((isset($_POST[$col_name . "_2"])) ? $_POST[$col_name . "_2"] : '');
 						?>
 						<td style='padding:5px;'>
 							من
 						</td>
 						<td>
-							<input  type="text" 
-									class="form-control <?php echo  $lang ?> <?php echo  $class_inputSmallSearch ?>" 
-									id="<?php echo  $col_name ?>" name="<?php echo  $col_name ?>" 
-									value="<?php echo $val_DAT; ?>" 
-									autocomplete="off"> 
+							<input type="text"
+								class="form-control <?php echo  $lang ?> <?php echo  $class_inputSmallSearch ?>"
+								id="<?php echo  $col_name ?>" name="<?php echo  $col_name ?>"
+								value="<?php echo $val_DAT; ?>"
+								autocomplete="off">
 							</input>
 							<script type="text/javascript">
 								$('#<?php echo  $col_name ?>').calendarsPicker({
@@ -300,12 +300,12 @@ class AfwQsearchMotor
 							إلى
 						</td>
 						<td>
-							<input type="text" 
-							       class="form-control <?php echo  $lang ?> <?php echo  $class_inputSmallSearch ?>" 
-								   id="<?php echo  $col_name . "_2" ?>" 
-								   name="<?php echo  $col_name . "_2" ?>" 
-								   value="<?php echo $val_DAT_2; ?>" 
-								   autocomplete="off"> 
+							<input type="text"
+								class="form-control <?php echo  $lang ?> <?php echo  $class_inputSmallSearch ?>"
+								id="<?php echo  $col_name . "_2" ?>"
+								name="<?php echo  $col_name . "_2" ?>"
+								value="<?php echo $val_DAT_2; ?>"
+								autocomplete="off">
 							</input>
 							<script type="text/javascript">
 								$('#<?php echo  $col_name . "_2" ?>').calendarsPicker({
@@ -323,25 +323,25 @@ class AfwQsearchMotor
 				<table style="border: 1px silver solid;width:100%">
 					<tr>
 						<?php
-							$val_GDAT = ((isset($_POST[$col_name])) ? $_POST[$col_name] : '');
-							$val_GDAT_2 = ((isset($_POST[$col_name . "_2"])) ? $_POST[$col_name . "_2"] : '');
-							$min_date = $desc['MIN_DATE'] ? $desc['MIN_DATE'] : -99999;
-                			$max_date = $desc['MAX_DATE'] ? $desc['MAX_DATE'] : 99999;
+						$val_GDAT = ((isset($_POST[$col_name])) ? $_POST[$col_name] : '');
+						$val_GDAT_2 = ((isset($_POST[$col_name . "_2"])) ? $_POST[$col_name . "_2"] : '');
+						$min_date = $desc['MIN_DATE'] ? $desc['MIN_DATE'] : -99999;
+						$max_date = $desc['MAX_DATE'] ? $desc['MAX_DATE'] : 99999;
 						?>
 						<td style='padding:5px;'>
 							من
 						</td>
 						<td>
-							<input 
-									type="text" 
-									id="<?php echo $col_name ?>" 
-									name="<?php echo $col_name ?>" 
-									class="form-control <?php echo $lang ?> hasCalendarsPicker" 
-									value="<?php echo $val_GDAT ?>" 
-									autocomplete="off">
-					<?php
-					if (!$col_name) $col_name = "XXX";
-					$js_cal_script = "
+							<input
+								type="text"
+								id="<?php echo $col_name ?>"
+								name="<?php echo $col_name ?>"
+								class="form-control <?php echo $lang ?> hasCalendarsPicker"
+								value="<?php echo $val_GDAT ?>"
+								autocomplete="off">
+							<?php
+							if (!$col_name) $col_name = "XXX";
+							$js_cal_script = "
 							<script>
 							\$(document).ready(function() {
 									\$(\"#$col_name\").datepicker({ 
@@ -355,26 +355,26 @@ class AfwQsearchMotor
 									});
 							</script>
 									";
-					echo $js_cal_script;
-					?>
+							echo $js_cal_script;
+							?>
 						</td>
 						<td style='padding:5px;'>
 							إلى
 						</td>
 						<td>
-							<input 
-									type="text" 
-									id="<?php echo $col_name . "_2" ?>" 
-									name="<?php echo $col_name . "_2" ?>" 
-									class="form-control <?php echo $lang ?> hasCalendarsPicker" 
-									value="<?php echo $val_GDAT_2 ?>" 
-									autocomplete="off">
-					<?php
-					
-					$js_cal_script = "
+							<input
+								type="text"
+								id="<?php echo $col_name . "_2" ?>"
+								name="<?php echo $col_name . "_2" ?>"
+								class="form-control <?php echo $lang ?> hasCalendarsPicker"
+								value="<?php echo $val_GDAT_2 ?>"
+								autocomplete="off">
+							<?php
+
+							$js_cal_script = "
 							<script>
 							\$(document).ready(function() {
-									\$(\"#$col_name"."_2\").datepicker({ 
+									\$(\"#$col_name" . "_2\").datepicker({ 
 											showAnim: \"fold\",
 											dateFormat: \"yy-mm-dd\",
 											changeMonth: true,
@@ -385,8 +385,8 @@ class AfwQsearchMotor
 									});
 							</script>
 									";
-					echo $js_cal_script;
-					?>
+							echo $js_cal_script;
+							?>
 						</td>
 					</tr>
 				</table><!-- end between table -->
@@ -430,7 +430,7 @@ class AfwQsearchMotor
 				break;
 			case 'PCTG':
 			case 'INT':
-			case 'AMNT':
+			case 'AMOUNT':
 
 				self::select(
 					array(

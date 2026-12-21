@@ -237,7 +237,7 @@ class AfwMomkenObject extends AFWObject
             return self::afield_type_by_code('nmbr');
         } elseif ($afwType == 'ENUM') {
             return self::afield_type_by_code('enum');
-        } elseif ($afwType == 'AMNT') {
+        } elseif ($afwType == 'AMOUNT') {
             return self::afield_type_by_code('amnt');
         } elseif ($afwType == 'PCTG') {
             return self::afield_type_by_code('pctg');
@@ -260,7 +260,7 @@ class AfwMomkenObject extends AFWObject
         $arr_list_of_afield_type['ar'][2] = 'تاريخ هجري';
         $arr_list_of_afield_type['code'][2] = 'date';
 
-        // 3 - AMNT - مبلغ من المال
+        // 3 - AMOUNT - مبلغ من المال
         $arr_list_of_afield_type['en'][3] = 'Amount';
         $arr_list_of_afield_type['ar'][3] = 'مبلغ من المال';
         $arr_list_of_afield_type['code'][3] = 'amnt';

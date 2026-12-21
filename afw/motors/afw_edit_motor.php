@@ -382,7 +382,7 @@ class AfwEditMotor
             case 'PCTG':
             case 'INT':
             case 'FLOAT':
-            case 'AMNT':
+            case 'AMOUNT':
                 $fromListMethod = $desc['FROM_LIST'];
                 if ($fromListMethod) {
                     if ($obj) {
@@ -429,7 +429,7 @@ class AfwEditMotor
                         }
                     }
 
-                    if (($desc['TYPE'] == 'PCTG') or ($desc['TYPE'] == 'AMNT') or ($desc['TYPE'] == 'FLOAT')) {
+                    if (($desc['TYPE'] == 'PCTG') or ($desc['TYPE'] == 'AMOUNT') or ($desc['TYPE'] == 'FLOAT')) {
                         $input_type_html = 'number';
                         $input_options_html = '';
                         if ($desc['FORMAT']) {

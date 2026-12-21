@@ -1584,7 +1584,7 @@ class AFWObject extends AFWRoot
         return $value == 'Y';
     }
 
-    public function isNot($attribute)
+    public function isNot(string $attribute)
     {
         // faster but does not work with shortcuts and formulas
         $value = $this->getVal($attribute);
@@ -1592,20 +1592,25 @@ class AFWObject extends AFWRoot
         return $value == 'N';
     }
 
-    public function sureIs($attribute, $struct = null)
+    public function sureIs(string $attribute, $struct = null)
     {
         // work with shortcuts
         return $this->is($attribute, false, $struct);
     }
 
-    public function mayBe($attribute, $struct = null)
+    public function mayBe(string $attribute, $struct = null)
     {
         return $this->is($attribute, true, $struct);
     }
 
-    public function may($attribute, $struct = null)
+    public function may(string $attribute, $struct = null)
     {
         return $this->mayBe($attribute, $struct);
+    }
+
+    public function atLeastPartially(string $attribute, $struct = null)
+    {
+        return $this->is($attribute, true, $struct);
     }
 
     /**
@@ -4605,6 +4610,18 @@ class AFWObject extends AFWRoot
         } else {
             return static::$TABLE;
         }
+    }
+
+    public function getAbrev()
+    {
+        $words = explode("_", static::$TABLE);
+        $result = '';
+        $nb_chars = (count($words) == 1) ? 2 : 1;
+        foreach ($words as $word) {
+            $result .= strtoupper(substr($word, 0, $nb_chars));
+        }
+
+        return $result;
     }
 
     public function dynamicVH()

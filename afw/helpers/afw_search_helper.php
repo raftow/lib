@@ -2,7 +2,7 @@
 
 class AfwSearchHelper
 {
-        public static function prepareSQLWhereFromPostedFilter(&$object, $arr_sql_conds = array(), $lang = "ar")
+        public static function prepareSQLWhereFromPostedFilter(AFWObject &$object, $arr_sql_conds = array(), $lang = "ar")
         {
                 $cond_phrase_arr = array();
                 $myClass = get_class($object);
@@ -39,7 +39,7 @@ class AfwSearchHelper
                                         }
                                         // die("DBG-getClauseWhere for $nom_col [$my_oper] ($my_val)");
                                         list($where, $fixm, $cond_phrase) = AfwSqlHelper::getClauseWhere($object, "me." . $nom_col, $my_oper,  $my_val, $my_val2, $lang);
-                                        
+
                                         if (($nom_col == "id") and ($object_class == "Request")) die("getClauseWhere($object_class, me.$nom_col,$my_oper,$my_val,$my_val2,$lang) = list($where,$fixm,$cond_phrase)");
                                         // if(($nom_col == "idn") and ((!$my_val) or ($my_val == "1092666765"))) die("getClauseWhere(me.$nom_col,$my_oper,$my_val,$my_val2,$lang) = list($where,$fixm,$cond_phrase)");
                                         $arr_sql_conds[] = $where;
@@ -69,10 +69,17 @@ class AfwSearchHelper
                                 // $qsearch_by_text_without_spaces_and_comma = $qsearch_by_text;
                                 // $qsearch_by_text_without_spaces_and_comma = str_replace(' ', '', $qsearch_by_text_without_spaces_and_comma);
                                 // $qsearch_by_text_without_spaces_and_comma = str_replace(',', '', $qsearch_by_text_without_spaces_and_comma);
-                                if ((!$object->PK_MULTIPLE) and AfwStringHelper::isMfk($qsearch_by_text))
-                                {
-                                    $qsearch_by_text_where_arr[] = $pk . " in ($qsearch_by_text)";      
-                                } 
+                                if ((!$object->PK_MULTIPLE) and AfwStringHelper::isMfk($qsearch_by_text)) {
+                                        $qsearch_by_text_where_arr[] = $pk . " in ($qsearch_by_text)";
+                                }
+                                $abrev = $object->getAbrev();
+                                if ($abrev and AfwStringHelper::stringStartsWith($qsearch_by_text, $abrev)) {
+                                        $pk_qsearch_value = str_replace($abrev, "", $qsearch_by_text);
+                                        if (is_numeric($pk_qsearch_value)) {
+                                                $qsearch_by_text_where_arr[] = $pk . " = $pk_qsearch_value";
+                                        }
+                                }
+
                                 $qsearch_by_text_cols = AfwPrevilegeHelper::getAllTextSearchableCols($object);
                                 foreach ($qsearch_by_text_cols as $nom_col) {
                                         if (AfwPrevilegeHelper::isInternalSearchableCol($object, $nom_col)) {

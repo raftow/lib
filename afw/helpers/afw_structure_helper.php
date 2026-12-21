@@ -1193,7 +1193,7 @@ class AfwStructureHelper extends AFWRoot
             ($structure['TYPE'] == 'ENUM') or
             ($structure['TYPE'] == 'INT') or
             ($structure['TYPE'] == 'BIGINT') or
-            ($structure['TYPE'] == 'AMNT') or
+            ($structure['TYPE'] == 'AMOUNT') or
             ($structure['TYPE'] == 'SMLINT') or
             ($structure['TYPE'] == 'PCT') or
             ($structure['TYPE'] == 'FLOAT'));
