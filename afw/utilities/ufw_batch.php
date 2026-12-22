@@ -7,7 +7,9 @@
 
         private static $echo=false;
 
-        public static function bt($string,$lang="ar")
+        /*
+        what's this ???
+        public static function bt($string, $lang="ar")
         {
             global $book_translation;
                 
@@ -16,7 +18,7 @@
             $string_tr = "[[$string]]";
             //echo $string_tr;
             return $string_tr;
-        }
+        }*/
 
         public static function disableEcho()
         {
@@ -28,7 +30,7 @@
             return self::$echo=true;
         }
 
-        public static function debugg($string)
+        public static function debugg(string $string)
         {
             // -- hzmc
             $echo_text = UfwBatchColors::getColoredString($string, $foreground_color = "white")."\n";
@@ -36,7 +38,7 @@
             return $echo_text; 
         }
 
-        public static function debuggArray($arr)
+        public static function debuggArray(array $arr)
         {
             self::print_debugg("[");
             foreach($arr as $key => $str)
@@ -47,7 +49,7 @@
             self::print_debugg("]");
         }
         
-        public static function print_debugg($string)
+        public static function print_debugg(string $string)
         {
             return self::debugg($string);
         }
@@ -57,7 +59,7 @@
             return self::debugg(AfwSession::getLog());
         }
 
-        public static function print_custom($type,$string)
+        public static function print_custom(string $type, string $string)
         {
             if($type=="debugg") return self::print_debugg($string);
             if($type=="sql") return self::print_sql($string);
@@ -68,7 +70,7 @@
             if($type=="comment") return self::print_comment($string);
         }
 
-        public static function print_comment($string, $prefix_comment="-- ")
+        public static function print_comment(string $string, $prefix_comment="-- ")
         {
             // -- hzmc
             $echo_text = UfwBatchColors::getColoredString($prefix_comment.$string, $foreground_color = "black", $background_color = "green")."\n";
@@ -76,7 +78,7 @@
             return $echo_text; 
         }
 
-        public static function print_hard_sql($string)
+        public static function print_hard_sql(string $string)
         {
             // -- hzmc
             $echo_text = UfwBatchColors::getColoredString($string, $foreground_color = "light_green")."\n";
@@ -84,7 +86,7 @@
             return $echo_text; 
         }
 
-        public static function print_sql($string)
+        public static function print_sql(string $string)
         {
             // -- hzmc
             $echo_text = UfwBatchColors::getColoredString($string, $foreground_color = "yellow")."\n";
@@ -145,13 +147,13 @@
             else return self::$errors_arr;
         }
 
-        public static function getWarnings($sep=null)
+        public static function getWarnings(string $sep='')
         {
             if($sep) return implode($sep, self::$warnings_arr);
             else return self::$warnings_arr;
         }
         
-        public static function print_important($string)
+        public static function print_important(string $string)
         {
             // -- hzmc
             $echo_text = UfwBatchColors::getColoredString($string, $foreground_color = "white", $background_color = "blue")."\n";
@@ -159,7 +161,7 @@
             return $echo_text;
         }
 
-        public static function echo_batch($string)
+        public static function echo_batch(string $string)
         {
             if(self::$echo) echo date("Y-m-d H:i:s")." : ".$string;
         }
@@ -167,7 +169,7 @@
 
         /*****************     TABLES AND HTML */
         
-        public static function print_separator($header, $colors=null)
+        public static function print_separator(array $header, $colors=null)
         {
             foreach($header as $col => $size)
             {
@@ -176,7 +178,7 @@
             echo "+\n";
         }
         
-        public static function print_header($header, $colors=null)
+        public static function print_header(array $header, $colors=null)
         {
             self::print_separator($header, $colors);
             foreach($header as $col => $size)
@@ -187,7 +189,7 @@
             self::print_separator($header, $colors);
         }
         
-        public static function print_row($header,$row, $colors=null)
+        public static function print_row(array $header, array $row, $colors=null)
         {
             // -- hzmc
             
@@ -205,7 +207,7 @@
             else echo $row_text."\n";
         }
 
-        public static function print_simpler_row($row)
+        public static function print_simpler_row(array $row)
         {
             // -- hzmc
             $row_text = "";
@@ -218,7 +220,7 @@
             echo $row_text;
         }
         
-        public static function get_row_color_from_color_rules($colors, $row)
+        public static function get_row_color_from_color_rules(array $colors, array $row)
         {
             global $print_debugg;
             
@@ -275,7 +277,7 @@
         }
         
         
-        public static function print_data($header,$data, $colors=null)
+        public static function print_data(array $header, array $data, $colors=null)
         {
             self::print_header($header, $colors);
             foreach($data as $row)
@@ -287,7 +289,7 @@
         
         
         /* html showing */
-        public static function html_header($header, $colors=null)
+        public static function html_header(array $header, $colors=null)
         {
             $html_header = "<tr>";
             foreach($header as $col => $size)
@@ -299,7 +301,7 @@
             return $html_header;
         }
         
-        public static function html_row($header, $row, $colors=null)
+        public static function html_row(array $header, array $row, $colors=null)
         {
             // -- hzmc
             
@@ -320,7 +322,7 @@
             
         }
         
-        public static function html_data($header,$data, $colors=null)
+        public static function html_data(array $header, array $data, $colors=null)
         {
             $html = "<table cellpadding=\"4\" cellspacing=\"3\" width=\"80%\" style='font-size:18px;font-family:calibri'>";
             $html .= "<header>";
@@ -338,7 +340,7 @@
         }
 
 
-        public static function emailError($project_code, $project, $error, $language="en", $dir="ltr")
+        public static function emailError(string $project_code, string $project, string $error, $language="en", $dir="ltr")
         {
             global $send_from, $email_admin, $email_errors;
             if($email_errors)
@@ -367,11 +369,11 @@
             
         }
 
-        public static final function retrieve($object, $array)
+        public static final function retrieve(AFWObject $obj, array $array)
         {
             $tableau = [];
             $k = 0;
-            $all_real_fields = AfwStructureHelper::getAllRealFields($object);
+            $all_real_fields = AfwStructureHelper::getAllRealFields($obj);
             foreach ($array as $object) {
                 foreach ($all_real_fields as $attribute) {
                     $structure = AfwStructureHelper::getStructureOf($object, $attribute);
@@ -384,6 +386,7 @@
             $separator = '';
             $header = '';
             $tabColSizes = [];
+            $tabHeader = [];
             foreach ($tableau as $i => $row) {
                 foreach ($tableau[$i] as $col => $val) {
                     $tabHeader[$col] = $col;

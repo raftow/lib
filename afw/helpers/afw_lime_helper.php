@@ -278,7 +278,7 @@ class AfwLimeHelper
             $res['message'] = $sms_info;
         } else {
             $res['success'] = false;
-            $res['message'] = "This customer does not have correct mobile number  [$unique_index_value] [mobile=$customer_mobile]";
+            $res['message'] = "This customer does not have correct mobile number  [unique_index=$unique_index value=$unique_index_value] [mobile=$customer_mobile] request=".var_export($request,true);
         }
 
         
