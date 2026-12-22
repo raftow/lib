@@ -296,6 +296,8 @@ class AfwLimeHelper
         $token_row = self::getTokenRecord($request["crm_survey_id"], $decodeAttributesArr, $token);
         $survey_row = self::getSurveyRecord($request["crm_survey_id"], $lang);
         $token_row["crm_survey_id"] = $request["crm_survey_id"];
+        $token_row["unique_index"] = $request["unique_index"];
+        $token_row["mobile"] = $request["mobile"];
         $token_row["SURVEYNAME"] = $survey_row["title"];
         $token_row["SURVEYDESCRIPTION"] = $survey_row["description"];
         $token_row["SURVEYURL"] = self::getUrlForParticipantWithToken($request["crm_survey_id"], $token, "");
