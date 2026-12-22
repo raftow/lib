@@ -304,7 +304,7 @@ class AfwLimeHelper
             $template_invitation_file_full_path = $notification_templates['email_invitation'];
             if($template_invitation_file_full_path) {
                 $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['email_invitation'] = ['result' => $res];
+                $return['email_invitation'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
             }
         }
 
@@ -312,7 +312,7 @@ class AfwLimeHelper
             $template_invitation_file_full_path = $notification_templates['email_reminder'];
             if($template_invitation_file_full_path) {
                 $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['email_reminder'] = ['result' => $res];
+                $return['email_reminder'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
             }
         }
 
@@ -320,7 +320,7 @@ class AfwLimeHelper
             $template_invitation_file_full_path = $notification_templates['sms_invitation'];
             if($template_invitation_file_full_path) {
                 $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['sms_invitation'] = ['result' => $res];
+                $return['sms_invitation'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
             }
             
         }
@@ -329,7 +329,7 @@ class AfwLimeHelper
             $template_invitation_file_full_path = $notification_templates['sms_reminder'];
             if($template_invitation_file_full_path) {
                 $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['sms_reminder'] = ['result' => $res];
+                $return['sms_reminder'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
             }
         }
 
