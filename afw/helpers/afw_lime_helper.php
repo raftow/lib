@@ -3,6 +3,7 @@
 
 class AfwLimeHelper
 {
+    private static $arrayTemplates = [];
     /**
      * @param int $nb_attributes, 
      * @param array $request, 
@@ -233,7 +234,8 @@ class AfwLimeHelper
             return ['success' => false, 'message' => $message, 'warning' => $warning];
         }
 
-        list($template_subject, $template_body) = require($template_invitation_file_full_path);
+        if(!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
+        list($template_subject, $template_body) = self::$arrayTemplates[$template_invitation_file_full_path];
 
         if (!$request["unique_index"]) $request["unique_index"] = "mpid";
         $unique_index = $request["unique_index"];
@@ -260,7 +262,8 @@ class AfwLimeHelper
             return ['success' => false, 'message' => $message, 'warning' => $warning];
         }
 
-        $template_sms = require($template_invitation_file_full_path);
+        if(!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
+        $template_sms = self::$arrayTemplates[$template_invitation_file_full_path];
 
         if (!$request["unique_index"]) $request["unique_index"] = "mpid";
         $unique_index = $request["unique_index"];
@@ -274,6 +277,7 @@ class AfwLimeHelper
         if ($customer_mobile and $customer_mobile_correct) {
             $sms_body = AfwStringHelper::fillTextTemplate($template_sms, $request);
             list($sms_ok, $sms_info) = UfwSmsSender::sendSMS($customer_mobile, $sms_body);
+            $res['sms_body'] = $sms_body;
             $res['success'] = $sms_ok;
             $res['message'] = $sms_info;
         } else {
@@ -298,6 +302,7 @@ class AfwLimeHelper
         $token_row["crm_survey_id"] = $request["crm_survey_id"];
         $token_row["unique_index"] = $request["unique_index"];
         $token_row["mobile"] = $request["mobile"];
+        $token_row["simulation_mobile"] = $request["simulation_mobile"];
         $token_row["SURVEYNAME"] = $survey_row["title"];
         $token_row["SURVEYDESCRIPTION"] = $survey_row["description"];
         $token_row["SURVEYURL"] = self::getUrlForParticipantWithToken($request["crm_survey_id"], $token, "");
