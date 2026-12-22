@@ -266,7 +266,7 @@ class AfwLimeHelper
         $unique_index = $request["unique_index"];
         $unique_index_value  = $request[$unique_index];
         $customer_mobile = $request["mobile"];
-        $customer_mobile = "0598988330";
+        if($request["simulation_mobile"]) $customer_mobile = $request["simulation_mobile"];
 
         if ($customer_mobile) $customer_mobile = AfwFormatHelper::formatMobile($customer_mobile);
         $customer_mobile_correct = AfwFormatHelper::isCorrectMobileNum($customer_mobile);
