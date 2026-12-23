@@ -40,7 +40,7 @@ class AfwDatabase extends AFWRoot
             // if($module_server=="nartaqi") throw new AfwRuntimeException("params of connection to server [$module_server] are [$hostname, $username, $password, $database] from : ".AfwSession::log_config());
             if (!$hostname or !$username) {
                 throw new AfwRuntimeException(
-                    "host or user name param not found in the_database_config.php file for server [$module_server]" .
+                    "host or user name param not found in the_database_config.php file for server [$module_server]\n" .
                         AfwSession::log_config()
                 );
             }
@@ -144,7 +144,8 @@ class AfwDatabase extends AFWRoot
         $query,
         $throw_error = true,
         $throw_analysis_crash = true,
-        $module_server = ''
+        $module_server = '',
+        $attribute = ''
     ) {
         $result = self::db_recup_row(
             $query,
@@ -152,7 +153,10 @@ class AfwDatabase extends AFWRoot
             $throw_analysis_crash,
             $module_server
         );
-        if (count($result)) {
+        if($attribute) {
+            $return = $result[$attribute];
+        }
+        elseif (count($result)) {
             $return = $result[0];
         } else {
             $return = false;

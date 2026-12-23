@@ -1456,13 +1456,13 @@ class AfwFormatHelper
         return AfwFormatHelper::formatMobile($phone_num, $country);
     }
 
-    public static function formatMobileInternational($mobile_num, $countryKey = '00966')
+    public static function formatMobileInternational(string $mobile_num, $countryKey = '00966')
     {
         $mobile_num = AfwFormatHelper::formatMobile($mobile_num);
         return $countryKey . substr($mobile_num, 1);
     }
 
-    public static function formatMobile($mobile_num, $country = 'SA')
+    public static function formatMobile(string $mobile_num, $country = 'SA')
     {
         list($mobile_nummber1, $mobile_nummber2) = explode('/', $mobile_num);
         if ((strlen(trim($mobile_nummber2)) > 0) and (strlen($mobile_nummber1) >= 9)) {
@@ -1522,7 +1522,7 @@ class AfwFormatHelper
         return $mobile_num;
     }
 
-    public static function isCorrectTradeNumber($trade_num, $country = 'SA')
+    public static function isCorrectTradeNumber(string $trade_num, $country = 'SA')
     {
         if ($country == 'SA') {
             return preg_match('/^1[0-9]{9}$/', $trade_num);
@@ -1532,7 +1532,7 @@ class AfwFormatHelper
         // because not implemented
     }
 
-    public static function isCorrectDate($date, $format = 'Y-m-d')
+    public static function isCorrectDate(string $date, $format = 'Y-m-d')
     {
         $d = DateTime::createFromFormat($format, $date);
         // The !== false check ensures an object was created
@@ -1540,7 +1540,7 @@ class AfwFormatHelper
         return $d && $d->format($format) === $date;
     }
 
-    public static function isCorrectTime($time, $format = 'H:i:s')
+    public static function isCorrectTime(string $time, $format = 'H:i:s')
     {
         // Create a DateTime object from the input string using the specified format
         $d = DateTime::createFromFormat("Y-m-d $format", "2000-01-01 $time");
@@ -1550,13 +1550,13 @@ class AfwFormatHelper
         return $d && $d->format($format) === $time;
     }
 
-    public static function isCorrectDateTime($datetime)
+    public static function isCorrectDateTime(string $datetime)
     {
         list($date, $time) = explode(' ', $datetime);
         return self::isCorrectDate($date) and self::isCorrectTime($time);
     }
 
-    public static function isCorrectNationalUnifiedNumber($trade_num, $country = 'SA')
+    public static function isCorrectNationalUnifiedNumber(string $trade_num, $country = 'SA')
     {
         if ($country == 'SA') {
             return preg_match('/^7[0-9]{9}$/', $trade_num);
@@ -1566,7 +1566,7 @@ class AfwFormatHelper
         // because not implemented
     }
 
-    public static function isCorrectPhoneNum($phone_num, $country = 'SA')
+    public static function isCorrectPhoneNum(string $phone_num, $country = 'SA')
     {
         if ($country == 'SA') {
             return preg_match('/^0[1-2]{1}[0-9]{8}$/', $phone_num);
@@ -1608,7 +1608,7 @@ class AfwFormatHelper
         return filter_var($email_address, FILTER_VALIDATE_EMAIL);
     }
 
-    public static function isCorrectIDN($idn, $country = 'SA')
+    public static function isCorrectIDN(string $idn, $country = 'SA')
     {
         $authorize_other_idns = AfwSession::config('ACCEPT-ANY-OTHER-IDN', false);
         list($idn_correct, $type) = AfwFormatHelper::getIdnTypeId($idn, $authorize_other_idns);

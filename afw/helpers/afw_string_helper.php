@@ -1582,13 +1582,14 @@ class AfwStringHelper
                 return $arr_final;
         }
 
-        /**
-         * @param string $full_name 
-         */
-
-        public static function arabic_full_name_explode($full_name, $gfather = false)
+        public static function splitArabicFullName(string $full_name_ar, $gfather = false)
         {
-                $full_name_arr = explode(" ", $full_name);
+                return self::arabic_full_name_explode($full_name_ar, $gfather);
+        }
+
+        public static function arabic_full_name_explode(string $full_name_ar, $gfather = false)
+        {
+                $full_name_arr = explode(" ", $full_name_ar);
 
                 $prefix_items = array(
                         "عبد" => true,
@@ -1852,4 +1853,30 @@ class AfwStringHelper
 
                 return false;
         }
+
+   /**
+     * @param string $text_to_decode
+     * @param array $arr_tokens
+     * @return string
+     */
+
+    public static function fillTextTemplate($text_to_decode, $arr_tokens, $sepBefore="{", $sepAfter="}",$tokenUpper=true)
+    {
+        if (
+            $text_to_decode && strpos($text_to_decode, $sepBefore) !== false and
+            strpos($text_to_decode, $sepAfter) !== false
+        ) {
+        foreach ($arr_tokens as $token_item => $token_val) {
+                // if($this->MY_DEBUG) AFWDebugg::log("text_to_decode before decode of $fieldname for $token with $val_token : $text_to_decode");
+                if($tokenUpper) $token_item = strtoupper($token_item);
+                $text_to_decode = str_replace(
+                    $sepBefore.$token_item.$sepAfter,
+                    $token_val,
+                    $text_to_decode
+                );
+                // if($this->MY_DEBUG) AFWDebugg::log("text_to_decode after decode $text_to_decode");
+            }
+        }
+        return $text_to_decode;
+    }
 }
