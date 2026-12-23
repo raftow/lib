@@ -291,13 +291,15 @@ class AfwLimeHelper
         $res = [];
         if ($customer_mobile and $customer_mobile_correct) {
             $sms_body = AfwStringHelper::fillTextTemplate($template_sms, $request);
-            list($sms_ok, $sms_info) = UfwSmsSender::sendSMS($customer_mobile, $sms_body, "utf-8", $throw_error = false);
+            list($sms_ok, $sms_info, $details) = UfwSmsSender::sendSMS($customer_mobile, $sms_body, "utf-8", $throw_error = false);
             $res['sms_body'] = $sms_body;
             $res['success'] = $sms_ok;
             $res['message'] = $sms_info;
+            $res['details'] = $details;
         } else {
             $res['success'] = false;
-            $res['message'] = "This customer does not have correct mobile number  [unique_index=$unique_index value=$unique_index_value] [mobile=$customer_mobile] request=" . var_export($request, true);
+            $res['message'] = "This customer does not have correct mobile number";
+            $res['details'] = "[unique_index=$unique_index value=$unique_index_value] [mobile=$customer_mobile] request=" . var_export($request, true);
         }
 
 
