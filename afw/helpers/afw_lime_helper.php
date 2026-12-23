@@ -56,7 +56,7 @@ class AfwLimeHelper
         }
 
         $sql_check_mpid_already_have_token = "select $attribs tid, 
-                    firstname, lastname, email, token
+                    firstname, lastname, email, token, sent, remindersent, remindercount
                 from survey.lime_tokens_$crm_survey_id 
                 where token='$token'";
 
@@ -234,7 +234,7 @@ class AfwLimeHelper
             return ['success' => false, 'message' => $message, 'warning' => $warning];
         }
 
-        if(!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
+        if (!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
         list($template_subject, $template_body) = self::$arrayTemplates[$template_invitation_file_full_path];
 
         if (!$request["unique_index"]) $request["unique_index"] = "mpid";
@@ -262,14 +262,14 @@ class AfwLimeHelper
             return ['success' => false, 'message' => $message, 'warning' => $warning];
         }
 
-        if(!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
+        if (!self::$arrayTemplates[$template_invitation_file_full_path]) self::$arrayTemplates[$template_invitation_file_full_path] = require($template_invitation_file_full_path);
         $template_sms = self::$arrayTemplates[$template_invitation_file_full_path];
 
         if (!$request["unique_index"]) $request["unique_index"] = "mpid";
         $unique_index = $request["unique_index"];
         $unique_index_value  = $request[$unique_index];
         $customer_mobile = $request["mobile"];
-        if($request["simulation_mobile"]) $customer_mobile = $request["simulation_mobile"];
+        if ($request["simulation_mobile"]) $customer_mobile = $request["simulation_mobile"];
 
         if ($customer_mobile) $customer_mobile = AfwFormatHelper::formatMobile($customer_mobile);
         $customer_mobile_correct = AfwFormatHelper::isCorrectMobileNum($customer_mobile);
@@ -282,14 +282,42 @@ class AfwLimeHelper
             $res['message'] = $sms_info;
         } else {
             $res['success'] = false;
-            $res['message'] = "This customer does not have correct mobile number  [unique_index=$unique_index value=$unique_index_value] [mobile=$customer_mobile] request=".var_export($request,true);
+            $res['message'] = "This customer does not have correct mobile number  [unique_index=$unique_index value=$unique_index_value] [mobile=$customer_mobile] request=" . var_export($request, true);
         }
 
-        
+
 
 
 
         return $res;
+    }
+
+
+    public static function notificationAllowed(array $request, string $token)
+    {
+        $notificationType = 'invitation';
+
+        if ($request["send_email_reminder"] or $request["send_sms_reminder"]) {
+            $notificationType = 'reminder';
+        }
+
+        $token_row = self::getTokenRecord($request["crm_survey_id"], [], $token);
+        if ($token_row['sent'] == 'N') return [true, ""];
+        $not_allowed_reason = 'invitation sent'; 
+        if (!isset($request['max_reminder'])) $request['max_reminder'] = 3;
+        if ($notificationType == 'reminder') {
+            if (($token_row['remindercount'] < $request['max_reminder'])) return [true, ""];
+            else {
+                $reminder_reason = '';
+                if ($token_row['remindercount']) $reminder_reason .= ' reminder sent ' . $token_row['remindercount'] . ' time(s)';
+                if ($request['max_reminder']) $reminder_reason .= ' reminder authorized ' . $request['max_reminder'] . ' time(s)';
+                else $reminder_reason .= ' reminder not authorized';
+            }
+
+            $not_allowed_reason .= ' and ' . $reminder_reason;
+        }
+
+        return [false, $not_allowed_reason];
     }
 
     public static function send_notification(array $request, array $decodeAttributesArr, string $token, array $notification_templates, $lang = 'ar')
@@ -309,34 +337,33 @@ class AfwLimeHelper
 
         if ($request["send_email_invitation"]) {
             $template_invitation_file_full_path = $notification_templates['email_invitation'];
-            if($template_invitation_file_full_path) {
+            if ($template_invitation_file_full_path) {
                 $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['email_invitation'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
+                $return['email_invitation'] = ['result' => $res, 'path' => $template_invitation_file_full_path, 'tpl-tokens' => $token_row];
             }
         }
 
         if ($request["send_email_reminder"]) {
             $template_invitation_file_full_path = $notification_templates['email_reminder'];
-            if($template_invitation_file_full_path) {
+            if ($template_invitation_file_full_path) {
                 $res = self::sendEmailParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['email_reminder'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
+                $return['email_reminder'] = ['result' => $res, 'path' => $template_invitation_file_full_path, 'tpl-tokens' => $token_row];
             }
         }
 
         if ($request["send_sms_invitation"]) {
             $template_invitation_file_full_path = $notification_templates['sms_invitation'];
-            if($template_invitation_file_full_path) {
+            if ($template_invitation_file_full_path) {
                 $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['sms_invitation'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
+                $return['sms_invitation'] = ['result' => $res, 'path' => $template_invitation_file_full_path, 'tpl-tokens' => $token_row];
             }
-            
         }
 
         if ($request["send_sms_reminder"]) {
             $template_invitation_file_full_path = $notification_templates['sms_reminder'];
-            if($template_invitation_file_full_path) {
+            if ($template_invitation_file_full_path) {
                 $res = self::sendSmsParticipantInvitation($token_row, $template_invitation_file_full_path, $lang);
-                $return['sms_reminder'] = ['result' => $res, 'path'=>$template_invitation_file_full_path, 'tpl-tokens'=>$token_row];
+                $return['sms_reminder'] = ['result' => $res, 'path' => $template_invitation_file_full_path, 'tpl-tokens' => $token_row];
             }
         }
 
