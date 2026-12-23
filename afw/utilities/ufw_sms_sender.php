@@ -28,11 +28,11 @@ class UfwSmsSender extends AFWRoot {
          * @param string $mobile
          * @param string $message
          */
-        public static function sendSMS($mobile, $message, $encoding = "utf-8")
+        public static function sendSMS($mobile, $message, $encoding = "utf-8", $throw_error = true)
         {
                 $company_notification_sender_class = self::loadCompanyNotificationSender();
                 if (class_exists($company_notification_sender_class, false)) {
-                        return $company_notification_sender_class::sendSMS($mobile, $message, $encoding);
+                        return $company_notification_sender_class::sendSMS($mobile, $message, $encoding, $throw_error);
                 } else {
                         throw new AfwRuntimeException("class " . $company_notification_sender_class . " not found !");
                 }

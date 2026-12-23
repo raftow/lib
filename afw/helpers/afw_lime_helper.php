@@ -291,7 +291,7 @@ class AfwLimeHelper
         $res = [];
         if ($customer_mobile and $customer_mobile_correct) {
             $sms_body = AfwStringHelper::fillTextTemplate($template_sms, $request);
-            list($sms_ok, $sms_info) = UfwSmsSender::sendSMS($customer_mobile, $sms_body);
+            list($sms_ok, $sms_info) = UfwSmsSender::sendSMS($customer_mobile, $sms_body, "utf-8", $throw_error = false);
             $res['sms_body'] = $sms_body;
             $res['success'] = $sms_ok;
             $res['message'] = $sms_info;
