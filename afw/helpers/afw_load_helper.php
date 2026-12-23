@@ -1845,12 +1845,17 @@ class AfwLoadHelper extends AFWRoot
         return $return;
     }
 
-    public static function loadList(&$object, $attribute)
+    public static function loadList(AFWObject &$object, string $attribute)
     {
         $listObj = $object->loadMany();
 
-        $listItems = [];
+        return AfwLoadHelper::loadFKAttributeFromList($listObj, $attribute);
+    }
 
+
+    public static function loadFKAttributeFromList(array $listObj, string $attribute)
+    {
+        $listItems = [];
         foreach ($listObj as $obj) {
             $val = $obj->getVal($attribute);
             if (!$listItems[$val]) {
