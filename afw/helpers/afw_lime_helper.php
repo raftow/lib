@@ -42,6 +42,21 @@ class AfwLimeHelper
         return AfwDatabase::db_recup_row($sqlSurveyRecord, true, true, "limesurvey");
     }
 
+
+    
+
+     /**
+     *  
+     * @param int $crm_survey_id
+     * @param array $token
+     */
+    public static function getResponseRecord($crm_survey_id, $token)
+    {
+        $sql_check_token_have_response = "select * from survey.lime_survey_$crm_survey_id 
+                where token='$token'";
+        return AfwDatabase::db_recup_row($sql_check_token_have_response, true, true, "limesurvey");
+    }
+
     /**
      *  
      * @param int $crm_survey_id
@@ -320,6 +335,13 @@ class AfwLimeHelper
         if ($request["send_email_reminder"] or $request["send_sms_reminder"]) {
             $notificationType = 'reminder';
         }
+
+        $response_row = self::getResponseRecord($request["crm_survey_id"], $token);
+        if($response_row and $response_row['id']) {
+            $not_allowed_reason = 'العميل شارك في الاستبانة';
+            return [false, $not_allowed_reason];
+        }
+        
 
         $token_row = self::getTokenRecord($request["crm_survey_id"], [], $token);
         if ($token_row['sent'] == 'N') return [true, ""];
