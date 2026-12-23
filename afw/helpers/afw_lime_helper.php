@@ -292,6 +292,26 @@ class AfwLimeHelper
         return $res;
     }
 
+    public static function notificationDone(array $request, string $token)
+    {
+        $sentence = "sent='Y'";
+
+        if ($request["send_email_reminder"] or $request["send_sms_reminder"]) {
+            $sentence .= ", remindersent='Y', remindercount = remindercount+1";
+        }
+
+        if (!$request["unique_index"]) $request["unique_index"] = "mpid";
+        $unique_index = $request["unique_index"];
+        $unique_index_value  = $request[$unique_index];
+        $crm_survey_id = $request["crm_survey_id"];
+
+        $sql_update_survey_token = "update survey.lime_tokens_$crm_survey_id set $sentence
+         where $unique_index='$unique_index_value' and token='$token'";
+
+        list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_update_survey_token, true, true, "limesurvey");
+
+        return $affected_row_count;
+    }
 
     public static function notificationAllowed(array $request, string $token)
     {
