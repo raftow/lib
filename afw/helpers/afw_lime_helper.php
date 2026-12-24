@@ -4,6 +4,7 @@
 class AfwLimeHelper
 {
     private static $arrayTemplates = [];
+    private static $arraySurveyRecords = [];
     /**
      * @param int $nb_attributes, 
      * @param array $request, 
@@ -33,13 +34,16 @@ class AfwLimeHelper
      */
     public static function getSurveyRecord($crm_survey_id, $lang = 'ar')
     {
-        $sqlSurveyRecord = "select surveyls_title as title,surveyls_description as description 
-          from survey.lime_surveys_languagesettings 
-          where surveyls_survey_id = $crm_survey_id and surveyls_language='$lang';";
+        if(!self::$arraySurveyRecords[$crm_survey_id][$lang]) {
+            $sqlSurveyRecord = "select surveyls_title as title,surveyls_description as description 
+                from survey.lime_surveys_languagesettings 
+                where surveyls_survey_id = $crm_survey_id and surveyls_language='$lang';";
 
 
 
-        return AfwDatabase::db_recup_row($sqlSurveyRecord, true, true, "limesurvey");
+            self::$arraySurveyRecords[$crm_survey_id][$lang] = AfwDatabase::db_recup_row($sqlSurveyRecord, true, true, "limesurvey");
+        }
+        return self::$arraySurveyRecords[$crm_survey_id][$lang];
     }
 
 
