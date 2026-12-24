@@ -91,7 +91,7 @@ class AfwLimeHelper
      * @param array $decodeAttributesArr
      */
 
-    public static function create_participant_token($request, $debugg, $decodeAttributesArr)
+    public static function create_participant_token($request, $debugg, $decodeAttributesArr, $token_already_exists_update=true)
     {
         $warning = "";
         $nb_attributes = $request["nb_attributes"];
@@ -183,14 +183,14 @@ class AfwLimeHelper
 
 
         $sql_check_mpid_already_have_token = "select max(token) as token from survey.lime_tokens_$crm_survey_id where $unique_index='$unique_index_value'";
-
-
-
         $token_already_exists = AfwDatabase::db_recup_value($sql_check_mpid_already_have_token, true, true, "limesurvey", "token");
 
         if ($token_already_exists) {
-            $sql_update_survey_token = "update survey.lime_tokens_$crm_survey_id set firstname = _utf8'$firstname_value', lastname = _utf8'$lastname_value', email='$email_value',language='$language_value' $attribute_names_set_values where $unique_index='$unique_index_value'";
-            list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_update_survey_token, true, true, "limesurvey");
+            if($token_already_exists_update) {
+                $sql_update_survey_token = "update survey.lime_tokens_$crm_survey_id set firstname = _utf8'$firstname_value', lastname = _utf8'$lastname_value', email='$email_value',language='$language_value' $attribute_names_set_values where $unique_index='$unique_index_value'";
+                list($result, $project_link_name, $row_count, $affected_row_count) = AfwDatabase::db_query($sql_update_survey_token, true, true, "limesurvey");
+            }
+            
             $message = self::getUrlForParticipantWithToken($crm_survey_id, $token_already_exists);
             if ($debugg) $warning = "$sql_check_mpid_already_have_token has gived that the token '$token_already_exists' already exists";
             return ['success' => true, 'token' => $token_already_exists, 'case' => 'token exists and updated', 'message' => $message, 'warning' => $warning, 'action' => 'updated'];
