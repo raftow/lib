@@ -1128,7 +1128,8 @@ class AfwUmsPagHelper extends AFWRoot
     }
 
     /**
-     * @param AFWObject $object
+     * @param AFWObject $object : The object sample used to get header columns
+     * @param string $mode : 
      **/
 
     public static final function getRetrieveHeader(
