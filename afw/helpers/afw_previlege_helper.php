@@ -1,16 +1,16 @@
 <?php
 
-use function Matrix\antidiagonal;
+// use function Matrix\antidiagonal;
 
 class AfwPrevilegeHelper
 {
     // هنا نتكلم  عن البيانات في العمود بحسب السجل
     public static final function dataAttributeCanBeDisplayedForUser(
-        $object,
-        $attribute,
-        $auser,
-        $mode = 'DISPLAY',
-        $structure
+        AFWObject &$object,
+        string $attribute,
+        Auser $auser,
+        string $mode,
+        string $structure
     ) {
         // until we develop an optimized use of $mode-UGROUPS 
         // we will always authorize 
@@ -99,8 +99,8 @@ class AfwPrevilegeHelper
     }
 
     public static final function getReasonAttributeNotRetrievableOrRetrievable(
-        $object,
-        $attribute,
+        AFWObject &$object,
+        string $attribute,
         $mode = 'display',
         $lang = 'ar',
         $all = false,
@@ -166,10 +166,10 @@ class AfwPrevilegeHelper
     /**
      * getExcelCols
      * return array of columns for excel export
-     * @param array $array
+     * @return array
      */
 
-    public static final function getExcelCols($object, $lang = 'ar')
+    public static final function getExcelCols(AFWObject &$object, $lang = 'ar')
     {
 
         $objme = AfwSession::getUserConnected();
@@ -336,8 +336,8 @@ class AfwPrevilegeHelper
 
 
     public static final function prepareAfwTokens(
-        $object,
-        $text_to_decode,
+        AFWObject &$object,
+        string $text_to_decode,
         $lang = 'ar',
         $trad_erase = [],
         $token_arr = [],
@@ -588,7 +588,7 @@ class AfwPrevilegeHelper
      */
 
     public static final function isAuditCol(
-        $object,
+        &$object,
         $attribute,
         $lang = 'ar',
         $desc = null
@@ -632,7 +632,7 @@ class AfwPrevilegeHelper
      */
 
     public static final function isRetrieveCol(
-        $object,
+        &$object,
         $attribute,
         $mode = 'display',
         $lang = 'ar',
@@ -719,7 +719,7 @@ class AfwPrevilegeHelper
     //    N: no,
     //    W: undefined
     public static final function isRetrieveColForMode(
-        AFWObject $object,
+        AFWObject &$object,
         string $attribute,
         string $mode,
         $lang = 'ar',
@@ -773,7 +773,7 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function getQsearchCols($object)
+    public static final function getQsearchCols(AFWObject &$object)
     {
         $tableau = [];
 
@@ -791,7 +791,7 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function isImportantField($object, $fieldname, $desc)
+    public static final function isImportantField(AFWObject &$object, string $fieldname, array $desc)
     {
         if (($desc['IMPORTANT'] == "HIGH") or ($desc['IMPORTANT'] == "NORMAL")) return true;
         if ((!$desc['IMPORTANT']) or ($desc['IMPORTANT'] == "IN") or ($desc['IMPORTANT'] == "MEDIUM")) {
@@ -801,7 +801,12 @@ class AfwPrevilegeHelper
         return false;
     }
 
-    public static final function getAfwImportantFields($object)
+    /**
+     * @param AFWObject $object
+     * @return array 
+     * returns array containing list of important fields of this object
+     */
+    public static final function getAfwImportantFields(&$object)
     {
         $object_db_structure = $object::afwDbStructure(
             $return_type = 'structure',
@@ -819,9 +824,12 @@ class AfwPrevilegeHelper
         return $data;
     }
 
-    // returns array key value containing list of important fields of
-    // this object
-    public static final function importants($object)
+    /**
+     * @param AFWObject $object
+     * @return array 
+     * returns array key value containing list of values of important fields of this object
+     */
+    public static final function importants(&$object)
     {
         $ifields = $object->getAfwImportantFields();
         $result = [];
@@ -832,7 +840,10 @@ class AfwPrevilegeHelper
         return $result;
     }
 
-    public static final function getAllTextSearchableCols($object)
+    /**
+     * @param AFWObject $object
+     */
+    public static final function getAllTextSearchableCols(&$object)
     {
         return AfwFrameworkHelper::getAllAttributesInMode(
             $object,
@@ -853,13 +864,18 @@ class AfwPrevilegeHelper
         );
     }
 
-    public static final function getTextSearchableCols($object)
+    /**
+     * @param AFWObject $object
+     */
+    public static final function getTextSearchableCols(&$object)
     {
         return AfwFrameworkHelper::getAllAttributesInMode($object, 'text-searchable');
     }
 
-
-    public static final function isTextSearchableCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isTextSearchableCol(&$object, string $attribute, array $desc = [])
     {
         //$objme = AfwSession::getUserConnected();
 
@@ -876,8 +892,10 @@ class AfwPrevilegeHelper
             AfwPrevilegeHelper::isSearchCol($object, $attribute, $desc);
     }
 
-
-    public static final function isInternalSearchableCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isInternalSearchableCol(&$object, string $attribute, array $desc = [])
     {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);
@@ -887,7 +905,10 @@ class AfwPrevilegeHelper
         return $desc['TYPE'] == 'FK' and $desc['INTERNAL_QSEARCH'];
     }
 
-    public static final function isSFilterCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */    
+    public static final function isSFilterCol(&$object, string $attribute, array $desc = [])
     {
         // $objme = AfwSession::getUserConnected();
         if (!$object->attributeIsApplicable($attribute)) return false;
@@ -910,7 +931,10 @@ class AfwPrevilegeHelper
         return $return;
     }
 
-    public static final function isQSearchCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */    
+    public static final function isQSearchCol(&$object, string $attribute, array $desc = [])
     {
         // $objme = AfwSession::getUserConnected();
         // @todo : this rule below is commented until review
@@ -948,7 +972,10 @@ class AfwPrevilegeHelper
         return $return;
     }
 
-    public static final function isNotQSearchColReason($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isNotQSearchColReason(&$object, string $attribute, array $desc = [])
     {
         // $objme = AfwSession::getUserConnected();
 
@@ -990,7 +1017,10 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function isSearchCol($object, $attribute, $desc = '', $returnReason = false)
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isSearchCol(&$object, string $attribute, array $desc = [], $returnReason = false)
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();
 
@@ -1054,7 +1084,10 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function isToShowCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isToShowCol(&$object, string $attribute, array $desc = [])
     {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);
@@ -1065,7 +1098,10 @@ class AfwPrevilegeHelper
         return !isset($desc['SHOW']) and $desc['EDIT'] or $desc['SHOW'];
     }
 
-    public static final function getToShowCols($object)
+    /**
+     * @param AFWObject $object
+     */
+    public static final function getToShowCols(&$object)
     {
         $tableau = [];
 
@@ -1080,7 +1116,10 @@ class AfwPrevilegeHelper
     }
 
 
-    public static final function isMiniBoxCol($object, $attribute, $desc = '')
+    /**
+     * @param AFWObject $object
+     */
+    public static final function isMiniBoxCol(&$object, string $attribute, array $desc = [])
     {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);
@@ -1094,8 +1133,7 @@ class AfwPrevilegeHelper
     /**
      * @param AFWObject $object
      */
-
-    public static final function getMiniBoxCols($object, $only_applicable = true)
+    public static final function getMiniBoxCols(&$object, $only_applicable = true)
     {
         $tableau = [];
 

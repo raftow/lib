@@ -465,12 +465,12 @@ class AfwShowHelper
     // $all_items (default = false) means that we take all items in TreeView as main nodes even those having parents
     // by default any item having parent can not be a 'main node' in treeView and will be as child somewhere in the tree
     public static function showTree(
-        $tree_id,
-        $itemsList,
-        $link_col,
-        $items_col,
-        $feuille_col,
-        $feuille_cond_method,
+        string $tree_id,
+        array $itemsList,
+        string $link_col,
+        string $items_col,
+        string $feuille_col,
+        string $feuille_cond_method,
         $objme,
         $lang = 'ar',
         $all_items = false,
@@ -1512,8 +1512,15 @@ class AfwShowHelper
         }
     }
 
-    public static function genereMiniBoxTemplate($nameObj, $miniboxTemplateArr, $qeditInputsArr, $qeditTranslationArr, $qeditNum, $templateNum = '', $is_disabled = '')
-    {
+    public static function genereMiniBoxTemplate(
+        string $nameObj,
+        array $miniboxTemplateArr,
+        array $qeditInputsArr,
+        array $qeditTranslationArr,
+        string $qeditNum,
+        $templateNum = '',
+        $is_disabled = ''
+    ) {
         $rows_arr = array();
 
         $curr_row = 0;
@@ -1574,7 +1581,7 @@ class AfwShowHelper
         return $miniBoxTemplate;
     }
 
-    public static function quickShowOneOrListOfObjects($objs, $lang = 'ar', $newline = "\n<br>")
+    public static function quickShowOneOrListOfObjects(mixed $objs, $lang = 'ar', $newline = "\n<br>")
     {
         $return = '';
         if ($objs and is_object($objs) and ($objs instanceof AFWObject)) {
@@ -1601,7 +1608,7 @@ class AfwShowHelper
     /**
      * @param AFWObject $objItem
      */
-    public static function quickShowAttribute($objItem, $col, $lang = 'ar', $desc = null, $newline = "\n<br>", $objme = null)
+    public static function quickShowAttribute($objItem, string $col, $lang = 'ar', $desc = null, $newline = "\n<br>", $objme = null)
     {
         // $htr_s = hrtime()[1];
         if (!$desc)
@@ -1758,7 +1765,7 @@ class AfwShowHelper
         return $return;
     }
 
-    public static function tooltipText($text)
+    public static function tooltipText(string $text)
     {
         if ($text) {
             return "<img src='../lib/images/tooltip.png' class='tooltip-icon' data-toggle='tooltip' data-placement='top' title='$text'  width='20' heigth='20'>";
@@ -1773,8 +1780,18 @@ class AfwShowHelper
      * @param string $attribute
      * @param string $intelligent_category
      */
-    public static function showVirtualAttribute($object, $attribute, $intelligent_category, $value, $id_origin, $class_origin, $module_origin, $lang = 'ar', $structure = null, $getlink = false)
-    {
+    public static function showVirtualAttribute(
+        $object,
+        string $attribute,
+        string $intelligent_category,
+        mixed $value,
+        string $id_origin,
+        string $class_origin,
+        string $module_origin,
+        $lang = 'ar',
+        $structure = null,
+        $getlink = false
+    ) {
         $link_to_display = '';
         if (!$structure) $structure = AfwStructureHelper::getStructureOf($object, $attribute);
         /*
@@ -2298,7 +2315,7 @@ class AfwShowHelper
      * showDeleteButton
      * @param AFWObject $object
      */
-    public static function showDeleteButton($object, $attribute, $lang = 'ar', $structure = null)
+    public static function showDeleteButton($object, string $attribute, $lang = 'ar', $structure = null)
     {
         $link_to_display = '';
         $objme = AfwSession::getUserConnected();
@@ -2471,8 +2488,13 @@ class AfwShowHelper
      * showEditButton
      * @param AFWObject $object
      */
-    public static function showEditButton($object, $attribute, $class_origin, $lang = 'ar', $structure = null)
-    {
+    public static function showEditButton(
+        $object,
+        string $attribute,
+        string $class_origin,
+        $lang = 'ar',
+        $structure = null
+    ) {
         $val_class = $object->getMyClass();
         $link_to_display = '';
         $data_to_display = '';
@@ -2504,7 +2526,7 @@ class AfwShowHelper
      * showEnum
      * @param AFWObject $object
      */
-    public static function showEnum($object, $attribute, $value, $lang = 'ar', $structure = null)
+    public static function showEnum($object, string $attribute, mixed $value, $lang = 'ar', $structure = null)
     {
         // $val_class = $object->getMyClass();
         $link_to_display = '';
@@ -2552,10 +2574,15 @@ class AfwShowHelper
 
     /**
      * xxxxx
-     * @param AFWObject $object
      */
-    public static function mergeDisplayWithLinks($data_to_display, $link_to_display, $structure, $val_class, $mfk_show_sep = '', $key = '')
-    {
+    public static function mergeDisplayWithLinks(
+        mixed $data_to_display,
+        mixed $link_to_display,
+        array $structure,
+        string $val_class,
+        $mfk_show_sep = '',
+        $key = ''
+    ) {
         if (!is_array($data_to_display)) {
             $data_to_display_arr = [];
             $data_to_display_arr[] = $data_to_display;
@@ -2768,7 +2795,7 @@ class AfwShowHelper
         return [$data_to_display, $link_to_display];
     }
 
-    public static function previewAttribute($object, $attribute, $desc = '', $max_length = 56)
+    public static function previewAttribute(AFWObject $object, string $attribute, array $desc = [], $max_length = 56)
     {
         $lang = AfwLanguageHelper::getGlobalLanguage();
         if (!$desc) {
@@ -2781,8 +2808,8 @@ class AfwShowHelper
         } else {
             $objects = $object->get($attribute);
             $array = [];
-            foreach ($objects as $object) {
-                $array[] = $object->getDisplay($lang);
+            foreach ($objects as $obj) {
+                $array[] = $obj->getDisplay($lang);
             }
             $mfk_show_sep = $desc['LIST_SEPARATOR'];
             if (!$mfk_show_sep) {
@@ -2920,7 +2947,7 @@ class AfwShowHelper
     }
 
 
-    public static function showPdfButton($idTable, $classe_pdf, $title)
+    public static function showPdfButton(string $idTable, string $classe_pdf, string $title)
     {
         return "<script>
         function exportToPDF() {
@@ -2965,7 +2992,7 @@ class AfwShowHelper
      * @return array
      */
 
-    public static function objectItemToTuple($objListItem, $header, $lang, $viewIcon = 'view_ok')
+    public static function objectItemToTuple($objListItem, $header, string $lang, $viewIcon = 'view_ok')
     {
         $tuple = [];
         $images = AfwThemeHelper::loadTheme();

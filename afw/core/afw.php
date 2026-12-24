@@ -294,7 +294,7 @@ class AFWObject extends AFWRoot
         // if(static::$TABLE == "bus_seat") d ie("this->FIELDS_INITED = ".var_export($this->FIELDS_INITED,true));
     }
 
-    public function getMyAnswerTableAndModuleFor($attribute, $struct = null)
+    public function getMyAnswerTableAndModuleFor(string $attribute, $struct = null)
     {
         if (!$struct)
             $struct = $this->getMyDbStructure($return_type = 'structure', $attribute);
@@ -306,7 +306,7 @@ class AFWObject extends AFWRoot
         return [$struct['ANSWER'], $struct['ANSMODULE']];
     }
 
-    public static function answerTableAndModuleFor($attribute)
+    public static function answerTableAndModuleFor(string $attribute)
     {
         $struct = static::afwDbStructure($return_type = 'structure', $attribute);
         if (!$struct['ANSWER']) {
@@ -445,7 +445,7 @@ class AFWObject extends AFWRoot
     }
 
     // attribute can be modified by user in some specific context
-    public final function attributeCanBeUpdatedBy($attribute, $user, $desc)
+    public final function attributeCanBeUpdatedBy(string $attribute, $user, $desc)
     {
         list($can, $reason) = $this->attributeCanBeEditedBy($attribute, $user, $desc);
         if (!$can)
@@ -6884,12 +6884,12 @@ class AFWObject extends AFWRoot
         }
     }
 
-    public function previewAttribute($attribute, $desc = '', $max_length = 56)
+    public function previewAttribute(string $attribute, array $desc = [], $max_length = 56)
     {
         return AfwShowHelper::previewAttribute($this, $attribute, $desc, $max_length);
     }
 
-    public function showAttributeAsLinkMode($attribute, $mode = 'EDIT', $icon = '')
+    public function showAttributeAsLinkMode(string $attribute, $mode = 'EDIT', $icon = '')
     {
         $structure = [];
 
@@ -6905,7 +6905,7 @@ class AFWObject extends AFWRoot
         return $this->showAttribute($attribute, $structure);
     }
 
-    public function enabledIcon($attribute, $icon, $structure = null)
+    public function enabledIcon(string $attribute, string $icon, $structure = null)
     {
         return AfwWizardHelper::standardEnabledIcon($this, $attribute, $icon, $structure);
     }
@@ -7004,7 +7004,7 @@ class AFWObject extends AFWRoot
         return false;
     }
 
-    public function setMySmallCacheForAttribute($attribute, $return)
+    public function setMySmallCacheForAttribute(string $attribute, mixed $return)
     {
         $this->OBJECTS_CACHE[$attribute] = $return;
     }
@@ -7048,13 +7048,23 @@ class AFWObject extends AFWRoot
 
     /****************************************************************************/
 
-    public function getCategorizedAttribute($attribute, $attribute_category, $attribute_type, $structure, $what, $format, $integrity, $max_items, $lang, $call_method = '')
-    {
+    public function getCategorizedAttribute(
+        string $attribute,
+        string $attribute_category,
+        string $attribute_type,
+        array $structure,
+        string $what,
+        string $format,
+        bool $integrity,
+        int $max_items,
+        string $lang,
+        $call_method = ''
+    ) {
         $objme = AfwSession::getUserConnected();
         return AfwFormatHelper::getCategorizedAttribute($this, $attribute, $attribute_category, $attribute_type, $structure, $what, $format, $integrity, $max_items, $lang, $call_method, $objme);
     }
 
-    public function getNonExistingAttribute($attribute, $what)
+    public function getNonExistingAttribute(string $attribute, string $what)
     {
         if (strtolower($what) == 'value') {
             $return = $this->getAfieldValue($attribute);
@@ -7072,7 +7082,7 @@ class AFWObject extends AFWRoot
         return $return;
     }
 
-    public function getMfkArray($attribute)
+    public function getMfkArray(string $attribute)
     {
         $val = trim($this->getVal($attribute), ',');
         if ($val) {
@@ -7090,7 +7100,7 @@ class AFWObject extends AFWRoot
     }
 
     public function func(
-        $function,
+        string $function,
         $group_by = '',
         $throw_error = true,
         $throw_analysis_crash = true
@@ -7103,7 +7113,7 @@ class AFWObject extends AFWRoot
         return $this->tech_notes;
     }
 
-    public function setTechnicalNotes($notes)
+    public function setTechnicalNotes(mixed $notes)
     {
         $this->tech_notes = $notes;
     }
@@ -7131,12 +7141,12 @@ class AFWObject extends AFWRoot
         return AfwStructureHelper::export($this);
     }
 
-    public function statsColCategory($col, $stats_code)
+    public function statsColCategory(string $col, $stats_code)
     {
         return AfwShowHelper::statsColCategory($col);
     }
 
-    public function executeItemsMethod($itemsMethod)
+    public function executeItemsMethod(string $itemsMethod)
     {
         if ($itemsMethod) {
             if (!isset($this->itemsMethodExec[$itemsMethod])) {
@@ -7182,7 +7192,7 @@ class AFWObject extends AFWRoot
     /**
      * @param string $attribute
      */
-    public function attributeAsSOBJ($attribute, $reel = true)
+    public function attributeAsSOBJ(string $attribute, $reel = true)
     {
         if (!$reel) $val = $this->calc($attribute, false, "value");
         else $val = $this->getVal($attribute);
@@ -7198,7 +7208,7 @@ class AFWObject extends AFWRoot
     /**
      * @param string $attribute
      */
-    public final function getSOBJDetails($attribute, $struct = null)
+    public final function getSOBJDetails(string $attribute, $struct = null)
     {
         if (!$struct)
             $struct = AfwStructureHelper::getStructureOf($this, $attribute);
@@ -7218,7 +7228,7 @@ class AFWObject extends AFWRoot
     /**
      * @param string $attribute
      */
-    public final function setSOBJ($attribute, $object, $struct = null)
+    public final function setSOBJ(string $attribute, $object, $struct = null)
     {
         if (!$struct)
             $struct = AfwStructureHelper::getStructureOf($this, $attribute);
