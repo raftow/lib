@@ -434,7 +434,10 @@ class AfwStructureHelper extends AFWRoot
         return $struct;
     }
 
-    public static final function technicalRepareMyStructure(&$object, $struct, $field_name)
+    /**
+     * @param AFWObject $object
+     */
+    public static final function technicalRepareMyStructure(&$object, array $struct, string $field_name)
     {
         if (!($object instanceof AFWObject)) {
             throw new AfwRuntimeException('repareMyStructure first parameter should be AFWObject instance');
@@ -472,13 +475,21 @@ class AfwStructureHelper extends AFWRoot
             }
         }
 
+        // if retrieve of formula and it is not easy-formula and big table don't retrieve
+        if ($struct['RETRIEVE'] and ($struct['CATEGORY'] == 'FORMULA') and (!$struct['FORMULA-EASY']) and (!$struct['EASY-FORMULA'])) {
+            if ($object->estimatedTotalRows() > 500) {
+                $struct['RETRIEVE'] = false;
+                $struct['RETRIEVE-REASON'] = 'not easy-formula and big table (see estimatedTotalRows method) so => dont retrieve';
+            }
+        }
+
         return AfwStructureHelper::technicalRepareStructure($struct);
     }
 
     /**
      * @param AFWObject $object
      */
-    public static final function repareMyStructure(&$object, $struct, $field_name)
+    public static final function repareMyStructure(&$object, array $struct, string $field_name)
     {
         if (!($object instanceof AFWObject)) {
             throw new AfwRuntimeException('repareMyStructure first parameter should be AFWObject instance');
@@ -730,10 +741,10 @@ class AfwStructureHelper extends AFWRoot
     }
 
     public static final function attributeIsReadOnly(
-        $object,
-        $attribute,
-        $desc = '',
-        $submode = '',
+        AFWObject $object,
+        string $attribute,
+        array $desc = [],
+        string $submode = '',
         $for_this_instance = true,
         $reason_readonly = false
     ) {
@@ -800,8 +811,11 @@ class AfwStructureHelper extends AFWRoot
         }
     }
 
-    public final static function attributeIsAuditable(&$object, $attribute, $desc = '')
-    {
+    public final static function attributeIsAuditable(
+        AFWObject &$object,
+        string $attribute,
+        array $desc = []
+    ) {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);
         }
@@ -813,8 +827,11 @@ class AfwStructureHelper extends AFWRoot
         return $return;
     }
 
-    public static final function stepIsReadOnly(&$object, $step, $reason_readonly = false)
-    {
+    public static final function stepIsReadOnly(
+        AFWObject &$object,
+        int $step,
+        $reason_readonly = false
+    ) {
         $class_db_structure = $object->getMyDbStructure();
         $isROReason_arr = [];
         foreach ($class_db_structure as $nom_col => $desc) {
@@ -822,7 +839,7 @@ class AfwStructureHelper extends AFWRoot
                 list($isRO, $isROReason) = AfwStructureHelper::attributeIsReadOnly(
                     $object,
                     $nom_col,
-                    '',
+                    [],
                     '',
                     true,
                     true
@@ -854,9 +871,9 @@ class AfwStructureHelper extends AFWRoot
     }
 
     public static final function attributeIsEditable(
-        $object,
-        $attribute,
-        $desc = '',
+        AFWObject &$object,
+        string $attribute,
+        array $desc = [],
         $submode = '',
         $for_this_instance = true,
         $force_accept_not_applicable = false
@@ -926,9 +943,9 @@ class AfwStructureHelper extends AFWRoot
     }
 
     public static final function isQuickEditableAttribute(
-        &$object,
-        $attribute,
-        $desc = '',
+        AFWObject &$object,
+        string $attribute,
+        array $desc = [],
         $submode = ''
     ) {
         if (!$desc) {
@@ -962,9 +979,9 @@ class AfwStructureHelper extends AFWRoot
     }
 
     public static final function reasonWhyAttributeNotQuickEditable(
-        &$object,
-        $attribute,
-        $desc = '',
+        AFWObject &$object,
+        string $attribute,
+        array $desc = [],
         $submode = ''
     ) {
         if (!$object)
@@ -1009,9 +1026,9 @@ class AfwStructureHelper extends AFWRoot
     }
 
     public static final function isShowableAttribute(
-        &$object,
-        $attribute,
-        $desc = '',
+        AFWObject &$object,
+        string $attribute,
+        array $desc = [],
         $submode = ''
     ) {
         if (!$desc) {
@@ -1031,8 +1048,12 @@ class AfwStructureHelper extends AFWRoot
         return $desc[$mode_code] or ($desc["$mode_code-ADMIN"] && ($objme = AfwSession::getUserConnected()) && $objme->isAdmin());
     }
 
-    public static final function isReadOnlyAttribute(&$object, $attribute, $desc = '', $submode = '')
-    {
+    public static final function isReadOnlyAttribute(
+        AFWObject &$object,
+        string $attribute,
+        array $desc = [],
+        $submode = ''
+    ) {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);
         } else {
@@ -1383,7 +1404,7 @@ class AfwStructureHelper extends AFWRoot
         // return (array_key_exists($attribute, $this->AFIELD _VALUE) and (( == "MFK") or ($this->getTypeOf($attribute) == "FK")));
     }
 
-    public static final function containData(&$object, $attribute)
+    public static final function containData(AFWObject &$object, $attribute)
     {
         $attribute = AfwStructureHelper::shortNameToAttributeName($object, $attribute);
         $typeOfAtt = $object->getTypeOf($attribute);
@@ -1391,7 +1412,7 @@ class AfwStructureHelper extends AFWRoot
         // return ((array_key_exists($attribute, $this->AFIELD _VALUE) or $this->attributeIsFormula($attribute)) and (($this->getTypeOf($attribute) != "MFK") and ($this->getTypeOf($attribute) != "FK")));
     }
 
-    public static function isEasyAttribute(&$object, $attribute)
+    public static function isEasyAttribute(AFWObject &$object, $attribute)
     {
         if (!$object->easyModeNotOptim()) {
             return false;
@@ -1400,7 +1421,7 @@ class AfwStructureHelper extends AFWRoot
         }
     }
 
-    public static final function isEasyAttributeNotOptim(&$object, $attribute, $struct = null)
+    public static final function isEasyAttributeNotOptim(AFWObject &$object, $attribute, $struct = null)
     {
         if (!$struct)
             $struct = AfwStructureHelper::getStructureOf($object, $attribute);
@@ -1410,14 +1431,14 @@ class AfwStructureHelper extends AFWRoot
             $struct['TYPE'] != 'FK';
     }
 
-    public static final function isFormulaEasyAttributeNotOptim(&$object, $attribute)
+    public static final function isFormulaEasyAttributeNotOptim(AFWObject &$object, $attribute)
     {
         $struct = AfwStructureHelper::getStructureOf($object, $attribute);
 
         return $struct and $struct['CATEGORY'] == 'FORMULA';
     }
 
-    public static function isFormulaEasyAttribute(&$object, $attribute)
+    public static function isFormulaEasyAttribute(AFWObject &$object, $attribute)
     {
         if (!$object->easyModeNotOptim()) {
             return false;
@@ -1465,7 +1486,9 @@ class AfwStructureHelper extends AFWRoot
         }
     }
 
-    public static function isMultipleObjectsAttribute(&$object, $attribute, $desc = '')
+    public static function isMultipleObjectsAttribute(AFWObject &$object,
+        string $attribute,
+        array $desc = [])
     {
         if (!$desc) {
             $desc = AfwStructureHelper::getStructureOf($object, $attribute);

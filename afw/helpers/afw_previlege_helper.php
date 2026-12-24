@@ -150,8 +150,9 @@ class AfwPrevilegeHelper
             $desc
         );
 
-        ($generalRetrieveModeAllowed = $retForMode == 'W') and
-            (($mode == 'display' or !$mode) and $is_general_retrieve);
+        $generalRetrieveModeAllowed =
+            ($retForMode == 'W' and
+                (($mode == 'display' or !$mode) and $is_general_retrieve));
 
         $reason =
             "retForMode($attribute, $mode)=[$retForMode] generalRetrieveModeAllowed = ($generalRetrieveModeAllowed) is_force_retrieve=($is_force_retrieve) this->force_retrieve_cols = " .
@@ -718,9 +719,9 @@ class AfwPrevilegeHelper
     //    N: no,
     //    W: undefined
     public static final function isRetrieveColForMode(
-        $object,
-        $attribute,
-        $mode,
+        AFWObject $object,
+        string $attribute,
+        string $mode,
         $lang = 'ar',
         $all = false,
         $desc = null
@@ -730,6 +731,8 @@ class AfwPrevilegeHelper
         } else {
             $desc = AfwStructureHelper::repareMyStructure($object, $desc, $attribute);
         }
+
+        
 
         if ($desc['ALL-RETRIEVE']) {
             return true;
